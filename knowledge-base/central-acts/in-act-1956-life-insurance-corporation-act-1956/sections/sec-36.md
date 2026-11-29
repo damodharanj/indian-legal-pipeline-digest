@@ -1,0 +1,34 @@
+---
+type: section
+id: in-act-1956-life-insurance-corporation-act-1956-sec-36
+act_id: IN-ACT-1956-life-insurance-corporation-act-1956
+act_title: The Life Insurance Corporation Act, 1956
+chapter: CHAPTER VII
+section_number: '36'
+title: Contracts of chief agents and special agents to terminate
+temporal:
+  enacted_date: 1956-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 16
+last_verified: 2026-11-28
+---
+
+# Section 36: Contracts of chief agents and special agents to terminate
+
+—Notwithstanding anything
+contained in the Insurance Act or in any other law for the time being in force every contract appertaining
+to controlled business subsisting immediately before the appointed day,—
+(a) between an insurer and his chief agent or between an insurer and a special agent; or
+(b) between the chief agent of an insurer and a special agent;
+shall, as from the appointed day, cease to have effect and all rights accruing to the chief agent or the
+special agent under any such contract shall terminate on that day:
+the special agent, as the case may be, in accordance with the principles contained in the Third Schedule,
+and the provisions of sub-section (2) of section 16 shall, so far as may be, apply in every such case.
+
+## Provisos
+> Provided that in every such case compensation shall be given by the Corporation to the chief agent or
+

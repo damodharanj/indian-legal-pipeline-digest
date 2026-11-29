@@ -1,0 +1,23 @@
+---
+type: section
+id: in-act-1972-general-insurance-business-nationalisation-act-1972-sec-15
+act_id: IN-ACT-1972-general-insurance-business-nationalisation-act-1972
+act_title: The General Insurance Business (Nationalisation) Act, 1972
+chapter: CHAPTER VII
+section_number: '15'
+title: Century Insurance Company Ltd
+temporal:
+  enacted_date: 1972-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 15: Century Insurance Company Ltd
+
+. . . 6,04,000
+16. Commercial Union Assurance
+Company Ltd.
+. . . 85,20,000

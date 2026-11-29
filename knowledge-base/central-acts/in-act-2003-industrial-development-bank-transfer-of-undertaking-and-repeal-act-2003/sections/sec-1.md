@@ -1,0 +1,20 @@
+---
+type: section
+id: in-act-2003-industrial-development-bank-transfer-of-undertaking-and-repeal-act-2003-sec-1
+act_id: IN-ACT-2003-industrial-development-bank-transfer-of-undertaking-and-repeal-act-2003
+act_title: The Industrial Development Bank (Transfer of Undertaking and Repeal) Act, 2003
+chapter: CHAPTER III
+section_number: '1'
+title: In section 5, clause (ffa) shall be omitted
+temporal:
+  enacted_date: 2003-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 1: In section 5, clause (ffa) shall be omitted
+
+

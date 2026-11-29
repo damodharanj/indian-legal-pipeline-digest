@@ -1,0 +1,44 @@
+---
+type: section
+id: in-act-1920-aligarh-muslim-university-act-1920-sec-31
+act_id: IN-ACT-1920-aligarh-muslim-university-act-1920
+act_title: The Aligarh Muslim University Act, 1920
+chapter: General Provisions
+section_number: '31'
+title: Regulations
+temporal:
+  enacted_date: 1920-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 31: Regulations
+
+—(1) The authorities of the University may make Regulations consistent with this
+Act, the Statutes and the Ordinances—
+(a) laying down the procedure to be observed at their meetings and the number of members
+required to form a quorum;
+(b) providing for all matters which by this Act, the Statutes or the Ordinances, are to be prescribed
+by Regulations; and
+(c) providing for all other matters solely concerning such authorities or committees appointed by
+them not provided for by this Act, the Statutes and the Ordinances.
+(2) Every authority of the University shall make Regulations providing for the giving of notice to the
+members of such authority of the dates of meetings and of the business to be considered at meetings and
+for the keeping of a record of the proceedings of meetings.
+[(3) The Executive Council may direct the amendment, in such manner as it may specify, of any
+Regulation made under this section other 4[than any Regulation made by the Court] or the annulment of
+any such Regulation:
+[(4) Every Statute, Ordinance or Regulation made under this Act shall be published in the Official
+Gazette.
+(5) Every statute, Ordinance or Regulation made under this Act shall be laid, as soon as may be after it
+is made, before each House of Parliament, while it is in session, for a total period of thirty days which
+may be comprised in one session or in two or more successive sessions, and if, before the expiry of the
+session or the successive sessions aforesaid, both houses agree in making, any modification in the Statute,
+Ordinance or Regulation or both Houses agree that the Statute, Ordinance or Regulation shall thereafter
+have effect only in such modified form or, be of no effect, as the case may be; so, however, that any such
+modification or annulment shall be without prejudice to the validity of anything previously done under
+the Statute, Ordinance or Regulation.]
+*   *   *   *   *

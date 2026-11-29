@@ -1,0 +1,27 @@
+---
+type: section
+id: in-act-1986-state-of-mizoram-act-1986-sec-30
+act_id: IN-ACT-1986-state-of-mizoram-act-1986
+act_title: The State of Mizoram Act, 1986
+chapter: General Provisions
+section_number: '30'
+title: Distribution of revenues
+temporal:
+  enacted_date: 1986-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 30: Distribution of revenues
+
+—The President shall, by order, determine the grants-in-aid of the
+revenues of the State of Mizoram and the share of that State in the Union duties of excise, estate duty and
+taxes on income and for that purpose amend thereby the relevant provisions of the Additional Duties of
+Excise (Goods of Special (Importance) Act, 1957 (58 of 1957), the Union Duties of Excise (Distribution)
+Act, 1979 (24 of 1979), the Estate Duty (Distribution) Act, 1962 (9 of 1962) and the Constitution
+(Distribution of Revenues) Order, 1985 in such manner as he thinks fit.
+PART VI
+ASSETS AND LIABILITIES

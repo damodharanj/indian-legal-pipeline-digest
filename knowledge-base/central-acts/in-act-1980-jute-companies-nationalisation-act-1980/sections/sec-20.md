@@ -1,0 +1,57 @@
+---
+type: section
+id: in-act-1980-jute-companies-nationalisation-act-1980-sec-20
+act_id: IN-ACT-1980-jute-companies-nationalisation-act-1980
+act_title: The Jute Companies (Nationalisation) Act, 1980
+chapter: CHAPTER VI
+section_number: '20'
+title: Admission or rejection of claims
+temporal:
+  enacted_date: 1980-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 195
+last_verified: 2026-11-28
+---
+
+# Section 20: Admission or rejection of claims
+
+—(1) After examining the claims against a jute company, with
+reference to the priorities set out in the Second Schedule, the Commissioner shall fix a date on  or before
+which every claimant against the company shall file the proof of his claim.
+(2) Not  less than fourteen days’ notice of the date so fixed shall be given by advertisement in one
+issue of any  daily newspaper in the English language having circulation in the major part of  the   country
+and one issue of  any daily  newspaper in  such  regional  language  as  the  Commissioner  may   consider
+suitable, and every such notice shall call upon the claimant to file the proof of his claim with the
+Commissioner within the period specified in the advertisement.
+(3) Every claimant who fails to file the proof of his claim within the period specified by the
+Commissioner shall be excluded from the disbursements made by the Commissioner.
+(4) The Commissioner shall, after such investigation as may, in his opinion, be necessary and
+after  giving the jute company concerned an opportunity of refuting the claim and after giving the
+claimant a reasonable opportunity of being heard, by order in writing, admit or reject the claim in whole
+or in part.
+(5) The Commissioner shall have the power to regulate his own procedure in all matters arising out of
+the discharge of his functions, including the place or places at which he may hold his sitting and shall, for
+the purpose of making any investigation under this Act, have the same powers as are vested in a Civil
+Court under the Code of Civil Procedure, 1908 (5 of 1908), while trying a suit in respect of the following
+matters, namely:—
+(a) the summoning and enforcing the attendance of any witness and examining him on oath;
+(b) the discovery and production of any document or other material object producible as
+evidence;
+(c) the reception of evidence on affidavits;
+(d) the issuing of any commission for the examination of witnesses.
+(6) Any investigation before the Commissioner shall be deemed to be a judicial proceeding within the
+meaning of sections 193 and 228 of the Indian Penal Code (45 of 1860), and the Commissioner shall be
+deemed to be a Civil  Court for the  purposes of section 195, and Chapter XXVI, of the Code of Criminal
+Procedure, 1973 (2 of 1974).
+(7) A claimant who is dissatisfied with the decision of the Commissioner may prefer an appeal
+against such decision to the High Court within the local limits of whose jurisdiction the registered office
+of the jute company concerned is situated:
+such appeal shall be heard and disposed of by not less than two Judges of that High Court.
+
+## Provisos
+> Provided that where a person who is a Judge of a High Court is appointed to be the Commissioner,
+

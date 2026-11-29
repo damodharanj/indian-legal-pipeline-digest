@@ -1,0 +1,22 @@
+---
+type: section
+id: in-act-1969-registration-of-births-and-deaths-act-1969-sec-22
+act_id: IN-ACT-1969-registration-of-births-and-deaths-act-1969
+act_title: The Registration of Births and Deaths Act, 1969
+chapter: CHAPTER V
+section_number: '22'
+title: Powers to give directions
+temporal:
+  enacted_date: 1969-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Permission
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 22: Powers to give directions
+
+—The Central Government may give such directions to any State
+Government as may appear to be necessary for carrying into execution in the State any of the provisions of this
+Act or of any rule or order made thereunder.

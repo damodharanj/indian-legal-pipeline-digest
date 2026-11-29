@@ -1,0 +1,22 @@
+---
+type: section
+id: in-act-1954-special-marriage-act-1954-sec-42
+act_id: IN-ACT-1954-special-marriage-act-1954
+act_title: The Special Marriage Act, 1954
+chapter: CHAPTER VIII
+section_number: '42'
+title: Saving
+temporal:
+  enacted_date: 1954-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 42: Saving
+
+―Nothing contained in this Act shall affect the validity of any marriage not solemnized
+under its provisions; nor shall this Act be deemed directly or indirectly to affect the validity of any mode
+of contracting marriage.

@@ -1,0 +1,23 @@
+---
+type: section
+id: in-act-2017-human-immunodeficiency-virus-and-acquired-immune-deficiency-syndrome-prevention-and-control-act-2017-sec-7
+act_id: IN-ACT-2017-human-immunodeficiency-virus-and-acquired-immune-deficiency-syndrome-prevention-and-control-act-2017
+act_title: The Human Immunodeficiency Virus and Acquired Immune Deficiency Syndrome (Prevention and Control) Act, 2017
+chapter: CHAPTER IV
+section_number: '7'
+title: Guidelines for testing centres, etc
+temporal:
+  enacted_date: 2017-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 7: Guidelines for testing centres, etc
+
+—No HIV test shall be conducted or performed by any testing
+or diagnostic centre or pathology laboratory or blood bank, unless such centre or laboratory or blood bank
+follows the guidelines laid down for such test.
+DISCLOSURE OF HIV STATUS

@@ -1,0 +1,29 @@
+---
+type: section
+id: in-act-2002-haj-committee-act-2002-sec-50
+act_id: IN-ACT-2002-haj-committee-act-2002
+act_title: The Haj Committee Act, 2002
+chapter: CHAPTER V
+section_number: '50'
+title: Power to remove difficulties
+temporal:
+  enacted_date: 2002-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 50: Power to remove difficulties
+
+—(1) If any difficulty arises in giving effect to the provisions of
+this Act, the Central Government may, by order not inconsistent with the provisions of this Act, remove
+the difficulty:
+commencement of this Act.
+(2) Any order made under this section shall be laid, as soon as may be after it is made, before each
+House of Parliament.
+
+## Provisos
+> Provided that no such order shall be made after the expiry of a period of two years from the
+

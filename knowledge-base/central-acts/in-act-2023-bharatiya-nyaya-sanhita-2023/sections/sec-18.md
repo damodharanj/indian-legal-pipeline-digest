@@ -1,0 +1,27 @@
+---
+type: section
+id: in-act-2023-bharatiya-nyaya-sanhita-2023-sec-18
+act_id: IN-ACT-2023-bharatiya-nyaya-sanhita-2023
+act_title: The Bharatiya Nyaya Sanhita, 2023
+chapter: CHAPTER III
+section_number: '18'
+title: Accident in doing a lawful act
+temporal:
+  enacted_date: 2023-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 18: Accident in doing a lawful act
+
+—Nothing is an offence which is done by accident or misfortune,
+and without any criminal intention or knowledge in the doing of a lawful act in a lawful manner by lawful
+means and with proper care and caution.
+A is at work with a hatchet; the head flies off and kills a man who is standing by. Here, if there was
+no want of proper caution on the part of A, his act is excusable and not an offence.
+
+## Illustrations
+- *Illustration.*

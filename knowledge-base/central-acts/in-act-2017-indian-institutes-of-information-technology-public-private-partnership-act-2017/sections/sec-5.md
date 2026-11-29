@@ -1,0 +1,52 @@
+---
+type: section
+id: in-act-2017-indian-institutes-of-information-technology-public-private-partnership-act-2017-sec-5
+act_id: IN-ACT-2017-indian-institutes-of-information-technology-public-private-partnership-act-2017
+act_title: The Indian Institutes of Information Technology (Public-private Partnership) Act, 2017
+chapter: CHAPTER II
+section_number: '5'
+title: Effect of incorporation of Institutes
+temporal:
+  enacted_date: 2017-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 5: Effect of incorporation of Institutes
+
+—On and from the date of commencement of this Act,—
+(a) any reference to any existing Institute in any contract or other instrument shall be deemed to be
+reference to the corresponding Institute mentioned in column (5) of the Schedule;
+(b) all properties, movable and immovable, belonging to every existing Institute shall vest in the
+corresponding Institute mentioned in column (5) of the Schedule;
+(c) all rights, debts and other liabilities of every existing Institute shall be transferred to, and be the
+rights and liabilities of, the corresponding Institute mentioned in column (5) of the Schedule;
+(d) every person employed by any existing Institute, immediately before such commencement, shall hold
+his office or service in the corresponding Institute mentioned in column (5) of the Schedule, with the same
+tenure, at the same remuneration and upon the same terms and conditions and with the same rights and
+privileges as to pension, leave, gratuity, provident fund and other matters as he would have held the same if
+this Act had not been enacted and shall continue to do so unless and until his employment is terminated or
+until such tenure, remuneration and the terms and conditions are duly altered by the Statutes:
+terminated by the Institute in accordance with the terms of the contract with the employee or, if no
+provision is made therein in this behalf, on payment to him by the Institute of compensation equivalent
+to three months' remuneration in the case of permanent employees and one month's remuneration in
+case of other employees:
+officers of any existing Institute, in any law for the time being in force, or in any instrument or other
+document, shall be deemed to be reference to the Director, Registrar and other officers of the
+corresponding Institute mentioned in column (5) of the Schedule;
+(e) every person pursuing, before the commencement of this Act, any academic or research course in
+any existing Institute, shall be deemed to have migrated and registered with the corresponding Institute
+mentioned in column (5) of the Schedule, on such commencement at the same level of course in the
+Institute from which such person migrated;
+(f) all suits and other legal proceedings instituted or which could have been instituted by or against an
+existing Institute, immediately before the commencement of this Act, shall be continued or instituted by
+or against the corresponding Institute mentioned in column (5) of the Schedule.
+
+## Provisos
+> Provided that if the alteration so made is not acceptable to such employee, his employment may be
+
+> Provided further that any reference, by whatever form of words, to the Director, Registrar and other
+

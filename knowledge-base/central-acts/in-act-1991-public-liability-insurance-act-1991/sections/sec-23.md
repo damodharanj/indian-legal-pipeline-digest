@@ -1,0 +1,58 @@
+---
+type: section
+id: in-act-1991-public-liability-insurance-act-1991-sec-23
+act_id: IN-ACT-1991-public-liability-insurance-act-1991
+act_title: The Public Liability Insurance Act, 1991
+chapter: General Provisions
+section_number: '23'
+title: Power to make rules
+temporal:
+  enacted_date: 1991-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 4
+- Section 6
+- Section 7
+- Section 18
+- Section 3
+- Section 7A
+- Section 15A
+last_verified: 2026-11-28
+---
+
+# Section 23: Power to make rules
+
+—(1) The Central Government may, by notification, make rules for
+carrying out the purposes of this Act.
+(2) In particular, and without prejudice to the generality of the foregoing power, such rules may
+provide for all or any of the following matters, namely—
+1[ 2[(a) such amount under subsection (2A) of section 4;]
+(aa) the amount required to be paid by every owner for being credited to the Relief Fund under
+sub-section (2C) of section 4;
+(ab) the manner in which and the period within which the amount received from the owner is
+required to be remitted by the insurer under sub-section (2D) of section 4];
+3[(ac)] establishment and maintenance of fund under sub-section (3) of section 4;
+(b) the form of application and the particulars to be given therein and the documents to
+accompany such application under sub-section (2) of section 6;
+(c) the procedure for holding an inquiry under sub-section (4) of section 7;
+(d) the purposes for which the Collector shall have powers of a Civil Court under sub-section (5)
+of section 7;
+(e) the manner in which notice of the offence and of the intention to make a complaint to the
+Central Government shall be given under clause (b) of section 18;
+4[(ea) amount or relief and any other loss or damage under sub-section (1) of section 3;
+(eb) such other person under sub-section (1A) of section 6;
+(ec) manner of allocation of fund for restoration of damage under sub-section (9) of section 7;
+(ed) any other amount from other sources under clause (d) of sub-section (1A) of section 7A;
+(ee) manner of holding inquiry and imposing penalty under sub-section (1) of section 15A;]
+(f) any other matter which is required to be, or may be, prescribed.
+(3) Every 5[rule or scheme] made under this Act shall be laid, as soon as may be after it is made,
+before each House of Parliament, while it is in session for a total period of thirty days which may be
+comprised in one session or in two or more successive sessions, and if, before the expiry of the session
+immediately following the session or the successive sessions aforesaid, both Houses agree in making any
+modification in the 5[rule or scheme] or both Houses agree that the 5[rule or scheme] should not be made,
+the 5[rule or scheme] shall thereafter have effect only in such modified form or be of no effect, as the case
+may be; so, however, that any such modification or annulment shall be without prejudice to the validity of
+anything previously done under that 5[rule or scheme].

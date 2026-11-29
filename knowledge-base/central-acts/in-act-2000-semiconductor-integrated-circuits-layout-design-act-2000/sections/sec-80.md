@@ -1,0 +1,29 @@
+---
+type: section
+id: in-act-2000-semiconductor-integrated-circuits-layout-design-act-2000-sec-80
+act_id: IN-ACT-2000-semiconductor-integrated-circuits-layout-design-act-2000
+act_title: The Semiconductor Integrated Circuits Layout-Design Act, 2000
+chapter: Chapter VII or under section 42, every registered user of a layout-design, who is not himself an applicant
+section_number: '80'
+title: Evidence of entries in register, etc
+temporal:
+  enacted_date: 2000-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 87
+last_verified: 2026-11-28
+---
+
+# Section 80: Evidence of entries in register, etc
+
+, and things done by the Registrar.—(1) A copy of any
+entry in the register or of any document referred to in sub-section (1) of section 87 purporting to be
+certified by the Registrar and sealed with the seal of the Semiconductor Integrated Circuits Layout-Design
+Registry shall be admitted in evidence in all courts and in all proceedings without further proof or
+production of the original.
+(2) A certificate purporting to be under the hand of the Registrar as to any entry, matter or thing that
+he is authorised by this Act or the rules to make or do shall be prima facie evidence of the entry having
+been made, and of the contents thereof, or of the matter or things having been done or not done.

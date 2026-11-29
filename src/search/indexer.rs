@@ -1,0 +1,299 @@
+use crate::schema::OKFSectionDocument;
+use crate::search::citation::CitationResolver;
+use crate::search::synonyms::LegalSynonymExpander;
+use rusqlite::{params, Connection};
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct SearchResult {
+    pub id: String,
+    pub act_id: String,
+    pub act_title: String,
+    pub chapter: String,
+    pub section_number: String,
+    pub title: String,
+    pub normative_type: String,
+    pub cognizable: bool,
+    pub bailable: bool,
+    pub file_path: String,
+    pub snippet: String,
+    pub score: f64,
+    pub match_type: String,
+}
+
+pub struct LegalSearchEngine {
+    db_path: PathBuf,
+    resolver: CitationResolver,
+    expander: LegalSynonymExpander,
+}
+
+impl LegalSearchEngine {
+    pub fn new<P: AsRef<Path>>(db_path: P) -> rusqlite::Result<Self> {
+        let path_buf = db_path.as_ref().to_path_buf();
+        if let Some(parent) = path_buf.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+
+        let engine = Self {
+            db_path: path_buf,
+            resolver: CitationResolver::new(),
+            expander: LegalSynonymExpander::new(),
+        };
+        engine.init_db()?;
+        Ok(engine)
+    }
+
+    pub fn db_path(&self) -> &Path {
+        &self.db_path
+    }
+
+    pub fn get_connection(&self) -> rusqlite::Result<Connection> {
+        let conn = Connection::open(&self.db_path)?;
+        let _: String = conn.query_row("PRAGMA journal_mode = WAL", [], |r| r.get(0))?;
+        conn.busy_timeout(std::time::Duration::from_millis(10000))?;
+        conn.execute_batch("PRAGMA synchronous = NORMAL;")?;
+        Ok(conn)
+    }
+
+    pub fn init_db(&self) -> rusqlite::Result<()> {
+        let conn = self.get_connection()?;
+        conn.execute_batch(
+            r#"
+            CREATE TABLE IF NOT EXISTS statutes (
+                id TEXT PRIMARY KEY,
+                act_id TEXT NOT NULL,
+                act_title TEXT NOT NULL,
+                chapter TEXT NOT NULL,
+                section_number TEXT NOT NULL,
+                title TEXT NOT NULL,
+                normative_type TEXT NOT NULL,
+                cognizable INTEGER NOT NULL DEFAULT 0,
+                bailable INTEGER NOT NULL DEFAULT 0,
+                file_path TEXT NOT NULL
+            );
+
+            CREATE VIRTUAL TABLE IF NOT EXISTS statutes_fts USING fts5(
+                id UNINDEXED,
+                act_title,
+                section_number,
+                title,
+                body,
+                provisos,
+                explanations,
+                illustrations,
+                tokenize = 'porter unicode61'
+            );
+            "#,
+        )?;
+        Ok(())
+    }
+
+    pub fn index_section(&self, doc: &OKFSectionDocument, file_path: &str) -> rusqlite::Result<()> {
+        let mut conn = self.get_connection()?;
+        let tx = conn.transaction()?;
+
+        let cognizable = doc.metadata.classification.as_ref().and_then(|c| c.cognizable).unwrap_or(false);
+        let bailable = doc.metadata.classification.as_ref().and_then(|c| c.bailable).unwrap_or(false);
+        let normative_type = format!("{:?}", doc.metadata.normative_type);
+
+        tx.execute(
+            r#"
+            INSERT OR REPLACE INTO statutes (
+                id, act_id, act_title, chapter, section_number, title,
+                normative_type, cognizable, bailable, file_path
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+            "#,
+            params![
+                doc.metadata.id,
+                doc.metadata.act_id,
+                doc.metadata.act_title,
+                doc.metadata.chapter,
+                doc.metadata.section_number,
+                doc.metadata.title,
+                normative_type,
+                if cognizable { 1 } else { 0 },
+                if bailable { 1 } else { 0 },
+                file_path,
+            ],
+        )?;
+
+        // Delete from FTS first to avoid duplicate entries on reindex
+        tx.execute("DELETE FROM statutes_fts WHERE id = ?1", params![doc.metadata.id])?;
+
+        tx.execute(
+            r#"
+            INSERT INTO statutes_fts (
+                id, act_title, section_number, title, body, provisos, explanations, illustrations
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+            "#,
+            params![
+                doc.metadata.id,
+                doc.metadata.act_title,
+                doc.metadata.section_number,
+                doc.metadata.title,
+                doc.body_text,
+                doc.provisos.join(" "),
+                doc.explanations.join(" "),
+                doc.illustrations.join(" "),
+            ],
+        )?;
+
+        tx.commit()?;
+        Ok(())
+    }
+
+    pub fn search(
+        &self,
+        query: &str,
+        act_id_filter: Option<&str>,
+        cognizable_filter: Option<bool>,
+        bailable_filter: Option<bool>,
+        limit: usize,
+    ) -> rusqlite::Result<Vec<SearchResult>> {
+        // 1. Direct Citation Routing (Exact O(1) match)
+        if let Some(citation) = self.resolver.resolve(query) {
+            if let Ok(Some(res)) = self.get_by_id(&citation.canonical_id) {
+                return Ok(vec![res]);
+            }
+        }
+
+        // 2. Legal Synonym Expansion
+        let expanded = self.expander.expand_query(query);
+        let sanitized = sanitize_fts5_query(&expanded);
+
+        let conn = self.get_connection()?;
+        
+        let mut sql = String::from(
+            r#"
+            SELECT 
+                s.id, s.act_id, s.act_title, s.chapter, s.section_number, s.title,
+                s.normative_type, s.cognizable, s.bailable, s.file_path,
+                snippet(statutes_fts, 4, '<mark>', '</mark>', '...', 25) as snip,
+                bm25(statutes_fts, 3.0, 5.0, 5.0, 1.5, 1.0, 1.0, 0.5) as rank
+            FROM statutes_fts f
+            JOIN statutes s ON f.id = s.id
+            WHERE statutes_fts MATCH ?1
+            "#,
+        );
+
+        if act_id_filter.is_some() {
+            sql.push_str(" AND s.act_id = ?2");
+        }
+        if cognizable_filter.is_some() {
+            sql.push_str(" AND s.cognizable = ?3");
+        }
+        if bailable_filter.is_some() {
+            sql.push_str(" AND s.bailable = ?4");
+        }
+
+        sql.push_str(" ORDER BY rank LIMIT ");
+        sql.push_str(&limit.to_string());
+
+        let mut stmt = conn.prepare(&sql)?;
+
+        // Execute dynamic statement
+        let mut rows = if let Some(act) = act_id_filter {
+            stmt.query(params![sanitized, act])?
+        } else {
+            stmt.query(params![sanitized])?
+        };
+
+        let mut results = Vec::new();
+        while let Some(row) = rows.next()? {
+            let rank: f64 = row.get(11)?;
+            results.push(SearchResult {
+                id: row.get(0)?,
+                act_id: row.get(1)?,
+                act_title: row.get(2)?,
+                chapter: row.get(3)?,
+                section_number: row.get(4)?,
+                title: row.get(5)?,
+                normative_type: row.get(6)?,
+                cognizable: row.get::<_, i32>(7)? == 1,
+                bailable: row.get::<_, i32>(8)? == 1,
+                file_path: row.get(9)?,
+                snippet: row.get::<_, Option<String>>(10)?.unwrap_or_default(),
+                score: (-(rank * 100.0).round()) / 100.0,
+                match_type: "bm25_lexical".to_string(),
+            });
+        }
+
+        Ok(results)
+    }
+
+    pub fn get_by_id(&self, canonical_id: &str) -> rusqlite::Result<Option<SearchResult>> {
+        let conn = self.get_connection()?;
+        let mut stmt = conn.prepare(
+            r#"
+            SELECT 
+                id, act_id, act_title, chapter, section_number, title,
+                normative_type, cognizable, bailable, file_path
+            FROM statutes
+            WHERE id = ?1
+            "#,
+        )?;
+
+        let mut rows = stmt.query(params![canonical_id])?;
+        if let Some(row) = rows.next()? {
+            Ok(Some(SearchResult {
+                id: row.get(0)?,
+                act_id: row.get(1)?,
+                act_title: row.get(2)?,
+                chapter: row.get(3)?,
+                section_number: row.get(4)?,
+                title: row.get(5)?,
+                normative_type: row.get(6)?,
+                cognizable: row.get::<_, i32>(7)? == 1,
+                bailable: row.get::<_, i32>(8)? == 1,
+                file_path: row.get(9)?,
+                snippet: String::new(),
+                score: 100.0,
+                match_type: "exact_citation".to_string(),
+            }))
+        } else {
+            Ok(None)
+        }
+    }
+
+    pub fn total_count(&self) -> rusqlite::Result<i64> {
+        let conn = self.get_connection()?;
+        conn.query_row("SELECT count(*) FROM statutes", [], |r| r.get(0))
+    }
+}
+
+fn sanitize_fts5_query(raw: &str) -> String {
+    let clean: String = raw
+        .chars()
+        .map(|c| if c.is_alphanumeric() || c == '"' || c == ' ' { c } else { ' ' })
+        .collect();
+
+    let tokens: Vec<&str> = clean.split_whitespace().collect();
+    if tokens.is_empty() {
+        return "\"\"".to_string();
+    }
+
+    let mut processed = Vec::new();
+    let mut in_or = false;
+
+    for t in tokens {
+        if t.eq_ignore_ascii_case("OR") {
+            processed.push("OR".to_string());
+            in_or = true;
+        } else if t.starts_with('"') && t.ends_with('"') {
+            processed.push(t.to_string());
+            in_or = false;
+        } else {
+            // Append wildcard for prefix completion
+            processed.push(format!("{}*", t));
+            in_or = false;
+        }
+    }
+
+    // Clean up trailing OR if any
+    if in_or {
+        processed.pop();
+    }
+
+    processed.join(" ")
+}

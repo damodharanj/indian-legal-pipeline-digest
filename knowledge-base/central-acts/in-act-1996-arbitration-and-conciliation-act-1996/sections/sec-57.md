@@ -1,0 +1,50 @@
+---
+type: section
+id: in-act-1996-arbitration-and-conciliation-act-1996-sec-57
+act_id: IN-ACT-1996-arbitration-and-conciliation-act-1996
+act_title: The Arbitration and Conciliation Act, 1996
+chapter: CHAPTER II
+section_number: '57'
+title: Conditions for enforcement of foreign awards
+temporal:
+  enacted_date: 1996-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Prohibition
+classification: {}
+cross_references:
+- Section 75
+- Section 81
+last_verified: 2026-11-28
+---
+
+# Section 57: Conditions for enforcement of foreign awards
+
+—(1) In order that a foreign award may be
+enforceable under this Chapter, it shall be necessary that—
+(a) the award has been made in pursuance of a submission to arbitration which is valid under the
+law applicable thereto;
+(b) the subject-matter of the award is capable of settlement by arbitration under the law of India;
+(c) the award has been made by the arbitral tribunal provided for in the submission to arbitration
+or constituted in the manner agreed upon by the parties and in conformity with the law governing the
+arbitration procedure;
+(d) the award has become final in the country in which it has been made, in the sense that it will
+not be considered as such if it is open to opposition or appeal or if it is proved that any proceedings
+for the purpose of contesting the validity of the award are pending;
+(e) the enforcement of the award is not contrary to the public policy or the law of India.
+2[Explanation 1.—For the avoidance of any doubt, it is clarified that an award is in conflict with the
+public policy of India, only if,—
+(i) the making of the award was induced or affected by fraud or corruption or was in violation of
+section 75 or section 81; or
+(ii) it is in contravention with the fundamental policy of Indian law; or
+(iii) it is in conflict with the most basic notions of morality or justice.
+fundamental policy of Indian law shall not entail a review on the merits of the dispute.]
+(2) Even if the conditions laid down in sub-section (1) are fulfilled, enforcement of the award shall be
+refused if the Court is satisfied that—
+(a) the award has been annulled in the country in which it was made;
+(b) the party against whom it is sought to use the award was not given notice of the
+arbitration proceedings in sufficient time to enable him to present his case; or that, being under a
+legal incapacity, he was not properly represented;
+
+## Explanations
+- **Explanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the**

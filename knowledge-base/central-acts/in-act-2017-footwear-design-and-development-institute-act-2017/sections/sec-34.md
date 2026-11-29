@@ -1,0 +1,24 @@
+---
+type: section
+id: in-act-2017-footwear-design-and-development-institute-act-2017-sec-34
+act_id: IN-ACT-2017-footwear-design-and-development-institute-act-2017
+act_title: The Footwear Design and Development Institute Act, 2017
+chapter: CHAPTER III
+section_number: '34'
+title: Institute to be public authority under the Right to Information Act, 2005
+temporal:
+  enacted_date: 2017-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 2
+last_verified: 2026-11-28
+---
+
+# Section 34: Institute to be public authority under the Right to Information Act, 2005
+
+—The provisions of
+the Right to Information Act, 2005 (22 of 2005) shall apply to the Institute, as if it were a public authority
+as defined in clause (h) of section 2 of the Right to Information Act, 2005.

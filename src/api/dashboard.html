@@ -1,0 +1,3516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India Code Legislative Sync Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #090d16;
+      --bg-surface: #0f172a;
+      --bg-card: #141e33;
+      --bg-card-hover: #1a2744;
+      --border: #1e293b;
+      --border-focus: #3b82f6;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.12);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --rose: #ef4444;
+      --rose-bg: rgba(239, 68, 68, 0.12);
+      --indigo: #6366f1;
+      --indigo-bg: rgba(99, 102, 241, 0.12);
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 0.85rem 1.5rem;
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(99, 102, 241, 0.35);
+    }
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .brand span {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--emerald);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--emerald);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #334155;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-sm {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .metric-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .metric-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: transparent;
+    }
+    .metric-card.accent::before { background: var(--accent); }
+    .metric-card.emerald::before { background: var(--emerald); }
+    .metric-card.indigo::before { background: var(--indigo); }
+    .metric-card.amber::before { background: var(--amber); }
+    .metric-card.purple::before { background: #a855f7; }
+    .metric-card.purple:hover { border-color: rgba(168, 85, 247, 0.4); }
+
+    .metric-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .metric-sub {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 0.85rem 0.55rem 2.25rem;
+      border-radius: 6px;
+      font-size: 0.825rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus {
+      border-color: var(--border-focus);
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .pill:hover {
+      color: var(--text-main);
+      border-color: #334155;
+    }
+    .pill.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+
+    /* Table Container */
+    .table-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.825rem;
+    }
+    th {
+      background: rgba(20, 30, 51, 0.5);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+      vertical-align: middle;
+    }
+    tr:hover td {
+      background: rgba(26, 39, 68, 0.35);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.725rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .badge-downloaded {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .badge-discovered {
+      background: var(--indigo-bg);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+    .badge-pending {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .badge-failed {
+      background: var(--rose-bg);
+      color: var(--rose);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+    }
+
+    .act-title {
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .act-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.725rem;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .act-meta a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+    .act-meta a:hover {
+      text-decoration: underline;
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Pagination */
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.775rem;
+      color: var(--text-muted);
+    }
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 1000px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+    .modal-header {
+      padding: 0.85rem 1.25rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 80%;
+    }
+    .modal-body {
+      flex: 1;
+      background: #1e1e1e;
+    }
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Side-by-Side Review & Comparison Workspace */
+    .review-modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 97vw;
+      max-width: 1800px;
+      height: 94vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .review-modal-card.fullscreen {
+      width: 100vw;
+      max-width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+    }
+    .review-header {
+      padding: 0.65rem 1.25rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .review-title-box {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .review-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .review-split-controls {
+      display: inline-flex;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .split-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.25rem 0.55rem;
+      font-size: 0.72rem;
+      font-family: 'JetBrains Mono', monospace;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .split-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .split-btn.active {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .review-body {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+      background: var(--bg-base);
+    }
+    .review-pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .review-pane.left-pane {
+      flex: 1 1 50%;
+      min-width: 280px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .review-pane.right-pane {
+      flex: 1 1 50%;
+      min-width: 280px;
+      background: #181c24;
+    }
+    .review-pane.collapsed {
+      display: none !important;
+    }
+    .review-pane-toolbar {
+      padding: 0.5rem 0.85rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .review-sec-search {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      width: 120px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .review-sec-search:focus {
+      border-color: var(--border-focus);
+      width: 160px;
+    }
+    .review-sec-select {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      max-width: 220px;
+      outline: none;
+      cursor: pointer;
+    }
+    .meta-inspector-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      background: rgba(15, 23, 42, 0.7);
+      border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+      overflow-x: auto;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+    }
+    .review-okf-content-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.25rem 1.5rem;
+      background: var(--bg-base);
+    }
+    .okf-rendered-article {
+      color: #e2e8f0;
+      line-height: 1.7;
+      font-size: 0.875rem;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .okf-rendered-article h1, .okf-rendered-article h2 {
+      color: #93c5fd;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .okf-rendered-article h3, .okf-rendered-article h4 {
+      color: #cbd5e1;
+      font-weight: 600;
+      margin-top: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+    .okf-rendered-article p {
+      margin-bottom: 0.85rem;
+    }
+    .okf-rendered-article blockquote {
+      border-left: 3px solid var(--accent);
+      padding: 0.5rem 1rem;
+      margin: 0.85rem 0;
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: 0 6px 6px 0;
+      color: #cbd5e1;
+    }
+    .okf-rendered-article code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+      padding: 0.15rem 0.35rem;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      color: #a5b4fc;
+    }
+    .okf-raw-pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--bg-base);
+      margin: 0;
+      padding: 0;
+    }
+    .review-sec-pills-bar {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+    .review-sec-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .review-sec-pill:hover {
+      color: var(--text-main);
+      border-color: #475569;
+    }
+    .review-sec-pill.active {
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.6);
+      color: #c7d2fe;
+      font-weight: 600;
+    }
+    .sec-ref-badge {
+      display: inline-block;
+      padding: 0.05rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8em;
+    }
+
+    .repo-modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+    .repo-modal-body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .repo-item {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .repo-item.highlight {
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.06);
+    }
+    .repo-item-title {
+      font-weight: 500;
+      color: var(--text-main);
+      font-size: 0.825rem;
+    }
+    .repo-item-sub {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+    .repo-item-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #93c5fd;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Graph UI Styles */
+    .graph-node {
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.2s ease;
+    }
+    .graph-node:hover {
+      filter: brightness(1.3) drop-shadow(0 0 10px rgba(99, 102, 241, 0.7));
+    }
+    .graph-link {
+      stroke-opacity: 0.45;
+      transition: stroke-opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+    .graph-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-main);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      z-index: 70;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      max-width: 320px;
+      line-height: 1.4;
+    }
+    .okf-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+
+    /* Main Navigation Tabs */
+    .view-switcher {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      gap: 0.25rem;
+    }
+    .view-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .view-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .view-tab-btn.active {
+      background: #1e293b;
+      color: var(--text-main);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Playground Styles */
+    .playground-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      width: 100%;
+      flex: 1;
+    }
+    .playground-hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-title-box h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-title-box p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat-pill {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .preset-chips-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.6rem;
+      margin-bottom: 1.15rem;
+      scrollbar-width: thin;
+    }
+    .preset-chip {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .preset-chip:hover {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      transform: translateY(-1px);
+    }
+    .playground-grid {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .playground-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .req-card, .res-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-head {
+      padding: 0.85rem 1.15rem;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-head h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .method-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .endpoint-select {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      outline: none;
+      cursor: pointer;
+    }
+    .endpoint-select:focus {
+      border-color: var(--border-focus);
+    }
+    .param-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .param-field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .param-field label span.type-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      font-weight: normal;
+    }
+    .param-input {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .param-input:focus {
+      border-color: var(--border-focus);
+    }
+    .param-desc {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+    .url-preview-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: #93c5fd;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .res-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .status-badge {
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+    .status-badge.ok {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .status-badge.err {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .res-code-pre {
+      background: var(--bg-base);
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      overflow: auto;
+      max-height: 600px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .res-markdown-container {
+      background: var(--bg-base);
+      padding: 1.25rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      overflow-y: auto;
+      max-height: 600px;
+      line-height: 1.6;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .res-markdown-container h1, .res-markdown-container h2, .res-markdown-container h3 {
+      color: #fff;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .res-markdown-container blockquote {
+      border-left: 3px solid var(--border-focus);
+      padding-left: 0.75rem;
+      color: var(--text-muted);
+      margin: 0.75rem 0;
+    }
+    .res-markdown-container pre {
+      background: #0f172a;
+      padding: 0.75rem;
+      border-radius: 4px;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+    .res-markdown-container table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+    }
+    .res-markdown-container th, .res-markdown-container td {
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.6rem;
+      font-size: 0.75rem;
+    }
+    .res-markdown-container th {
+      background: #1e293b;
+    }
+    .json-key { color: #60a5fa; }
+    .json-str { color: #34d399; }
+    .json-num { color: #fbbf24; }
+    .json-bool { color: #c084fc; }
+    .json-null { color: #94a3b8; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">§</div>
+        <div>
+          <h1>India Code Legislative Sync Board</h1>
+          <span>Central Acts Synchronization Ledger</span>
+        </div>
+      </div>
+      <div class="view-switcher">
+        <button class="view-tab-btn active" id="tab-btn-dashboard" onclick="switchMainView('dashboard')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          Sync Ledger
+        </button>
+        <button class="view-tab-btn" id="tab-btn-playground" onclick="switchMainView('playground')">
+          <span style="color:#38bdf8;">⚡</span> OKF API Playground
+          <span class="badge" style="background:rgba(56,189,248,0.2);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);font-size:0.65rem;padding:0.1rem 0.35rem;">29,844 Secs</span>
+        </button>
+      </div>
+      <div class="header-actions">
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          Engine Active
+        </div>
+        <button class="btn btn-sm" id="btn-sync" onclick="triggerSync()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Sync Catalog
+        </button>
+        <button class="btn btn-primary btn-sm" id="btn-batch" onclick="triggerBatchDownload(10)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Download Next 10
+        </button>
+        <button class="btn btn-sm" id="btn-compile-okf" onclick="triggerOkfCompile(50)" style="background: rgba(99,102,241,0.15); border-color: rgba(99,102,241,0.4); color: #a5b4fc;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          Compile 50 to OKF
+        </button>
+        <button class="btn btn-sm" id="btn-corpus-graph" onclick="openCorpusGraphModal()" style="background: rgba(168,85,247,0.15); border-color: rgba(168,85,247,0.4); color: #c084fc;">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5l7 0M7.5 8.5l3.5 7M16.5 8.5l-3.5 7"/></svg>
+          Corpus Graph
+        </button>
+        <a href="/api/v1/feed.rss" target="_blank" class="btn btn-sm">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 19a2 2 0 100-4 2 2 0 000 4zM4 4a16 16 0 0116 16M4 11a9 9 0 019 9"/></svg>
+          RSS Feed
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="view-dashboard">
+    <!-- Top Metric Banners -->
+    <div class="metrics-grid">
+      <div class="metric-card purple" style="cursor: pointer;" onclick="openRepoModal()" title="Click to view full repository taxonomy breakdown">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div class="metric-label">India Code Macro Corpus</div>
+          <span style="font-size: 0.68rem; color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.35); padding: 0.1rem 0.45rem; border-radius: 4px; font-weight: 500;">Taxonomy ↗</span>
+        </div>
+        <div class="metric-value" id="stat-macro-total" style="color: #e9d5ff;">132,066</div>
+        <div class="metric-sub">Central, 28 States &amp; UTs (DSpace Global)</div>
+      </div>
+      <div class="metric-card accent">
+        <div class="metric-label">Tracked Central Acts</div>
+        <div class="metric-value" id="stat-total">848</div>
+        <div class="metric-sub">Primary Central Acts In Force</div>
+      </div>
+      <div class="metric-card emerald">
+        <div class="metric-label">Downloaded Bare Act PDFs</div>
+        <div class="metric-value" id="stat-downloaded">0</div>
+        <div class="metric-sub" id="stat-storage">0.00 MB on disk</div>
+      </div>
+      <div class="metric-card indigo">
+        <div class="metric-label">Discovered / Queued</div>
+        <div class="metric-value" id="stat-discovered">0</div>
+        <div class="metric-sub">Ready for download</div>
+      </div>
+      <div class="metric-card amber">
+        <div class="metric-label">Latest Accession Date</div>
+        <div class="metric-value" style="font-size: 1.15rem; padding-top: 0.35rem;" id="stat-accession">Loading...</div>
+        <div class="metric-sub">UTC Timestamp</div>
+      </div>
+      <div class="metric-card indigo">
+        <div class="metric-label">Compiled to OKF</div>
+        <div class="metric-value" id="stat-compiled" style="color: #a5b4fc;">0</div>
+        <div class="metric-sub" id="stat-compiled-sub">0 / 848 · 0%</div>
+      </div>
+      <div class="metric-card" style="border-color: rgba(16,185,129,0.25); background: rgba(16,185,129,0.06);">
+        <div class="metric-label">Indexed Sections (BM25)</div>
+        <div class="metric-value" id="stat-sections" style="color: #6ee7b7;">0</div>
+        <div class="metric-sub">Searchable via FTS5</div>
+      </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="controls-bar">
+      <div class="search-box">
+        <svg class="search-icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search by Statute Title, Year, or Handle..." oninput="onSearchChange()">
+      </div>
+      <div class="filter-pills">
+        <div class="pill active" onclick="setFilter('all', this)">All Acts</div>
+        <div class="pill" onclick="setFilter('downloaded', this)">Downloaded</div>
+        <div class="pill" onclick="setFilter('compiled_okf', this)">✓ OKF Compiled</div>
+        <div class="pill" onclick="setFilter('discovered', this)">Discovered</div>
+        <div class="pill" onclick="setFilter('failed', this)">Failed</div>
+      </div>
+    </div>
+
+    <!-- Message Board Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 80px;">Year</th>
+            <th>Statute Title & Catalog Handle</th>
+            <th style="width: 140px;">Accessioned</th>
+            <th style="width: 120px;">Sync Status</th>
+            <th style="width: 140px;">PDF Asset</th>
+            <th style="width: 230px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="acts-tbody">
+          <tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 3rem;">Loading Central Acts message board...</td></tr>
+        </tbody>
+      </table>
+      <div class="pagination-bar">
+        <div id="page-info">Showing 0 of 0 acts</div>
+        <div class="pagination-controls">
+          <button class="btn btn-sm" id="btn-prev" onclick="prevPage()">Previous</button>
+          <span id="page-current" style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; padding: 0 0.5rem;">Page 1</span>
+          <button class="btn btn-sm" id="btn-next" onclick="nextPage()">Next</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive OKF API Playground View -->
+  <main id="view-playground" class="playground-container" style="display: none;">
+    <!-- Hero / Status Banner -->
+    <div class="playground-hero">
+      <div class="hero-title-box">
+        <h2><span>⚡</span> OKF Legal Engine API Playground</h2>
+        <p>Interactive testing suite for the 848 converted Central Acts and 29,844 BM25-indexed OKF statutory sections.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <div class="hero-stats">
+          <div class="hero-stat-pill" style="border-color: rgba(56,189,248,0.3); color: #38bdf8;">
+            <span>📚</span> 848 Acts Ready
+          </div>
+          <div class="hero-stat-pill" style="border-color: rgba(52,211,153,0.3); color: #34d399;">
+            <span>⚡</span> 29,844 Sections (FTS5)
+          </div>
+          <div class="hero-stat-pill" style="border-color: rgba(168,85,247,0.3); color: #c084fc;">
+            <span>🔍</span> Zero-Vector BM25
+          </div>
+          <div class="hero-stat-pill" style="border-color: rgba(245,158,11,0.3); color: #fbbf24;">
+            <span>⏱️</span> Sub-millisecond
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="openVerificationModal()" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; font-weight: 600; box-shadow: 0 0 15px rgba(16, 185, 129, 0.25);">
+          <span>🧪</span> Run Live Verification Suite
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Preset Chips -->
+    <div style="margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+      <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); font-weight: 600;">
+        Quick Test Presets
+      </span>
+      <span style="font-size: 0.72rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">Click any preset to load &amp; execute</span>
+    </div>
+    <div class="preset-chips-wrap">
+      <button class="preset-chip" onclick="loadPreset('verify')" style="border-color: rgba(16, 185, 129, 0.4); color: #34d399; font-weight: 600;">
+        <span>🧪</span> Verify All APIs vs Data
+      </button>
+      <button class="preset-chip" onclick="loadPreset('search_theft')">
+        <span>🔍</span> Search: "theft"
+      </button>
+      <button class="preset-chip" onclick="loadPreset('search_cheating')">
+        <span>🔍</span> Search: "cheating"
+      </button>
+      <button class="preset-chip" onclick="loadPreset('search_cyber')">
+        <span>🔍</span> Search: "cyber terrorism"
+      </button>
+      <button class="preset-chip" onclick="loadPreset('resolve_ipc420')">
+        <span>⚖️</span> Resolve: "S. 420 IPC"
+      </button>
+      <button class="preset-chip" onclick="loadPreset('resolve_bns303')">
+        <span>⚖️</span> Resolve: "BNS 303"
+      </button>
+      <button class="preset-chip" onclick="loadPreset('sec_bns_303')">
+        <span>📜</span> BNS Sec 303 (Theft)
+      </button>
+      <button class="preset-chip" onclick="loadPreset('sec_bns_318')">
+        <span>📜</span> BNS Sec 318 (Cheating)
+      </button>
+      <button class="preset-chip" onclick="loadPreset('sec_mv_1')">
+        <span>📜</span> Motor Vehicles Sec 1
+      </button>
+      <button class="preset-chip" onclick="loadPreset('outline_bns')">
+        <span>📘</span> BNS 2023 Outline
+      </button>
+      <button class="preset-chip" onclick="loadPreset('graph_bns')">
+        <span>🕸️</span> BNS Knowledge Graph
+      </button>
+      <button class="preset-chip" onclick="loadPreset('corpus_graph')">
+        <span>🌐</span> Corpus Graph
+      </button>
+      <button class="preset-chip" onclick="loadPreset('sync_status')">
+        <span>📊</span> Sync Status
+      </button>
+      <button class="preset-chip" onclick="loadPreset('health')">
+        <span>💓</span> Health Check
+      </button>
+    </div>
+
+    <!-- Playground Two-Column Workbench -->
+    <div class="playground-grid">
+      <!-- Request Configurator (Left Pane) -->
+      <div class="req-card">
+        <div class="card-head">
+          <h3>
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Request Configurator
+          </h3>
+          <span class="method-badge">GET</span>
+        </div>
+        <div class="card-body">
+          <!-- Endpoint Selector -->
+          <div class="param-field">
+            <label for="pg-endpoint-select">API Endpoint</label>
+            <select id="pg-endpoint-select" class="endpoint-select" onchange="onEndpointChange()">
+              <optgroup label="OKF Statutes &amp; Search">
+                <option value="search">GET /api/v1/search — BM25 Full-Text Search</option>
+                <option value="get_section" selected>GET /api/v1/statutes/:act_id/sections/:sec_id — Get OKF Section</option>
+                <option value="resolve">GET /api/v1/resolve — Citation Normalizer (O(1))</option>
+                <option value="outline">GET /api/v1/statutes/:act_id/outline — Act Outline &amp; Manifest</option>
+                <option value="list_sections">GET /api/v1/okf/sections/:act_slug — List Act Sections</option>
+              </optgroup>
+              <optgroup label="Knowledge Graphs">
+                <option value="act_graph">GET /api/v1/okf/graph/:act_slug — Single Act Knowledge Graph</option>
+                <option value="corpus_graph">GET /api/v1/okf/corpus-graph — Corpus-Wide Replacement Graph</option>
+              </optgroup>
+              <optgroup label="System &amp; Verification">
+                <option value="verify">GET /api/v1/verify — Live API vs Data Verification Suite</option>
+                <option value="sync_status">GET /api/v1/sync/status — Crawler Ledger Status</option>
+                <option value="sync_acts">GET /api/v1/sync/acts — Acts List &amp; Status</option>
+                <option value="health">GET /api/v1/health — Engine Health</option>
+              </optgroup>
+            </select>
+            <div id="pg-endpoint-desc" class="param-desc" style="color:#94a3b8;margin-top:2px;">
+              Retrieves the complete Open Knowledge Format markdown document with parsed YAML frontmatter.
+            </div>
+          </div>
+
+          <!-- Dynamic Parameter Fields Container -->
+          <div id="pg-params-container" style="display:flex;flex-direction:column;gap:0.85rem;">
+            <!-- Populated via JS based on selected endpoint -->
+          </div>
+
+          <!-- URL Preview -->
+          <div class="param-field">
+            <label>Constructed Request URL</label>
+            <div class="url-preview-box">
+              <span id="pg-url-preview">/api/v1/statutes/in-act-2023-bharatiya-nyaya-sanhita-2023/sections/303</span>
+              <button class="btn btn-sm" onclick="copyRequestUrl()" style="padding:0.2rem 0.5rem;font-size:0.7rem;" title="Copy URL">Copy</button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div style="display:flex;gap:0.6rem;align-items:center;margin-top:0.5rem;">
+            <button class="btn btn-primary" id="pg-btn-send" onclick="executePlaygroundRequest()" style="flex:1;justify-content:center;padding:0.65rem 1rem;">
+              <span id="pg-send-icon">⚡</span>
+              <span id="pg-send-text">Send Request</span>
+            </button>
+            <button class="btn" onclick="copyCurlSnippet()" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;" title="Copy executable cURL snippet">
+              cURL
+            </button>
+          </div>
+          <div style="font-size:0.68rem;color:var(--text-dim);text-align:center;font-family:'JetBrains Mono',monospace;">
+            Tip: Press <b>Cmd+Enter</b> or <b>Ctrl+Enter</b> anywhere to send request
+          </div>
+        </div>
+      </div>
+
+      <!-- Response Inspector (Right Pane) -->
+      <div class="res-card">
+        <div class="card-head">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <h3>
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              Response Inspector
+            </h3>
+            <div id="pg-res-meta" class="res-meta-strip" style="display:none;">
+              <span id="pg-status-badge" class="status-badge ok">200 OK</span>
+              <span id="pg-latency-badge" style="color:#38bdf8;">0 ms</span>
+              <span id="pg-size-badge" style="color:var(--text-dim);">0 B</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            <div style="display:flex;background:var(--bg-base);padding:2px;border-radius:6px;border:1px solid var(--border);">
+              <button class="btn btn-sm active" id="pg-tab-json" onclick="switchPlaygroundResTab('json')" style="padding:0.2rem 0.55rem;font-size:0.7rem;border:none;">JSON</button>
+              <button class="btn btn-sm" id="pg-tab-markdown" onclick="switchPlaygroundResTab('markdown')" style="padding:0.2rem 0.55rem;font-size:0.7rem;border:none;color:var(--text-dim);" title="Rendered OKF Markdown preview">Markdown</button>
+              <button class="btn btn-sm" id="pg-tab-headers" onclick="switchPlaygroundResTab('headers')" style="padding:0.2rem 0.55rem;font-size:0.7rem;border:none;color:var(--text-dim);">Headers</button>
+            </div>
+            <button class="btn btn-sm" id="pg-btn-copy-res" onclick="copyResponseText()" title="Copy raw response">Copy</button>
+          </div>
+        </div>
+        <div class="card-body" style="padding:0;">
+          <!-- JSON View -->
+          <div id="pg-view-json">
+            <pre id="pg-res-code" class="res-code-pre">// Select an endpoint and click "Send Request" to test the live OKF API.</pre>
+          </div>
+          <!-- Markdown View -->
+          <div id="pg-view-markdown" style="display:none;">
+            <div id="pg-res-markdown" class="res-markdown-container">
+              <span style="color:var(--text-dim);">No Markdown content in the latest response. Try retrieving a section (e.g. BNS Sec 303) or Act Outline.</span>
+            </div>
+          </div>
+          <!-- Headers View -->
+          <div id="pg-view-headers" style="display:none;padding:1rem;">
+            <table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:0.75rem;">
+              <tbody id="pg-headers-tbody">
+                <tr><td style="color:var(--text-dim);">Execute a request to view HTTP response headers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Reference Cheat Sheet Card -->
+    <div style="margin-top: 1.5rem; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; cursor: pointer;" onclick="toggleCheatSheet()">
+        <h4 style="font-size: 0.85rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 0.45rem;">
+          <span>📖</span> OKF REST API Reference &amp; Agent Tool Cheat Sheet
+        </h4>
+        <span id="cheat-sheet-arrow" style="font-size: 0.75rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;">[Toggle Reference ▼]</span>
+      </div>
+      <div id="cheat-sheet-body" style="display: none; font-size: 0.78rem; line-height: 1.6; color: var(--text-muted);">
+        <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--border); text-align: left; color: var(--text-dim);">
+              <th style="padding: 0.45rem 0.6rem;">Method &amp; Path</th>
+              <th style="padding: 0.45rem 0.6rem;">Description</th>
+              <th style="padding: 0.45rem 0.6rem;">Key Parameters</th>
+              <th style="padding: 0.45rem 0.6rem;">Agent / MCP Equiv</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/search</td>
+              <td style="padding: 0.5rem 0.6rem;">BM25 Okapi full-text search with legal synonym expansion</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">q, act_id, limit</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">search_statutes</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/statutes/:act/sections/:sec</td>
+              <td style="padding: 0.5rem 0.6rem;">Retrieve full section with parsed YAML frontmatter &amp; text</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">act_id, sec_id</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">get_section</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/resolve</td>
+              <td style="padding: 0.5rem 0.6rem;">O(1) Trie-based citation router (e.g. S. 420 IPC, BNS 303)</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">citation</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">resolve_citation</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/statutes/:act/outline</td>
+              <td style="padding: 0.5rem 0.6rem;">Act index.md manifest, preamble &amp; arrangement of sections</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">act_id</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">get_act_outline</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/okf/sections/:act_slug</td>
+              <td style="padding: 0.5rem 0.6rem;">Fetch all compiled OKF sections for an act in natural order</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">act_slug</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">list_okf_sections</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/okf/graph/:act_slug</td>
+              <td style="padding: 0.5rem 0.6rem;">Knowledge graph nodes &amp; edges (Act &rarr; Chapters &rarr; Sections &rarr; Cites)</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">act_slug</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">get_okf_graph</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/okf/corpus-graph</td>
+              <td style="padding: 0.5rem 0.6rem;">Corpus-wide macro graph linking acts by era &amp; replacements</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">-</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">get_corpus_graph</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">GET /api/v1/pdfs/:filename</td>
+              <td style="padding: 0.5rem 0.6rem;">Streams official English bare act PDF directly with byte-range support</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">filename / act_uuid</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">stream_pdf</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- OKF & PDF Side-by-Side Review & Comparison Modal -->
+  <div class="modal-backdrop" id="review-modal">
+    <div class="review-modal-card" id="review-modal-card">
+      <!-- Header -->
+      <div class="review-header">
+        <div class="review-title-box">
+          <span style="font-size:1.15rem;">⚖️</span>
+          <div style="min-width:0;">
+            <div class="review-title" id="review-modal-title">Statute Review &amp; Comparison</div>
+            <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;margin-top:2px;flex-wrap:wrap;">
+              <span id="review-statute-badge" class="badge" style="background:rgba(99,102,241,0.18);color:#a5b4fc;border:1px solid rgba(99,102,241,0.35);">OKF Verified</span>
+              <span id="review-sec-count-badge" style="color:var(--text-dim);font-family:'JetBrains Mono',monospace;"></span>
+              <span style="color:var(--text-dim);">•</span>
+              <span id="review-pdf-badge" style="color:#93c5fd;font-family:'JetBrains Mono',monospace;font-size:0.75rem;">Official PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Split controls & Actions -->
+        <div style="display:flex;align-items:center;gap:0.6rem;flex-wrap:wrap;">
+          <div class="review-split-controls" title="Adjust comparison split ratio">
+            <button class="split-btn active" id="btn-split-50" onclick="setReviewSplit(50, 50, this)">50:50</button>
+            <button class="split-btn" id="btn-split-65" onclick="setReviewSplit(65, 35, this)">65:35</button>
+            <button class="split-btn" id="btn-split-35" onclick="setReviewSplit(35, 65, this)">35:65</button>
+            <button class="split-btn" id="btn-split-okf" onclick="setReviewSplit(100, 0, this)">OKF Only</button>
+            <button class="split-btn" id="btn-split-pdf" onclick="setReviewSplit(0, 100, this)">PDF Only</button>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:0.4rem;">
+            <a id="review-pdf-open-tab" href="#" target="_blank" class="btn btn-sm" style="color:#93c5fd;border-color:rgba(59,130,246,0.4);" title="Open PDF in new browser tab">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6m4-3h6v6m-11 5L21 3"/></svg>
+              PDF ↗
+            </a>
+            <a id="review-pdf-download" href="#" download class="btn btn-sm" title="Download Bare Act PDF">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            </a>
+            <button class="btn btn-sm" id="btn-toggle-fullscreen" onclick="toggleReviewFullscreen()" title="Toggle Fullscreen Comparison Mode (F)">
+              <span id="fullscreen-icon">⛶</span>
+            </button>
+            <button class="btn btn-sm" onclick="closeReviewModal()" title="Close Viewer (Esc)">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body: Dual Pane Side-by-Side -->
+      <div class="review-body">
+        <!-- Left Pane: OKF Markdown -->
+        <div class="review-pane left-pane" id="review-left-pane">
+          <div class="review-pane-toolbar">
+            <div style="display:flex;align-items:center;gap:0.4rem;">
+              <button class="btn btn-sm active" id="btn-tab-sections" onclick="switchOkfViewTab('sections')" style="font-size:0.75rem;padding:0.25rem 0.6rem;">📜 Sections</button>
+              <button class="btn btn-sm" id="btn-tab-index" onclick="switchOkfViewTab('index')" style="font-size:0.75rem;padding:0.25rem 0.6rem;color:var(--text-muted);" title="View Act Index, Preamble & Arrangement of Sections">📘 Act Index</button>
+            </div>
+
+            <div id="review-sec-nav-controls" style="display:flex;align-items:center;gap:0.4rem;">
+              <input type="text" id="review-sec-search" class="review-sec-search" placeholder="Filter sections..." oninput="filterSectionDropdown()">
+              <select id="review-sec-dropdown" class="review-sec-select" onchange="onSectionSelectChange(this.value)">
+                <option value="">Loading...</option>
+              </select>
+              <button class="btn btn-sm" onclick="prevSection()" title="Previous Section ([ or ←)">◀</button>
+              <button class="btn btn-sm" onclick="nextSection()" title="Next Section (] or →)">▶</button>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:0.35rem;">
+              <div class="review-split-controls">
+                <button class="split-btn active" id="btn-mode-rendered" onclick="setOkfRenderMode('rendered')" title="Rich formatted preview (R)">Preview</button>
+                <button class="split-btn" id="btn-mode-raw" onclick="setOkfRenderMode('raw')" title="Raw YAML frontmatter & markdown">Raw OKF</button>
+              </div>
+              <button class="btn btn-sm" onclick="copyCurrentOkf()" title="Copy Markdown to Clipboard">📋 Copy</button>
+            </div>
+          </div>
+
+          <!-- Frontmatter Metadata Strip -->
+          <div class="meta-inspector-strip" id="review-meta-strip">
+            <span style="color:var(--text-dim);font-weight:500;">Frontmatter:</span>
+            <span id="meta-pill-normative" class="okf-meta-pill" style="display:none;"></span>
+            <span id="meta-pill-temporal" class="okf-meta-pill" style="display:none;"></span>
+            <span id="meta-pill-chapter" class="okf-meta-pill" style="display:none;"></span>
+            <span id="meta-pill-penal" class="okf-meta-pill" style="display:none;"></span>
+          </div>
+
+          <!-- OKF Section Content -->
+          <div class="review-okf-content-wrap" id="review-okf-scroll">
+            <div id="review-rendered-container" class="okf-rendered-article"></div>
+            <pre id="review-raw-container" class="okf-raw-pre" style="display:none;"></pre>
+          </div>
+
+          <!-- Bottom Section Pills Quick Bar -->
+          <div class="review-sec-pills-bar" id="review-sec-pills"></div>
+        </div>
+
+        <!-- Right Pane: Bare Act PDF -->
+        <div class="review-pane right-pane" id="review-right-pane">
+          <div class="review-pane-toolbar" style="background:#131720;">
+            <div style="display:flex;align-items:center;gap:0.5rem;min-width:0;">
+              <svg width="14" height="14" fill="none" stroke="#60a5fa" stroke-width="2" viewBox="0 0 24 24"><path d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              <span id="review-pdf-filename" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Bare Act Official PDF</span>
+              <span id="review-pdf-size" style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-dim);"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.72rem;color:var(--text-dim);">
+              <span style="font-family:'JetBrains Mono',monospace;">Official India Code Bitstream</span>
+            </div>
+          </div>
+
+          <div style="flex:1;position:relative;background:#181c24;">
+            <iframe id="review-pdf-frame" src="about:blank" style="width:100%;height:100%;border:none;display:block;"></iframe>
+            <div id="review-pdf-fallback" style="display:none;position:absolute;inset:0;padding:2rem;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;color:var(--text-dim);background:#0f172a;">
+              <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              <div style="font-size:0.95rem;color:#f8fafc;font-weight:500;" id="review-pdf-fallback-title">PDF Not Available Locally</div>
+              <p style="font-size:0.8rem;max-width:360px;" id="review-pdf-fallback-desc">The official bare act PDF has not been cached on disk for this statute yet.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legacy PDF Preview Modal Stub for backwards compatibility -->
+  <div class="modal-backdrop" id="pdf-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="modal-act-title">Statute PDF Viewer</div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <a id="modal-pdf-download" href="#" target="_blank" class="btn btn-sm">Open in Tab ↗</a>
+          <button class="btn btn-sm" onclick="closePdfModal()">✕ Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="pdf-frame" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live System & API Verification Modal -->
+  <div class="modal-backdrop" id="verification-modal">
+    <div class="review-modal-card" style="max-width: 980px; max-height: 85vh; display: flex; flex-direction: column;">
+      <div class="review-header">
+        <div class="review-title-box">
+          <span style="font-size: 1.3rem;">🧪</span>
+          <div>
+            <div class="review-title">Live OKF Engine &amp; API Verification Suite</div>
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 2px;">
+              Automated end-to-end audit testing all 10 API layers directly against the 29,844 sections and 848 Central Acts on disk.
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <button class="btn btn-primary btn-sm" onclick="runLiveSystemVerificationModal()">
+            <span>↻</span> Re-run Audit
+          </button>
+          <button class="btn btn-sm" onclick="closeVerificationModal()">✕ Close</button>
+        </div>
+      </div>
+      <div style="padding: 1.25rem 1.5rem; overflow-y: auto; flex: 1;">
+        <!-- Summary Strip -->
+        <div id="vm-summary-strip" style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div id="vm-overall-badge" class="status-badge ok" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">RUNNING TESTS...</div>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text-muted);" id="vm-passed-count">Testing 10 criteria...</div>
+          </div>
+          <div style="display: flex; gap: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">
+            <span style="color: #38bdf8;" id="vm-duration">Latency: ...</span>
+            <span style="color: var(--text-dim);">•</span>
+            <span style="color: var(--text-dim);" id="vm-timestamp">Timestamp: ...</span>
+          </div>
+        </div>
+
+        <!-- Tests Matrix Table -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem;">
+            <thead>
+              <tr style="background: rgba(15, 23, 42, 0.9); border-bottom: 1px solid var(--border); text-align: left; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;">
+                <th style="padding: 0.65rem 0.85rem; width: 90px;">Result</th>
+                <th style="padding: 0.65rem 0.85rem;">Verification Criterion</th>
+                <th style="padding: 0.65rem 0.85rem; width: 140px;">Category</th>
+                <th style="padding: 0.65rem 0.85rem; width: 90px; text-align: right;">Latency</th>
+              </tr>
+            </thead>
+            <tbody id="vm-tests-tbody">
+              <tr>
+                <td colspan="4" style="text-align: center; color: var(--text-dim); padding: 2.5rem; font-family: 'JetBrains Mono', monospace;">
+                  <span class="spinner" style="margin-right: 0.5rem;"></span> Executing live verification tests against SQLite FTS5 &amp; OKF disk files...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Repository Hierarchy Modal -->
+  <div class="modal-backdrop" id="repo-modal">
+    <div class="repo-modal-card">
+      <div class="modal-header">
+        <div class="modal-title">India Code Legislative Corpus Taxonomy</div>
+        <button class="btn btn-sm" onclick="closeRepoModal()">✕ Close</button>
+      </div>
+      <div class="repo-modal-body">
+        <p style="margin-bottom: 0.75rem;">
+          The official India Code digital archive (<a href="https://indiacode.gov.in" target="_blank" style="color: #93c5fd; text-decoration: none;">indiacode.gov.in</a>) hosts a macro total of <strong style="color: #fff;" id="repo-modal-total">132,066</strong> legislative items spanning the Union Government, 28 States, and 8 Union Territories.
+        </p>
+        <p style="margin-bottom: 0.75rem; font-size: 0.8rem; color: #94a3b8;">
+          Our sovereign OKF engine specifically synchronizes the <strong style="color: #60a5fa;">848 Primary Central Acts</strong> in force (DSpace Scope <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #a5b4fc;">69a0c1fb-7b22-4481-b16a-1dc59b5d02e6</code>), which contain ~30,444 sections of substantive statutory law.
+        </p>
+        <div class="repo-grid">
+          <div class="repo-item highlight">
+            <div>
+              <div class="repo-item-title" style="color: #60a5fa;">Primary Central Acts (In Force)</div>
+              <div class="repo-item-sub">Our active crawler &amp; OKF scope</div>
+            </div>
+            <div class="repo-item-count" style="color: #60a5fa;" id="repo-central-acts">848</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-item-title">Central Subordinate Rules</div>
+              <div class="repo-item-sub">Executive delegated legislation</div>
+            </div>
+            <div class="repo-item-count" id="repo-central-rules">3,120</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-item-title">Central Regulations</div>
+              <div class="repo-item-sub">Statutory regulators (SEBI, RBI, TRAI)</div>
+            </div>
+            <div class="repo-item-count" id="repo-central-regs">1,354</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-item-title">Central Notifications &amp; Orders</div>
+              <div class="repo-item-sub">Official gazetted enforcement notices</div>
+            </div>
+            <div class="repo-item-count" id="repo-central-notifs">7,340</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-item-title">Central Ordinances</div>
+              <div class="repo-item-sub">Presidential Article 123 promulgations</div>
+            </div>
+            <div class="repo-item-count" id="repo-central-ord">258</div>
+          </div>
+          <div class="repo-item">
+            <div>
+              <div class="repo-item-title">Repealed Historical Acts</div>
+              <div class="repo-item-sub">Repealed or superseded statutes</div>
+            </div>
+            <div class="repo-item-count" style="color: #cbd5e1;" id="repo-repealed">4,633</div>
+          </div>
+          <div class="repo-item" style="grid-column: 1 / -1;">
+            <div>
+              <div class="repo-item-title">State &amp; Union Territory Legislations</div>
+              <div class="repo-item-sub">Enactments across all 28 States &amp; 8 UTs</div>
+            </div>
+            <div class="repo-item-count" style="color: #c084fc;" id="repo-state-ut">114,513</div>
+          </div>
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem; font-size: 0.75rem; color: var(--text-dim);">
+          💡 <strong>Zero Ambiguity:</strong> When users ask why all downloads is ~848 files, this clarifies that 848 represents 100% of the active parent Central Bare Acts of India. The remaining 131k items comprise state-level laws, subordinate rules, regulations, notifications, and historical repealed legislation.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legacy OKF Sections Modal Stub for backwards compatibility -->
+  <div class="modal-backdrop" id="okf-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="okf-modal-title">OKF Markdown Viewer</div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <span id="okf-modal-count" style="font-size:0.75rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace;"></span>
+          <button class="btn btn-sm" onclick="closeOkfModal()">✕ Close</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+        <div id="okf-sec-tabs"></div>
+        <pre id="okf-content"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- OKF Knowledge Graph Modal -->
+  <div class="modal-backdrop" id="graph-modal">
+    <div class="modal-card" style="max-width: 1250px; height: 92vh;">
+      <div class="modal-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;overflow:hidden;max-width:70%;">
+          <span style="font-size:1.15rem;">🕸️</span>
+          <div class="modal-title" id="graph-modal-title">OKF Statutory Knowledge Graph</div>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <span id="graph-modal-stats" style="font-size:0.75rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace;"></span>
+          <button class="btn btn-sm" onclick="resetGraphView()">↺ Reset Layout</button>
+          <button class="btn btn-sm" onclick="closeGraphModal()">✕ Close</button>
+        </div>
+      </div>
+      <div style="padding:0.6rem 1rem;background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+        <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;" id="graph-filter-chips">
+          <span style="font-size:0.72rem;color:var(--text-dim);text-transform:uppercase;margin-right:0.3rem;">Filter:</span>
+          <div class="pill active" onclick="setGraphFilter('all', this)">All Nodes</div>
+          <div class="pill" style="border-color:rgba(16,185,129,0.3);color:#6ee7b7;" onclick="setGraphFilter('Obligation', this)">● Obligation</div>
+          <div class="pill" style="border-color:rgba(239,68,68,0.3);color:#fca5a5;" onclick="setGraphFilter('Prohibition', this)">● Prohibition</div>
+          <div class="pill" style="border-color:rgba(59,130,246,0.3);color:#93c5fd;" onclick="setGraphFilter('Permission', this)">● Permission</div>
+          <div class="pill" style="border-color:rgba(245,158,11,0.3);color:#fcd34d;" onclick="setGraphFilter('Definition', this)">● Definition</div>
+          <div class="pill" style="border-color:rgba(99,102,241,0.3);color:#c7d2fe;" onclick="setGraphFilter('Procedural', this)">● Procedural</div>
+          <div class="pill" style="border-color:rgba(168,85,247,0.3);color:#e9d5ff;" onclick="setGraphFilter('chapter', this)">● Chapters</div>
+          <div class="pill" style="border-color:rgba(236,72,153,0.3);color:#fbcfe8;" onclick="setGraphFilter('reference', this)">● Citations</div>
+        </div>
+        <div style="position:relative;width:240px;">
+          <input type="text" id="graph-search" placeholder="Search node in graph..." style="width:100%;background:var(--bg-base);border:1px solid var(--border);color:var(--text-main);padding:0.35rem 0.65rem;border-radius:6px;font-size:0.75rem;outline:none;" oninput="onGraphSearch(this.value)">
+        </div>
+      </div>
+      <div class="modal-body" style="position:relative;display:flex;flex:1;overflow:hidden;background:#060911;">
+        <svg id="graph-svg" style="width:100%;height:100%;display:block;cursor:grab;"></svg>
+        <div class="graph-tooltip" id="graph-tooltip"></div>
+        
+        <!-- Node Details Inspector Drawer -->
+        <div id="graph-inspector" style="position:absolute;top:0;right:-400px;width:400px;height:100%;background:rgba(15,23,42,0.95);backdrop-filter:blur(12px);border-left:1px solid var(--border);box-shadow:-4px 0 25px rgba(0,0,0,0.6);transition:right 0.25s ease;display:flex;flex-direction:column;z-index:20;">
+          <div style="padding:0.85rem 1rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--bg-card);">
+            <span style="font-weight:600;font-size:0.85rem;color:var(--text-main);" id="inspector-title">Node Inspector</span>
+            <button class="btn btn-sm" onclick="closeInspector()">✕</button>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:1rem;font-size:0.8rem;line-height:1.5;color:var(--text-muted);" id="inspector-body">
+            Click on any section or chapter node to inspect its statutory attributes.
+          </div>
+        </div>
+
+        <!-- Graph Legend Overlay -->
+        <div style="position:absolute;bottom:12px;left:12px;background:rgba(15,23,42,0.85);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:8px;padding:0.45rem 0.75rem;font-size:0.7rem;display:flex;gap:0.75rem;align-items:center;pointer-events:none;z-index:10;">
+          <div style="display:flex;align-items:center;gap:0.3rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#a855f7;"></span>Act</div>
+          <div style="display:flex;align-items:center;gap:0.3rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3b82f6;"></span>Chapter</div>
+          <div style="display:flex;align-items:center;gap:0.3rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;"></span>Obligation</div>
+          <div style="display:flex;align-items:center;gap:0.3rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4444;"></span>Prohibition</div>
+          <div style="display:flex;align-items:center;gap:0.3rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;"></span>Definition</div>
+          <div style="display:flex;align-items:center;gap:0.3rem;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#ec4899;"></span>Citation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentPage = 0;
+    const pageSize = 25;
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let searchDebounceTimer = null;
+    let totalElements = 0;
+
+    async function loadSummary() {
+      try {
+        const res = await fetch('/api/v1/sync/status');
+        const data = await res.json();
+        document.getElementById('stat-total').textContent = data.total_tracked || 0;
+        document.getElementById('stat-downloaded').textContent = data.downloaded || 0;
+        document.getElementById('stat-discovered').textContent = data.discovered || 0;
+        if (data.total_downloaded_bytes) {
+          const mb = (data.total_downloaded_bytes / (1024 * 1024)).toFixed(2);
+          document.getElementById('stat-storage').textContent = `${mb} MB on disk`;
+        }
+        if (data.latest_accessioned_date) {
+          const d = new Date(data.latest_accessioned_date);
+          document.getElementById('stat-accession').textContent = d.toISOString().split('T')[0];
+        } else {
+          document.getElementById('stat-accession').textContent = 'N/A';
+        }
+
+        // OKF compilation stats
+        const compiled = data.compiled_okf || 0;
+        const total = data.total_tracked || 848;
+        const pct = total > 0 ? Math.round(compiled / total * 100) : 0;
+        document.getElementById('stat-compiled').textContent = compiled;
+        document.getElementById('stat-compiled-sub').textContent = `${compiled} / ${total} · ${pct}%`;
+        document.getElementById('stat-sections').textContent = (data.total_sections || 0).toLocaleString();
+
+        // Global India Code repository macro counts
+        if (data.global_repository) {
+          const g = data.global_repository;
+          if (g.total_elements) {
+            const formatted = Number(g.total_elements).toLocaleString();
+            document.getElementById('stat-macro-total').textContent = formatted;
+            document.getElementById('repo-modal-total').textContent = formatted;
+          }
+          if (g.central_acts) document.getElementById('repo-central-acts').textContent = Number(g.central_acts).toLocaleString();
+          if (g.central_rules) document.getElementById('repo-central-rules').textContent = Number(g.central_rules).toLocaleString();
+          if (g.central_regulations) document.getElementById('repo-central-regs').textContent = Number(g.central_regulations).toLocaleString();
+          if (g.central_notifications) document.getElementById('repo-central-notifs').textContent = Number(g.central_notifications).toLocaleString();
+          if (g.central_ordinances) document.getElementById('repo-central-ord').textContent = Number(g.central_ordinances).toLocaleString();
+          if (g.repealed_acts) document.getElementById('repo-repealed').textContent = Number(g.repealed_acts).toLocaleString();
+          if (g.state_and_ut_items) document.getElementById('repo-state-ut').textContent = Number(g.state_and_ut_items).toLocaleString();
+        }
+      } catch (err) {
+        console.error('Failed to load summary:', err);
+      }
+    }
+
+    async function loadActs() {
+      const tbody = document.getElementById('acts-tbody');
+      try {
+        const url = `/api/v1/sync/acts?page=${currentPage}&limit=${pageSize}&status=${encodeURIComponent(currentFilter)}&search=${encodeURIComponent(currentSearch)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        totalElements = data.total;
+        renderPagination(data.total);
+
+        if (!data.acts || data.acts.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 3rem;">No statutes found matching criteria.</td></tr>`;
+          return;
+        }
+
+        let totalBytes = 0;
+        tbody.innerHTML = data.acts.map(act => {
+          if (act.pdf_size_bytes) totalBytes += act.pdf_size_bytes;
+          const year = act.act_year || '—';
+          const accession = act.accessioned_date ? act.accessioned_date.split('T')[0] : '—';
+          const handleUrl = act.handle ? `https://indiacode.gov.in/handle/${act.handle}` : '#';
+          
+          let statusBadge = '';
+          if (act.status === 'downloaded') {
+            statusBadge = `<span class="badge badge-downloaded">✓ Downloaded</span>`;
+          } else if (act.status === 'discovered') {
+            statusBadge = `<span class="badge badge-discovered">Discovered</span>`;
+          } else if (act.status === 'pending_download' || act.status === 'downloading') {
+            statusBadge = `<span class="badge badge-pending">Downloading...</span>`;
+          } else if (act.status === 'failed') {
+            statusBadge = `<span class="badge badge-failed" title="${act.last_error || ''}">Failed</span>`;
+          } else if (act.status === 'compiled_okf') {
+            const secs = act.sections_count || 0;
+            statusBadge = `<span class="badge" style="background:rgba(99,102,241,0.18);color:#a5b4fc;border:1px solid rgba(99,102,241,0.35);">✓ OKF (${secs} secs)</span>`;
+          } else {
+            statusBadge = `<span class="badge badge-discovered">${act.status}</span>`;
+          }
+
+          let pdfAsset = '—';
+          if ((act.status === 'downloaded' || act.status === 'compiled_okf') && (act.pdf_size_bytes || act.pdf_filename || act.pdf_local_path)) {
+            const kb = act.pdf_size_bytes ? (act.pdf_size_bytes / 1024).toFixed(0) : '—';
+            pdfAsset = `<span style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;">${kb !== '—' ? kb + ' KB' : 'PDF'}</span>`;
+          }
+
+          let actions = '';
+          const pdfFile = act.pdf_local_path ? act.pdf_local_path.split('/').pop() : (act.pdf_filename || act.act_uuid);
+          const rawSlug = act.okf_dir ? act.okf_dir.split('/').pop() : '';
+          const okfSlug = rawSlug || act.act_uuid;
+
+          if (act.status === 'compiled_okf') {
+            actions = `
+              <button class="btn btn-sm btn-primary" onclick="openReviewModal('${encodeURIComponent(okfSlug)}', '${encodeURIComponent(act.title)}', '${act.act_uuid}', '${encodeURIComponent(pdfFile)}')" style="background: linear-gradient(135deg, #2563eb, #4f46e5); border-color: #4f46e5; font-weight: 600; box-shadow: 0 0 10px rgba(99,102,241,0.25);" title="Compare OKF &amp; Bare Act PDF Side-by-Side">
+                ⚖️ Compare &amp; Review
+              </button>
+              <button class="btn btn-sm" onclick="openGraphModal('${encodeURIComponent(okfSlug)}', '${encodeURIComponent(act.title)}')" style="color:#c084fc;border-color:rgba(192,132,252,0.4);background:rgba(192,132,252,0.08);" title="Explore Statutory Knowledge Graph">
+                🕸️ Graph
+              </button>
+            `;
+          } else if (act.status === 'downloaded' && (act.pdf_filename || act.pdf_local_path)) {
+            actions = `
+              <button class="btn btn-sm" onclick="openReviewModal('${encodeURIComponent(okfSlug)}', '${encodeURIComponent(act.title)}', '${act.act_uuid}', '${encodeURIComponent(pdfFile)}')" title="Preview Bare Act PDF &amp; OKF Workspace">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                Preview
+              </button>
+              <a href="/api/v1/pdfs/${encodeURIComponent(pdfFile)}" download class="btn btn-sm" title="Save PDF">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              </a>
+              <button class="btn btn-sm" id="btn-compile-${act.act_uuid}" onclick="compileSingleOkf('${act.act_uuid}')" style="color:#a5b4fc;border-color:rgba(99,102,241,0.3);">
+                ⚡ OKF
+              </button>
+            `;
+          } else {
+            actions = `
+              <button class="btn btn-sm btn-primary" id="btn-dl-${act.act_uuid}" onclick="downloadSingle('${act.act_uuid}')">
+                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download
+              </button>
+            `;
+          }
+
+          return `
+            <tr>
+              <td><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #93c5fd;">${year}</span></td>
+              <td>
+                <span class="act-title">${escapeHtml(act.title)}</span>
+                <div class="act-meta">
+                  <span>UUID: ${act.act_uuid.substring(0, 8)}...</span>
+                  <span>•</span>
+                  <a href="${handleUrl}" target="_blank" rel="noopener">India Code ↗</a>
+                </div>
+              </td>
+              <td style="font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-dim);">${accession}</td>
+              <td>${statusBadge}</td>
+              <td>${pdfAsset}</td>
+              <td><div class="actions-cell">${actions}</div></td>
+            </tr>
+          `;
+        }).join('');
+
+      } catch (err) {
+        console.error('Failed to load acts:', err);
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--rose); padding: 2rem;">Error fetching data: ${err.message}</td></tr>`;
+      }
+    }
+
+    function renderPagination(total) {
+      const start = total === 0 ? 0 : currentPage * pageSize + 1;
+      const end = Math.min((currentPage + 1) * pageSize, total);
+      document.getElementById('page-info').textContent = `Showing ${start}-${end} of ${total} statutes`;
+      document.getElementById('page-current').textContent = `Page ${currentPage + 1} of ${Math.ceil(total / pageSize) || 1}`;
+      document.getElementById('btn-prev').disabled = currentPage === 0;
+      document.getElementById('btn-next').disabled = end >= total;
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        loadActs();
+      }
+    }
+
+    function nextPage() {
+      if ((currentPage + 1) * pageSize < totalElements) {
+        currentPage++;
+        loadActs();
+      }
+    }
+
+    function onSearchChange() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        currentSearch = document.getElementById('search-input').value;
+        currentPage = 0;
+        loadActs();
+      }, 250);
+    }
+
+    function setFilter(status, el) {
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      currentFilter = status;
+      currentPage = 0;
+      loadActs();
+    }
+
+    async function downloadSingle(uuid) {
+      const btn = document.getElementById(`btn-dl-${uuid}`);
+      if (btn) {
+        btn.innerHTML = `<div class="spinner"></div> Downloading...`;
+        btn.disabled = true;
+      }
+      try {
+        const res = await fetch(`/api/v1/sync/download/${uuid}`, { method: 'POST' });
+        const data = await res.json();
+        if (data.error) {
+          alert('Download error: ' + data.error);
+        }
+      } catch (err) {
+        alert('Download failed: ' + err.message);
+      } finally {
+        loadSummary();
+        loadActs();
+      }
+    }
+
+    async function triggerBatchDownload(limit) {
+      const btn = document.getElementById('btn-batch');
+      btn.innerHTML = `<div class="spinner"></div> Streaming...`;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/v1/sync/batch?limit=${limit}`, { method: 'POST' });
+        const data = await res.json();
+        alert(`Batch download complete: ${data.successful} saved, ${data.failed} failed.`);
+      } catch (err) {
+        alert('Batch error: ' + err.message);
+      } finally {
+        btn.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg> Download Next 10`;
+        btn.disabled = false;
+        loadSummary();
+        loadActs();
+      }
+    }
+
+    async function triggerSync() {
+      const btn = document.getElementById('btn-sync');
+      btn.innerHTML = `<div class="spinner"></div> Syncing...`;
+      btn.disabled = true;
+      try {
+        const res = await fetch(`/api/v1/sync/catalog?max_pages=2`, { method: 'POST' });
+        const data = await res.json();
+        alert(`Catalog sync check complete: ${data.synced} items verified on message board.`);
+      } catch (err) {
+        alert('Sync error: ' + err.message);
+      } finally {
+        btn.innerHTML = `<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg> Sync Catalog`;
+        btn.disabled = false;
+        loadSummary();
+        loadActs();
+      }
+    }
+
+    function previewPdf(filename, title) {
+      openReviewModal('', title || 'Statute PDF', '', filename);
+    }
+
+    function closePdfModal() {
+      closeReviewModal();
+    }
+
+    function openRepoModal() {
+      document.getElementById('repo-modal').classList.add('open');
+    }
+
+    function closeRepoModal() {
+      document.getElementById('repo-modal').classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ─── Side-by-Side OKF & PDF Review & Comparison Engine ─────────────────
+
+    let currentReview = {
+      slug: '',
+      title: '',
+      actUuid: '',
+      pdfFile: '',
+      pdfUrl: '',
+      sections: [],
+      indexMd: '',
+      currentSecIdx: 0,
+      activeTab: 'sections', // 'sections' or 'index'
+      renderMode: 'rendered', // 'rendered' or 'raw'
+      splitLeft: 50,
+      splitRight: 50,
+      isFullscreen: false,
+    };
+
+    function parseFrontmatter(raw) {
+      const meta = {
+        section_number: '',
+        title: '',
+        chapter: '',
+        normative_type: '',
+        status: 'in_force',
+        bailable: null,
+        cognizable: null,
+        body: raw,
+      };
+
+      if (!raw || !raw.startsWith('---')) {
+        return meta;
+      }
+
+      const endIdx = raw.indexOf('\n---', 3);
+      if (endIdx === -1) {
+        return meta;
+      }
+
+      const fmText = raw.substring(3, endIdx);
+      meta.body = raw.substring(endIdx + 4).trim();
+
+      const lines = fmText.split('\n');
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) continue;
+
+        const colonIdx = trimmed.indexOf(':');
+        if (colonIdx > 0) {
+          const key = trimmed.substring(0, colonIdx).trim();
+          let val = trimmed.substring(colonIdx + 1).trim();
+          val = val.replace(/^['"](.*)['"]$/, '$1');
+
+          if (key === 'section_number') meta.section_number = val;
+          else if (key === 'title') meta.title = val;
+          else if (key === 'chapter') meta.chapter = val;
+          else if (key === 'normative_type') meta.normative_type = val;
+          else if (key === 'status') meta.status = val;
+          else if (key === 'bailable') meta.bailable = val.toLowerCase() === 'true';
+          else if (key === 'cognizable') meta.cognizable = val.toLowerCase() === 'true';
+        }
+      }
+
+      return meta;
+    }
+
+    function renderMarkdownText(md) {
+      let body = md || '';
+      if (body.startsWith('---')) {
+        const endIdx = body.indexOf('\n---', 3);
+        if (endIdx !== -1) {
+          body = body.substring(endIdx + 4).trim();
+        }
+      }
+
+      let html = '';
+      if (window.marked && typeof window.marked.parse === 'function') {
+        try {
+          html = window.marked.parse(body);
+        } catch (e) {
+          html = '';
+        }
+      }
+      
+      if (!html) {
+        // Resilient fallback parser
+        let escaped = escapeHtml(body)
+          .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+          .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+          .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+          .replace(/^#### (.*$)/gim, '<h4>$1</h4>')
+          .replace(/^> (.*$)/gim, '<blockquote>$1</blockquote>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>')
+          .replace(/`([^`]+)`/g, '<code>$1</code>')
+          .replace(/\n\n/g, '</p><p>')
+          .replace(/\n/g, '<br>');
+        html = '<p>' + escaped + '</p>';
+      }
+
+      // Automatically style citations & cross references
+      html = html.replace(/\b(Sections?|S\.)\s+(\d+[A-Z]*(?:\(\d+\))*)\b/gi, '<span class="sec-ref-badge">$1 $2</span>');
+
+      return html;
+    }
+
+    async function openReviewModal(encodedSlug, encodedTitle, actUuid, encodedPdfFile) {
+      const slug = decodeURIComponent(encodedSlug || '');
+      const title = decodeURIComponent(encodedTitle || '');
+      const pdfFile = decodeURIComponent(encodedPdfFile || '');
+
+      currentReview.slug = slug;
+      currentReview.title = title;
+      currentReview.actUuid = actUuid || '';
+      currentReview.pdfFile = pdfFile;
+      currentReview.sections = [];
+      currentReview.indexMd = '';
+      currentReview.currentSecIdx = 0;
+      currentReview.activeTab = 'sections';
+
+      document.getElementById('review-modal-title').textContent = title || slug || 'Statute Review & Comparison';
+      document.getElementById('review-sec-count-badge').textContent = 'Loading OKF...';
+      document.getElementById('review-pdf-badge').textContent = pdfFile ? pdfFile : 'Locating Bare Act PDF...';
+
+      // Open modal
+      document.getElementById('review-modal').classList.add('open');
+
+      // Reset split to 50:50 and tabs
+      setReviewSplit(50, 50, document.getElementById('btn-split-50'));
+      switchOkfViewTab('sections');
+      setOkfRenderMode('rendered');
+
+      const searchInput = document.getElementById('review-sec-search');
+      if (searchInput) searchInput.value = '';
+
+      // Set up PDF right pane
+      const pdfFrame = document.getElementById('review-pdf-frame');
+      const pdfFallback = document.getElementById('review-pdf-fallback');
+      const pdfOpenLink = document.getElementById('review-pdf-open-tab');
+      const pdfDlLink = document.getElementById('review-pdf-download');
+
+      let resolvedPdfUrl = '';
+      if (pdfFile && pdfFile !== 'null' && pdfFile !== 'undefined') {
+        resolvedPdfUrl = `/api/v1/pdfs/${encodeURIComponent(pdfFile)}`;
+      } else if (actUuid) {
+        resolvedPdfUrl = `/api/v1/sync/pdf/${encodeURIComponent(actUuid)}`;
+      }
+
+      if (resolvedPdfUrl) {
+        pdfFrame.style.display = 'block';
+        if (pdfFallback) pdfFallback.style.display = 'none';
+        pdfFrame.src = resolvedPdfUrl;
+        if (pdfOpenLink) pdfOpenLink.href = resolvedPdfUrl;
+        if (pdfDlLink) pdfDlLink.href = resolvedPdfUrl;
+        document.getElementById('review-pdf-filename').textContent = pdfFile || `${actUuid.substring(0, 8)}.pdf`;
+      } else {
+        pdfFrame.src = 'about:blank';
+        pdfFrame.style.display = 'none';
+        if (pdfFallback) pdfFallback.style.display = 'flex';
+      }
+
+      // Load OKF Sections & Index from backend
+      const targetIdentifier = slug || actUuid;
+      document.getElementById('review-rendered-container').innerHTML = '<div style="padding:3rem 1rem;text-align:center;color:var(--text-dim);"><div class="spinner" style="margin:0 auto 0.75rem auto;"></div>Loading OKF Sections...</div>';
+      document.getElementById('review-raw-container').textContent = 'Loading OKF Sections...';
+      document.getElementById('review-sec-dropdown').innerHTML = '<option value="">Loading sections...</option>';
+      document.getElementById('review-sec-pills').innerHTML = '';
+
+      try {
+        let res = await fetch(`/api/v1/okf/sections/${encodeURIComponent(targetIdentifier)}`);
+        let data = await res.json();
+        if (data.error && actUuid && targetIdentifier !== actUuid) {
+          res = await fetch(`/api/v1/okf/sections/${encodeURIComponent(actUuid)}`);
+          data = await res.json();
+        }
+
+        if (data.error) {
+          document.getElementById('review-rendered-container').innerHTML = `
+            <div style="padding:2.5rem 1rem;color:var(--rose);text-align:center;">
+              <div style="font-weight:600;font-size:1rem;margin-bottom:0.5rem;">Could not load OKF sections</div>
+              <div style="font-size:0.8rem;color:var(--text-dim);margin-bottom:1.5rem;">${escapeHtml(data.error)}</div>
+              ${actUuid ? `<button class="btn btn-sm" onclick="compileSingleOkf('${actUuid}')" style="color:#a5b4fc;border-color:rgba(99,102,241,0.4);">⚡ Compile this Act to OKF</button>` : ''}
+            </div>
+          `;
+          document.getElementById('review-raw-container').textContent = `Error: ${data.error}`;
+          document.getElementById('review-sec-count-badge').textContent = 'No OKF Data';
+          return;
+        }
+
+        currentReview.sections = data.sections || [];
+        currentReview.indexMd = data.index_markdown || '';
+        if (data.title && !currentReview.title) {
+          currentReview.title = data.title;
+          document.getElementById('review-modal-title').textContent = data.title;
+        }
+
+        // If backend resolved PDF URL and right pane wasn't set or had placeholder, bind it now
+        if (data.pdf_url && (!resolvedPdfUrl || pdfFrame.style.display === 'none')) {
+          pdfFrame.src = data.pdf_url;
+          pdfFrame.style.display = 'block';
+          if (pdfFallback) pdfFallback.style.display = 'none';
+          if (pdfOpenLink) pdfOpenLink.href = data.pdf_url;
+          if (pdfDlLink) pdfDlLink.href = data.pdf_url;
+          if (data.pdf_filename) {
+            document.getElementById('review-pdf-filename').textContent = data.pdf_filename;
+            document.getElementById('review-pdf-badge').textContent = data.pdf_filename;
+          }
+        }
+
+        document.getElementById('review-sec-count-badge').textContent = `${currentReview.sections.length} Sections (${data.act_slug || slug})`;
+
+        // Populate Section Dropdown
+        const dropdown = document.getElementById('review-sec-dropdown');
+        dropdown.innerHTML = currentReview.sections.map((s, i) => {
+          const meta = parseFrontmatter(s.content || '');
+          const secNum = meta.section_number || `${i + 1}`;
+          const secTitle = meta.title ? ` - ${meta.title}` : '';
+          return `<option value="${i}">Sec. ${secNum}${secTitle}</option>`;
+        }).join('');
+
+        // Populate bottom Section Pills
+        const pillsEl = document.getElementById('review-sec-pills');
+        pillsEl.innerHTML = currentReview.sections.map((s, i) => {
+          const meta = parseFrontmatter(s.content || '');
+          const secNum = meta.section_number || `${i + 1}`;
+          const titleAttr = meta.title ? `title="${escapeHtml(meta.title)}"` : '';
+          return `<button class="review-sec-pill ${i===0?'active':''}" id="rev-pill-${i}" ${titleAttr} onclick="showReviewSection(${i})">S.${secNum}</button>`;
+        }).join('');
+
+        if (currentReview.sections.length > 0) {
+          showReviewSection(0);
+        } else if (currentReview.indexMd) {
+          switchOkfViewTab('index');
+        } else {
+          document.getElementById('review-rendered-container').innerHTML = '<div style="padding:2rem;color:var(--text-dim);text-align:center;">No OKF sections or index found.</div>';
+        }
+
+      } catch (err) {
+        document.getElementById('review-rendered-container').innerHTML = `<div style="padding:2rem;color:var(--rose);text-align:center;">Error loading sections: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function showReviewSection(idx) {
+      if (!currentReview.sections || currentReview.sections.length === 0) return;
+      idx = Math.max(0, Math.min(idx, currentReview.sections.length - 1));
+      currentReview.currentSecIdx = idx;
+
+      const sec = currentReview.sections[idx];
+      const meta = parseFrontmatter(sec.content || '');
+
+      // Update dropdown
+      const dd = document.getElementById('review-sec-dropdown');
+      if (dd) dd.value = idx;
+
+      // Update pills active highlight
+      document.querySelectorAll('.review-sec-pill').forEach((pill, i) => {
+        if (i === idx) {
+          pill.classList.add('active');
+          pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+
+      // Update Metadata Inspector Strip
+      const normativeEl = document.getElementById('meta-pill-normative');
+      if (meta.normative_type) {
+        normativeEl.style.display = 'inline-flex';
+        normativeEl.textContent = meta.normative_type.toUpperCase();
+        const normLower = meta.normative_type.toLowerCase();
+        if (normLower.includes('obligation')) {
+          normativeEl.style.background = 'rgba(16, 185, 129, 0.15)';
+          normativeEl.style.color = '#34d399';
+          normativeEl.style.borderColor = 'rgba(16, 185, 129, 0.35)';
+        } else if (normLower.includes('prohibition')) {
+          normativeEl.style.background = 'rgba(239, 68, 68, 0.15)';
+          normativeEl.style.color = '#f87171';
+          normativeEl.style.borderColor = 'rgba(239, 68, 68, 0.35)';
+        } else if (normLower.includes('permission')) {
+          normativeEl.style.background = 'rgba(14, 165, 233, 0.15)';
+          normativeEl.style.color = '#38bdf8';
+          normativeEl.style.borderColor = 'rgba(14, 165, 233, 0.35)';
+        } else {
+          normativeEl.style.background = 'rgba(245, 158, 11, 0.15)';
+          normativeEl.style.color = '#fbbf24';
+          normativeEl.style.borderColor = 'rgba(245, 158, 11, 0.35)';
+        }
+      } else {
+        normativeEl.style.display = 'none';
+      }
+
+      const temporalEl = document.getElementById('meta-pill-temporal');
+      if (meta.status) {
+        temporalEl.style.display = 'inline-flex';
+        temporalEl.textContent = meta.status === 'in_force' ? 'IN FORCE' : meta.status.toUpperCase();
+        temporalEl.style.background = 'rgba(59, 130, 246, 0.12)';
+        temporalEl.style.color = '#93c5fd';
+        temporalEl.style.borderColor = 'rgba(59, 130, 246, 0.3)';
+      } else {
+        temporalEl.style.display = 'none';
+      }
+
+      const chapterEl = document.getElementById('meta-pill-chapter');
+      if (meta.chapter) {
+        chapterEl.style.display = 'inline-flex';
+        chapterEl.textContent = meta.chapter;
+        chapterEl.style.background = 'rgba(99, 102, 241, 0.12)';
+        chapterEl.style.color = '#c7d2fe';
+        chapterEl.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+      } else {
+        chapterEl.style.display = 'none';
+      }
+
+      const penalEl = document.getElementById('meta-pill-penal');
+      if (meta.cognizable !== null || meta.bailable !== null) {
+        penalEl.style.display = 'inline-flex';
+        const parts = [];
+        if (meta.cognizable !== null) parts.push(meta.cognizable ? 'Cognizable' : 'Non-Cognizable');
+        if (meta.bailable !== null) parts.push(meta.bailable ? 'Bailable' : 'Non-Bailable');
+        penalEl.textContent = parts.join(' • ');
+        penalEl.style.background = 'rgba(168, 85, 247, 0.12)';
+        penalEl.style.color = '#d8b4fe';
+        penalEl.style.borderColor = 'rgba(168, 85, 247, 0.3)';
+      } else {
+        penalEl.style.display = 'none';
+      }
+
+      // Update content containers
+      document.getElementById('review-raw-container').textContent = sec.content || '';
+      document.getElementById('review-rendered-container').innerHTML = renderMarkdownText(sec.content || '');
+
+      // Reset scroll position
+      const scrollWrap = document.getElementById('review-okf-scroll');
+      if (scrollWrap) scrollWrap.scrollTop = 0;
+    }
+
+    function prevSection() {
+      if (currentReview.activeTab === 'index') {
+        switchOkfViewTab('sections');
+        return;
+      }
+      if (currentReview.currentSecIdx > 0) {
+        showReviewSection(currentReview.currentSecIdx - 1);
+      }
+    }
+
+    function nextSection() {
+      if (currentReview.activeTab === 'index') {
+        switchOkfViewTab('sections');
+        return;
+      }
+      if (currentReview.currentSecIdx < currentReview.sections.length - 1) {
+        showReviewSection(currentReview.currentSecIdx + 1);
+      }
+    }
+
+    function onSectionSelectChange(val) {
+      if (val !== '' && !isNaN(val)) {
+        showReviewSection(parseInt(val, 10));
+      }
+    }
+
+    function filterSectionDropdown() {
+      const query = (document.getElementById('review-sec-search').value || '').trim().toLowerCase();
+      const dropdown = document.getElementById('review-sec-dropdown');
+      if (!dropdown || !currentReview.sections) return;
+
+      dropdown.innerHTML = '';
+      let matchCount = 0;
+
+      currentReview.sections.forEach((s, i) => {
+        const meta = parseFrontmatter(s.content || '');
+        const secNum = meta.section_number || `${i + 1}`;
+        const secTitle = meta.title || s.file || '';
+        const label = `Sec. ${secNum}: ${secTitle}`;
+
+        if (!query || secNum.toLowerCase().includes(query) || secTitle.toLowerCase().includes(query) || (s.content && s.content.toLowerCase().includes(query))) {
+          const opt = document.createElement('option');
+          opt.value = i;
+          opt.textContent = label;
+          if (i === currentReview.currentSecIdx) opt.selected = true;
+          dropdown.appendChild(opt);
+          matchCount++;
+        }
+      });
+
+      if (matchCount === 0) {
+        const opt = document.createElement('option');
+        opt.value = "";
+        opt.textContent = "No matching sections";
+        dropdown.appendChild(opt);
+      }
+    }
+
+    function switchOkfViewTab(tab) {
+      currentReview.activeTab = tab;
+      const btnSec = document.getElementById('btn-tab-sections');
+      const btnIdx = document.getElementById('btn-tab-index');
+      const secControls = document.getElementById('review-sec-nav-controls');
+      const secPills = document.getElementById('review-sec-pills');
+      const metaStrip = document.getElementById('review-meta-strip');
+
+      if (tab === 'index') {
+        btnIdx.classList.add('active');
+        btnIdx.style.color = '#fff';
+        btnSec.classList.remove('active');
+        btnSec.style.color = 'var(--text-muted)';
+        if (secControls) secControls.style.display = 'none';
+        if (secPills) secPills.style.display = 'none';
+        if (metaStrip) metaStrip.style.display = 'none';
+
+        const indexContent = currentReview.indexMd || `# ${currentReview.title || 'Act Index'}\n\n*Statute index and preamble overview not generated yet.*`;
+        document.getElementById('review-raw-container').textContent = indexContent;
+        document.getElementById('review-rendered-container').innerHTML = renderMarkdownText(indexContent);
+      } else {
+        btnSec.classList.add('active');
+        btnSec.style.color = '#fff';
+        btnIdx.classList.remove('active');
+        btnIdx.style.color = 'var(--text-muted)';
+        if (secControls) secControls.style.display = 'flex';
+        if (secPills) secPills.style.display = 'flex';
+        if (metaStrip) metaStrip.style.display = 'flex';
+
+        showReviewSection(currentReview.currentSecIdx);
+      }
+    }
+
+    function setOkfRenderMode(mode) {
+      currentReview.renderMode = mode;
+      const btnRendered = document.getElementById('btn-mode-rendered');
+      const btnRaw = document.getElementById('btn-mode-raw');
+      const renderedContainer = document.getElementById('review-rendered-container');
+      const rawContainer = document.getElementById('review-raw-container');
+
+      if (mode === 'raw') {
+        btnRaw.classList.add('active');
+        btnRendered.classList.remove('active');
+        rawContainer.style.display = 'block';
+        renderedContainer.style.display = 'none';
+      } else {
+        btnRendered.classList.add('active');
+        btnRaw.classList.remove('active');
+        renderedContainer.style.display = 'block';
+        rawContainer.style.display = 'none';
+      }
+    }
+
+    function setReviewSplit(leftPct, rightPct, btn) {
+      currentReview.splitLeft = leftPct;
+      currentReview.splitRight = rightPct;
+
+      document.querySelectorAll('.review-split-controls .split-btn').forEach(b => {
+        b.classList.remove('active');
+      });
+      if (btn) btn.classList.add('active');
+
+      const leftPane = document.getElementById('review-left-pane');
+      const rightPane = document.getElementById('review-right-pane');
+
+      if (leftPct === 0) {
+        leftPane.style.display = 'none';
+        rightPane.style.display = 'flex';
+        rightPane.style.flex = '1 1 100%';
+      } else if (rightPct === 0) {
+        rightPane.style.display = 'none';
+        leftPane.style.display = 'flex';
+        leftPane.style.flex = '1 1 100%';
+      } else {
+        leftPane.style.display = 'flex';
+        rightPane.style.display = 'flex';
+        leftPane.style.flex = `${leftPct} ${leftPct} ${leftPct}%`;
+        rightPane.style.flex = `${rightPct} ${rightPct} ${rightPct}%`;
+      }
+    }
+
+    function toggleReviewFullscreen() {
+      const card = document.getElementById('review-modal-card');
+      const icon = document.getElementById('fullscreen-icon');
+      currentReview.isFullscreen = !currentReview.isFullscreen;
+      if (currentReview.isFullscreen) {
+        card.classList.add('fullscreen');
+        if (icon) icon.textContent = '🗗';
+      } else {
+        card.classList.remove('fullscreen');
+        if (icon) icon.textContent = '⛶';
+      }
+    }
+
+    function copyCurrentOkf() {
+      let text = '';
+      if (currentReview.activeTab === 'index') {
+        text = currentReview.indexMd || '';
+      } else if (currentReview.sections && currentReview.sections[currentReview.currentSecIdx]) {
+        text = currentReview.sections[currentReview.currentSecIdx].content || '';
+      }
+      if (!text) return;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const origTitle = document.getElementById('review-modal-title').textContent;
+        document.getElementById('review-modal-title').textContent = '✓ OKF Markdown Copied to Clipboard!';
+        setTimeout(() => {
+          document.getElementById('review-modal-title').textContent = currentReview.title || origTitle;
+        }, 1500);
+      }).catch(() => {
+        alert('Copied to clipboard');
+      });
+    }
+
+    function closeReviewModal() {
+      document.getElementById('review-modal').classList.remove('open');
+      document.getElementById('review-pdf-frame').src = 'about:blank';
+      document.getElementById('review-raw-container').textContent = '';
+      document.getElementById('review-rendered-container').innerHTML = '';
+      currentReview.sections = [];
+      currentReview.indexMd = '';
+    }
+
+    // Keyboard Shortcuts for Review Modal
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('review-modal');
+      if (!modal || !modal.classList.contains('open')) return;
+
+      const target = e.target;
+      const isInput = target.tagName === 'INPUT' || target.tagName === 'SELECT' || target.tagName === 'TEXTAREA';
+
+      if (e.key === 'Escape') {
+        closeReviewModal();
+        return;
+      }
+
+      if (isInput) return;
+
+      if (e.key === 'ArrowLeft' || e.key === '[') {
+        e.preventDefault();
+        prevSection();
+      } else if (e.key === 'ArrowRight' || e.key === ']') {
+        e.preventDefault();
+        nextSection();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        setOkfRenderMode(currentReview.renderMode === 'rendered' ? 'raw' : 'rendered');
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleReviewFullscreen();
+      }
+    });
+
+    // Backwards-compatible aliases for legacy callers
+    async function viewOkfSections(encodedSlug, encodedTitle, actUuid) {
+      openReviewModal(encodedSlug, encodedTitle, actUuid);
+    }
+
+    function showOkfSection(idx, btn) {
+      showReviewSection(idx);
+    }
+
+    function closeOkfModal() {
+      closeReviewModal();
+    }
+
+    // ─── OKF Graph UI Engine (D3 Force Graph) ──────────────────────────────
+
+    let graphSimulation = null;
+    let graphData = null;
+    let graphZoom = null;
+    let activeFilter = 'all';
+
+    const groupColorMap = {
+      'act': '#a855f7',
+      'chapter': '#3b82f6',
+      'Obligation': '#10b981',
+      'Prohibition': '#ef4444',
+      'Permission': '#0ea5e9',
+      'Definition': '#f59e0b',
+      'Procedural': '#6366f1',
+      'reference': '#ec4899',
+      'era': '#8b5cf6',
+      'Modern Sanhitas & Digital (2023-Present)': '#10b981',
+      'Post-Millennial Governance (2000-2022)': '#3b82f6',
+      'Republic of India (1950-1999)': '#f59e0b',
+      'Colonial Era In Force (Pre-1950)': '#ec4899'
+    };
+
+    async function openGraphModal(encodedSlug, encodedTitle) {
+      const slug = decodeURIComponent(encodedSlug || '');
+      const title = decodeURIComponent(encodedTitle || 'Act Graph');
+      document.getElementById('graph-modal-title').textContent = `🕸️ ${title} — Statutory Knowledge Graph`;
+      document.getElementById('graph-modal-stats').textContent = 'Loading graph topology...';
+      document.getElementById('graph-inspector').style.right = '-400px';
+      document.getElementById('graph-modal').classList.add('open');
+
+      try {
+        const res = await fetch(`/api/v1/okf/graph/${encodeURIComponent(slug)}`);
+        const data = await res.json();
+        if (data.error) {
+          alert('Graph load error: ' + data.error);
+          closeGraphModal();
+          return;
+        }
+        renderD3Graph(data, false);
+      } catch (err) {
+        alert('Failed to load graph: ' + err.message);
+        closeGraphModal();
+      }
+    }
+
+    async function openCorpusGraphModal() {
+      document.getElementById('graph-modal-title').textContent = '🕸️ All-India Statutory Corpus Knowledge Graph';
+      document.getElementById('graph-modal-stats').textContent = 'Synthesizing legislative network...';
+      document.getElementById('graph-inspector').style.right = '-400px';
+      document.getElementById('graph-modal').classList.add('open');
+
+      try {
+        const res = await fetch('/api/v1/okf/corpus-graph');
+        const data = await res.json();
+        if (data.error) {
+          alert('Corpus graph error: ' + data.error);
+          closeGraphModal();
+          return;
+        }
+        renderD3Graph(data, true);
+      } catch (err) {
+        alert('Failed to load corpus graph: ' + err.message);
+        closeGraphModal();
+      }
+    }
+
+    function closeGraphModal() {
+      document.getElementById('graph-modal').classList.remove('open');
+      if (graphSimulation) {
+        graphSimulation.stop();
+        graphSimulation = null;
+      }
+      d3.select('#graph-svg').selectAll('*').remove();
+      document.getElementById('graph-tooltip').style.opacity = '0';
+    }
+
+    function renderD3Graph(data, isCorpus) {
+      graphData = data;
+      const svg = d3.select('#graph-svg');
+      svg.selectAll('*').remove();
+
+      const container = svg.node().parentElement;
+      const width = container.clientWidth || 1000;
+      const height = container.clientHeight || 650;
+
+      svg.attr('viewBox', [0, 0, width, height]);
+
+      document.getElementById('graph-modal-stats').textContent = 
+        `${data.nodes.length} nodes · ${data.links.length} relationships`;
+
+      const g = svg.append('g');
+
+      // Zoom behavior
+      graphZoom = d3.zoom()
+        .scaleExtent([0.15, 5])
+        .on('zoom', (event) => {
+          g.attr('transform', event.transform);
+        });
+
+      svg.call(graphZoom);
+
+      // Simulation forces
+      const simulation = d3.forceSimulation(data.nodes)
+        .force('link', d3.forceLink(data.links).id(d => d.id).distance(d => {
+          if (d.relation === 'contains') return isCorpus ? 90 : 60;
+          if (d.relation === 'replaces') return 120;
+          return 75;
+        }))
+        .force('charge', d3.forceManyBody().strength(isCorpus ? -160 : -110))
+        .force('center', d3.forceCenter(width / 2, height / 2))
+        .force('collision', d3.forceCollide().radius(d => (d.val || 10) + 6));
+
+      graphSimulation = simulation;
+
+      // Draw links
+      const link = g.append('g')
+        .attr('class', 'links')
+        .selectAll('line')
+        .data(data.links)
+        .join('line')
+        .attr('class', 'graph-link')
+        .attr('stroke', d => {
+          if (d.relation === 'replaces') return '#ef4444';
+          if (d.relation === 'cites') return '#ec4899';
+          return 'rgba(148, 163, 184, 0.35)';
+        })
+        .attr('stroke-width', d => d.relation === 'replaces' ? 2.5 : 1.2)
+        .attr('stroke-dasharray', d => d.relation === 'cites' ? '4 3' : 'none');
+
+      // Drag behavior
+      const drag = d3.drag()
+        .on('start', (event, d) => {
+          if (!event.active) simulation.alphaTarget(0.3).restart();
+          d.fx = d.x;
+          d.fy = d.y;
+        })
+        .on('drag', (event, d) => {
+          d.fx = event.x;
+          d.fy = event.y;
+        })
+        .on('end', (event, d) => {
+          if (!event.active) simulation.alphaTarget(0);
+          d.fx = null;
+          d.fy = null;
+        });
+
+      // Draw nodes
+      const node = g.append('g')
+        .attr('class', 'nodes')
+        .selectAll('g')
+        .data(data.nodes)
+        .join('g')
+        .attr('class', 'graph-node')
+        .call(drag);
+
+      const tooltip = document.getElementById('graph-tooltip');
+
+      node.append('circle')
+        .attr('r', d => d.val || 10)
+        .attr('fill', d => groupColorMap[d.group] || groupColorMap[d.type] || '#64748b')
+        .attr('stroke', '#0f172a')
+        .attr('stroke-width', 2);
+
+      // Node labels for Act and Chapters
+      node.append('text')
+        .text(d => {
+          if (d.type === 'act' || d.type === 'chapter' || d.type === 'era') {
+            return (d.name || d.id).substring(0, 24);
+          }
+          if (d.section_number) {
+            return `§ ${d.section_number}`;
+          }
+          return (d.name || '').substring(0, 14);
+        })
+        .attr('x', d => (d.val || 10) + 4)
+        .attr('y', 4)
+        .attr('font-size', d => d.type === 'act' ? '12px' : '9px')
+        .attr('font-family', "'JetBrains Mono', monospace")
+        .attr('fill', '#cbd5e1')
+        .attr('pointer-events', 'none');
+
+      // Interactions
+      node.on('mouseover', (event, d) => {
+        tooltip.style.opacity = '1';
+        tooltip.style.left = (event.pageX + 12) + 'px';
+        tooltip.style.top = (event.pageY - 28) + 'px';
+        let html = `<strong>${escapeHtml(d.name || d.id)}</strong>`;
+        if (d.chapter) html += `<br><span style="color:#94a3b8;">${escapeHtml(d.chapter)}</span>`;
+        if (d.normative_type) html += `<br><span style="color:#6ee7b7;font-weight:600;">Norm: ${d.normative_type}</span>`;
+        if (d.sections_count) html += `<br><span style="color:#93c5fd;">${d.sections_count} sections</span>`;
+        if (d.era) html += `<br><span style="color:#c084fc;">${escapeHtml(d.era)}</span>`;
+        tooltip.innerHTML = html;
+
+        // Dim unconnected links
+        link.style('stroke-opacity', l => (l.source === d || l.target === d) ? 1 : 0.1);
+      })
+      .on('mousemove', (event) => {
+        tooltip.style.left = (event.pageX + 12) + 'px';
+        tooltip.style.top = (event.pageY - 28) + 'px';
+      })
+      .on('mouseout', () => {
+        tooltip.style.opacity = '0';
+        link.style('stroke-opacity', 0.45);
+      })
+      .on('click', (event, d) => {
+        event.stopPropagation();
+        inspectNode(d);
+      });
+
+      simulation.on('tick', () => {
+        link
+          .attr('x1', d => d.source.x)
+          .attr('y1', d => d.source.y)
+          .attr('x2', d => d.target.x)
+          .attr('y2', d => d.target.y);
+
+        node.attr('transform', d => `translate(${d.x},${d.y})`);
+      });
+    }
+
+    function inspectNode(d) {
+      const inspector = document.getElementById('graph-inspector');
+      const title = document.getElementById('inspector-title');
+      const body = document.getElementById('inspector-body');
+
+      title.textContent = d.name || d.id;
+      inspector.style.right = '0';
+
+      let html = `<div style="display:flex;flex-direction:column;gap:0.75rem;">`;
+
+      // Type Badge
+      html += `<div style="display:flex;gap:0.4rem;align-items:center;">
+        <span class="okf-meta-pill" style="background:rgba(99,102,241,0.18);color:#a5b4fc;border:1px solid rgba(99,102,241,0.35);">${d.type.toUpperCase()}</span>`;
+      if (d.normative_type) {
+        const c = groupColorMap[d.normative_type] || '#60a5fa';
+        html += `<span class="okf-meta-pill" style="background:${c}22;color:${c};border:1px solid ${c}55;">${d.normative_type}</span>`;
+      }
+      if (d.cognizable) {
+        html += `<span class="okf-meta-pill" style="background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid rgba(239,68,68,0.3);">Cognizable</span>`;
+      }
+      if (d.bailable !== undefined) {
+        html += `<span class="okf-meta-pill" style="background:rgba(16,185,129,0.15);color:#6ee7b7;border:1px solid rgba(16,185,129,0.3);">${d.bailable ? 'Bailable' : 'Non-Bailable'}</span>`;
+      }
+      html += `</div>`;
+
+      if (d.chapter) {
+        html += `<div style="font-size:0.75rem;color:var(--text-dim);">Chapter: <strong style="color:#cbd5e1;">${escapeHtml(d.chapter)}</strong></div>`;
+      }
+
+      if (d.cross_references && d.cross_references.length > 0) {
+        html += `<div>
+          <div style="font-size:0.72rem;color:var(--text-dim);text-transform:uppercase;margin-bottom:0.3rem;">Cross-References &amp; Citations:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.3rem;">
+            ${d.cross_references.map(r => `<span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;background:rgba(236,72,153,0.15);color:#f472b6;border:1px solid rgba(236,72,153,0.3);padding:0.15rem 0.45rem;border-radius:4px;">${escapeHtml(r)}</span>`).join('')}
+          </div>
+        </div>`;
+      }
+
+      if (d.content) {
+        html += `<div>
+          <div style="font-size:0.72rem;color:var(--text-dim);text-transform:uppercase;margin-bottom:0.3rem;">Statutory Text Preview:</div>
+          <pre style="font-family:'JetBrains Mono',monospace;font-size:0.725rem;line-height:1.55;background:var(--bg-base);padding:0.75rem;border-radius:6px;border:1px solid var(--border);white-space:pre-wrap;word-break:break-word;color:#e2e8f0;max-height:300px;overflow-y:auto;">${escapeHtml(d.content)}</pre>
+        </div>`;
+      }
+
+      html += `</div>`;
+      body.innerHTML = html;
+    }
+
+    function closeInspector() {
+      document.getElementById('graph-inspector').style.right = '-400px';
+    }
+
+    function resetGraphView() {
+      const svg = d3.select('#graph-svg');
+      if (graphZoom) {
+        svg.transition().duration(600).call(graphZoom.transform, d3.zoomIdentity);
+      }
+      if (graphSimulation) {
+        graphSimulation.alpha(0.6).restart();
+      }
+    }
+
+    function setGraphFilter(filterGroup, el) {
+      document.querySelectorAll('#graph-filter-chips .pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      activeFilter = filterGroup;
+
+      d3.selectAll('.graph-node').each(function(d) {
+        const matches = (filterGroup === 'all') ||
+                        (d.group === filterGroup) ||
+                        (d.normative_type === filterGroup) ||
+                        (d.type === filterGroup);
+        d3.select(this)
+          .style('opacity', matches ? 1 : 0.15)
+          .style('pointer-events', matches ? 'all' : 'none');
+      });
+
+      d3.selectAll('.graph-link').style('opacity', filterGroup === 'all' ? 0.45 : 0.1);
+    }
+
+    function onGraphSearch(query) {
+      const q = (query || '').toLowerCase().trim();
+      d3.selectAll('.graph-node').each(function(d) {
+        const name = (d.name || '').toLowerCase();
+        const sec = (d.section_number || '').toLowerCase();
+        const matches = !q || name.includes(q) || sec.includes(q);
+        d3.select(this)
+          .style('opacity', matches ? 1 : 0.15);
+      });
+    }
+
+    // ─── Main View Switcher ────────────────────────────────────────────────
+    function switchMainView(view) {
+      const viewDash = document.getElementById('view-dashboard');
+      const viewPlay = document.getElementById('view-playground');
+      const btnDash = document.getElementById('tab-btn-dashboard');
+      const btnPlay = document.getElementById('tab-btn-playground');
+
+      if (view === 'playground') {
+        viewDash.style.display = 'none';
+        viewPlay.style.display = 'block';
+        btnDash.classList.remove('active');
+        btnPlay.classList.add('active');
+        history.replaceState(null, '', '#playground');
+        if (!window.playgroundInitialized) {
+          initPlayground();
+          window.playgroundInitialized = true;
+        }
+      } else {
+        viewDash.style.display = 'block';
+        viewPlay.style.display = 'none';
+        btnDash.classList.add('active');
+        btnPlay.classList.remove('active');
+        history.replaceState(null, '', '#dashboard');
+      }
+    }
+
+    // ─── OKF API Playground Engine ──────────────────────────────────────────
+    const endpointDefs = {
+      search: {
+        method: 'GET',
+        path: '/api/v1/search',
+        desc: 'BM25 Okapi full-text search across 29,844 OKF statutory sections with legal synonym expansion.',
+        params: [
+          { id: 'q', label: 'Search Query', type: 'text', default: 'theft', desc: 'Natural language phrase or legal concept (e.g. "theft by clerk", "dishonest misappropriation")' },
+          { id: 'act_id', label: 'Act Filter (optional)', type: 'text', default: '', desc: 'Filter by specific Act ID or slug, e.g. "IN-ACT-2023-bharatiya-nyaya-sanhita-2023"' },
+          { id: 'limit', label: 'Limit', type: 'number', default: '5', desc: 'Maximum number of results to return (1 to 50)' }
+        ]
+      },
+      get_section: {
+        method: 'GET',
+        path: '/api/v1/statutes/{act_id}/sections/{sec_id}',
+        desc: 'Retrieves the complete Open Knowledge Format markdown document with parsed YAML frontmatter and statutory body.',
+        params: [
+          { id: 'act_id', label: 'Act ID or Slug', type: 'text', default: 'in-act-2023-bharatiya-nyaya-sanhita-2023', desc: 'Act directory slug or official identifier' },
+          { id: 'sec_id', label: 'Section Number', type: 'text', default: '303', desc: 'Section identifier, e.g. "303", "318", "1", "43A"' }
+        ]
+      },
+      resolve: {
+        method: 'GET',
+        path: '/api/v1/resolve',
+        desc: 'Deterministic O(1) Trie citation normalizer that maps informal or legacy citations to canonical OKF file paths.',
+        params: [
+          { id: 'citation', label: 'Raw Citation String', type: 'text', default: 'S. 420 IPC', desc: 'Try formats like "S. 420 IPC", "BNS 303", "BNS 318(4)", "Section 43A IT Act"' }
+        ]
+      },
+      outline: {
+        method: 'GET',
+        path: '/api/v1/statutes/{act_id}/outline',
+        desc: 'Retrieves the act manifest (index.md) including preamble, statement of objects, and chapter arrangement.',
+        params: [
+          { id: 'act_id', label: 'Act ID or Slug', type: 'text', default: 'in-act-2023-bharatiya-nyaya-sanhita-2023', desc: 'Act slug, e.g. "in-act-2023-bharatiya-nyaya-sanhita-2023"' }
+        ]
+      },
+      list_sections: {
+        method: 'GET',
+        path: '/api/v1/okf/sections/{act_slug}',
+        desc: 'Fetches all compiled OKF sections for an act in natural numeric order along with metadata and PDF link.',
+        params: [
+          { id: 'act_slug', label: 'Act Directory Slug', type: 'text', default: 'in-act-2023-bharatiya-nyaya-sanhita-2023', desc: 'Slug in knowledge-base/central-acts/' }
+        ]
+      },
+      act_graph: {
+        method: 'GET',
+        path: '/api/v1/okf/graph/{act_slug}',
+        desc: 'Retrieves knowledge graph nodes (Act -> Chapters -> Sections -> Cites) formatted for D3 force simulation.',
+        params: [
+          { id: 'act_slug', label: 'Act Directory Slug', type: 'text', default: 'in-act-2023-bharatiya-nyaya-sanhita-2023', desc: 'Act slug, e.g. "in-act-2023-bharatiya-nyaya-sanhita-2023"' }
+        ]
+      },
+      corpus_graph: {
+        method: 'GET',
+        path: '/api/v1/okf/corpus-graph',
+        desc: 'Macro corpus graph grouping all 848 Central Acts by constitutional era with landmark replacement links.',
+        params: []
+      },
+      sync_status: {
+        method: 'GET',
+        path: '/api/v1/sync/status',
+        desc: 'Returns current message board sync metrics, downloaded storage bytes, and DSpace global taxonomy stats.',
+        params: []
+      },
+      sync_acts: {
+        method: 'GET',
+        path: '/api/v1/sync/acts',
+        desc: 'Queries the crawler ledger message board for acts with optional status and title search filters.',
+        params: [
+          { id: 'limit', label: 'Limit', type: 'number', default: '5', desc: 'Max items per page' },
+          { id: 'page', label: 'Page', type: 'number', default: '0', desc: 'Page index (0-indexed)' },
+          { id: 'status', label: 'Status Filter (optional)', type: 'text', default: 'compiled_okf', desc: 'e.g. compiled_okf, downloaded, discovered, failed' }
+        ]
+      },
+      verify: {
+        method: 'GET',
+        path: '/api/v1/verify',
+        desc: 'Comprehensive automated verification suite testing all 10 engine API layers directly against SQLite FTS5 index and OKF files on disk.',
+        params: []
+      },
+      health: {
+        method: 'GET',
+        path: '/api/v1/health',
+        desc: 'Service health check and version metadata.',
+        params: []
+      }
+    };
+
+    let playgroundState = {
+      activeEndpoint: 'get_section',
+      lastResponseRaw: '',
+      lastResponseJson: null,
+      lastUrl: '',
+      activeTab: 'json'
+    };
+
+    function initPlayground() {
+      onEndpointChange();
+    }
+
+    function onEndpointChange() {
+      const select = document.getElementById('pg-endpoint-select');
+      const epKey = select.value;
+      playgroundState.activeEndpoint = epKey;
+      const def = endpointDefs[epKey];
+      if (!def) return;
+
+      document.getElementById('pg-endpoint-desc').textContent = def.desc;
+
+      // Render param inputs
+      const container = document.getElementById('pg-params-container');
+      if (def.params.length === 0) {
+        container.innerHTML = `<div style="font-size:0.75rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace;padding:0.5rem 0;">No parameters required for this endpoint.</div>`;
+      } else {
+        container.innerHTML = def.params.map(p => `
+          <div class="param-field">
+            <label for="param-${p.id}">
+              <span>${p.label} <code style="color:#60a5fa;font-size:0.75rem;">${p.id}</code></span>
+              <span class="type-hint">${p.type}</span>
+            </label>
+            <input type="${p.type}" id="param-${p.id}" class="param-input" value="${p.default}" oninput="updatePlaygroundUrlPreview()">
+            <div class="param-desc">${p.desc}</div>
+          </div>
+        `).join('');
+      }
+
+      updatePlaygroundUrlPreview();
+    }
+
+    function buildPlaygroundUrl() {
+      const epKey = playgroundState.activeEndpoint;
+      const def = endpointDefs[epKey];
+      if (!def) return '/api/v1/health';
+
+      let path = def.path;
+      let queryParams = [];
+
+      for (const p of def.params) {
+        const input = document.getElementById(`param-${p.id}`);
+        const val = input ? input.value.trim() : p.default;
+
+        if (path.includes(`{${p.id}}`) || path.includes(`:${p.id}`)) {
+          path = path.replace(`{${p.id}}`, encodeURIComponent(val)).replace(`:${p.id}`, encodeURIComponent(val));
+        } else if (val) {
+          queryParams.push(`${encodeURIComponent(p.id)}=${encodeURIComponent(val)}`);
+        }
+      }
+
+      if (queryParams.length > 0) {
+        path += (path.includes('?') ? '&' : '?') + queryParams.join('&');
+      }
+
+      return path;
+    }
+
+    function updatePlaygroundUrlPreview() {
+      const url = buildPlaygroundUrl();
+      playgroundState.lastUrl = url;
+      document.getElementById('pg-url-preview').textContent = url;
+    }
+
+    async function executePlaygroundRequest() {
+      const url = buildPlaygroundUrl();
+      const sendBtn = document.getElementById('pg-btn-send');
+      const sendIcon = document.getElementById('pg-send-icon');
+      const sendText = document.getElementById('pg-send-text');
+      const codeView = document.getElementById('pg-res-code');
+      const metaStrip = document.getElementById('pg-res-meta');
+      const statusBadge = document.getElementById('pg-status-badge');
+      const latencyBadge = document.getElementById('pg-latency-badge');
+      const sizeBadge = document.getElementById('pg-size-badge');
+
+      sendBtn.disabled = true;
+      sendIcon.innerHTML = `<span class="spinner"></span>`;
+      sendText.textContent = 'Executing...';
+      codeView.textContent = '// Sending request to ' + url + '...';
+
+      const startTime = performance.now();
+
+      try {
+        const resp = await fetch(url);
+        const duration = (performance.now() - startTime).toFixed(1);
+
+        // Update headers table
+        const headersTbody = document.getElementById('pg-headers-tbody');
+        let headersHtml = '';
+        resp.headers.forEach((val, key) => {
+          headersHtml += `<tr><td style="padding:0.25rem 0.5rem;color:#60a5fa;font-weight:600;width:200px;">${escapeHtml(key)}:</td><td style="padding:0.25rem 0.5rem;color:#cbd5e1;">${escapeHtml(val)}</td></tr>`;
+        });
+        headersTbody.innerHTML = headersHtml || '<tr><td style="color:var(--text-dim);">No response headers available.</td></tr>';
+
+        const statusText = `${resp.status} ${resp.statusText || (resp.ok ? 'OK' : 'Error')}`;
+        statusBadge.textContent = statusText;
+        statusBadge.className = `status-badge ${resp.ok ? 'ok' : 'err'}`;
+        latencyBadge.textContent = `${duration} ms`;
+
+        const contentType = resp.headers.get('content-type') || '';
+        let rawText = await resp.text();
+        playgroundState.lastResponseRaw = rawText;
+
+        const byteSize = new Blob([rawText]).size;
+        sizeBadge.textContent = byteSize > 1024 ? `${(byteSize / 1024).toFixed(1)} KB` : `${byteSize} B`;
+        metaStrip.style.display = 'flex';
+
+        let parsedJson = null;
+        try {
+          parsedJson = JSON.parse(rawText);
+          playgroundState.lastResponseJson = parsedJson;
+        } catch (_) {
+          playgroundState.lastResponseJson = null;
+        }
+
+        if (parsedJson !== null) {
+          codeView.innerHTML = syntaxHighlightJson(parsedJson);
+
+          // Check if response contains markdown content (section text or outline)
+          const markdownTab = document.getElementById('pg-tab-markdown');
+          const markdownView = document.getElementById('pg-res-markdown');
+          let mdContent = '';
+
+          if (parsedJson.content) {
+            mdContent = parsedJson.content;
+          } else if (parsedJson.outline) {
+            mdContent = parsedJson.outline;
+          } else if (parsedJson.index_markdown) {
+            mdContent = parsedJson.index_markdown;
+          }
+
+          if (mdContent && typeof marked !== 'undefined') {
+            markdownTab.style.display = 'inline-block';
+            markdownTab.style.color = '#38bdf8';
+            markdownView.innerHTML = marked.parse(mdContent);
+          } else {
+            markdownTab.style.display = 'inline-block';
+            markdownTab.style.color = 'var(--text-dim)';
+            markdownView.innerHTML = `<span style="color:var(--text-dim);">No explicit markdown body found in this response.</span>`;
+          }
+        } else {
+          codeView.textContent = rawText;
+          document.getElementById('pg-tab-markdown').style.display = 'none';
+        }
+
+      } catch (err) {
+        const duration = (performance.now() - startTime).toFixed(1);
+        statusBadge.textContent = 'Network Error';
+        statusBadge.className = 'status-badge err';
+        latencyBadge.textContent = `${duration} ms`;
+        sizeBadge.textContent = '0 B';
+        metaStrip.style.display = 'flex';
+        codeView.textContent = `// Error executing request: ${err.message}`;
+      } finally {
+        sendBtn.disabled = false;
+        sendIcon.textContent = '⚡';
+        sendText.textContent = 'Send Request';
+      }
+    }
+
+    function switchPlaygroundResTab(tab) {
+      playgroundState.activeTab = tab;
+      const btnJson = document.getElementById('pg-tab-json');
+      const btnMd = document.getElementById('pg-tab-markdown');
+      const btnHdr = document.getElementById('pg-tab-headers');
+      const viewJson = document.getElementById('pg-view-json');
+      const viewMd = document.getElementById('pg-view-markdown');
+      const viewHdr = document.getElementById('pg-view-headers');
+
+      [btnJson, btnMd, btnHdr].forEach(b => b.classList.remove('active'));
+      viewJson.style.display = 'none';
+      viewMd.style.display = 'none';
+      viewHdr.style.display = 'none';
+
+      if (tab === 'markdown') {
+        btnMd.classList.add('active');
+        viewMd.style.display = 'block';
+      } else if (tab === 'headers') {
+        btnHdr.classList.add('active');
+        viewHdr.style.display = 'block';
+      } else {
+        btnJson.classList.add('active');
+        viewJson.style.display = 'block';
+      }
+    }
+
+    function syntaxHighlightJson(jsonObj) {
+      const jsonStr = JSON.stringify(jsonObj, null, 2);
+      return jsonStr.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        let cls = 'json-num';
+        if (/^"/.test(match)) {
+          if (/:$/.test(match)) {
+            cls = 'json-key';
+          } else {
+            cls = 'json-str';
+          }
+        } else if (/true|false/.test(match)) {
+          cls = 'json-bool';
+        } else if (/null/.test(match)) {
+          cls = 'json-null';
+        }
+        return '<span class="' + cls + '">' + escapeHtml(match) + '</span>';
+      });
+    }
+
+    function copyRequestUrl() {
+      const url = window.location.origin + buildPlaygroundUrl();
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('Request URL copied to clipboard');
+      });
+    }
+
+    function copyCurlSnippet() {
+      const url = window.location.origin + buildPlaygroundUrl();
+      const snippet = `curl -s "${url}" | jq .`;
+      navigator.clipboard.writeText(snippet).then(() => {
+        showToast('cURL command copied to clipboard');
+      });
+    }
+
+    function copyResponseText() {
+      if (!playgroundState.lastResponseRaw) {
+        showToast('No response to copy yet');
+        return;
+      }
+      navigator.clipboard.writeText(playgroundState.lastResponseRaw).then(() => {
+        showToast('Response copied to clipboard');
+      });
+    }
+
+    function toggleCheatSheet() {
+      const body = document.getElementById('cheat-sheet-body');
+      const arrow = document.getElementById('cheat-sheet-arrow');
+      if (body.style.display === 'none') {
+        body.style.display = 'block';
+        arrow.textContent = '[Hide Reference ▲]';
+      } else {
+        body.style.display = 'none';
+        arrow.textContent = '[Toggle Reference ▼]';
+      }
+    }
+
+    function loadPreset(presetKey) {
+      // Ensure we are in playground view
+      switchMainView('playground');
+
+      const select = document.getElementById('pg-endpoint-select');
+
+      const presets = {
+        verify: { ep: 'verify', params: {} },
+        search_theft: { ep: 'search', params: { q: 'theft', limit: 5 } },
+        search_cheating: { ep: 'search', params: { q: 'cheating', limit: 5 } },
+        search_cyber: { ep: 'search', params: { q: 'cyber terrorism', limit: 5 } },
+        resolve_ipc420: { ep: 'resolve', params: { citation: 'S. 420 IPC' } },
+        resolve_bns303: { ep: 'resolve', params: { citation: 'BNS 303' } },
+        sec_bns_303: { ep: 'get_section', params: { act_id: 'in-act-2023-bharatiya-nyaya-sanhita-2023', sec_id: '303' } },
+        sec_bns_318: { ep: 'get_section', params: { act_id: 'in-act-2023-bharatiya-nyaya-sanhita-2023', sec_id: '318' } },
+        sec_mv_1: { ep: 'get_section', params: { act_id: 'in-act-1988-motor-vehicles-act-1988', sec_id: '1' } },
+        outline_bns: { ep: 'outline', params: { act_id: 'in-act-2023-bharatiya-nyaya-sanhita-2023' } },
+        graph_bns: { ep: 'act_graph', params: { act_slug: 'in-act-2023-bharatiya-nyaya-sanhita-2023' } },
+        corpus_graph: { ep: 'corpus_graph', params: {} },
+        sync_status: { ep: 'sync_status', params: {} },
+        health: { ep: 'health', params: {} }
+      };
+
+      const preset = presets[presetKey];
+      if (!preset) return;
+
+      select.value = preset.ep;
+      onEndpointChange();
+
+      // Set param values
+      for (const [k, v] of Object.entries(preset.params)) {
+        const inp = document.getElementById(`param-${k}`);
+        if (inp) inp.value = v;
+      }
+
+      updatePlaygroundUrlPreview();
+      executePlaygroundRequest();
+    }
+
+    // Keyboard shortcut (Cmd+Enter or Ctrl+Enter) to execute request
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+        const viewPlay = document.getElementById('view-playground');
+        if (viewPlay && viewPlay.style.display !== 'none') {
+          e.preventDefault();
+          executePlaygroundRequest();
+        }
+      }
+    });
+
+    // Check URL hash/path on initial load
+    if (window.location.hash === '#playground' || window.location.pathname.includes('/playground')) {
+      switchMainView('playground');
+    }
+
+    // ─── Live Verification Modal Controller ────────────────────────────────
+    function openVerificationModal() {
+      document.getElementById('verification-modal').classList.add('open');
+      runLiveSystemVerificationModal();
+    }
+
+    function closeVerificationModal() {
+      document.getElementById('verification-modal').classList.remove('open');
+    }
+
+    async function runLiveSystemVerificationModal() {
+      const tbody = document.getElementById('vm-tests-tbody');
+      const badge = document.getElementById('vm-overall-badge');
+      const countLabel = document.getElementById('vm-passed-count');
+      const durLabel = document.getElementById('vm-duration');
+      const timeLabel = document.getElementById('vm-timestamp');
+
+      badge.textContent = 'RUNNING 10 TESTS...';
+      badge.className = 'status-badge';
+      badge.style.background = 'rgba(56,189,248,0.15)';
+      badge.style.color = '#38bdf8';
+      badge.style.border = '1px solid rgba(56,189,248,0.3)';
+
+      tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:2.5rem;font-family:'JetBrains Mono',monospace;"><span class="spinner" style="margin-right:0.5rem;"></span> Querying SQLite FTS5 index, OKF filesystem, and API endpoints...</td></tr>`;
+
+      try {
+        const resp = await fetch('/api/v1/verify');
+        const report = await resp.json();
+
+        if (report.status === 'healthy') {
+          badge.textContent = '100% HEALTHY';
+          badge.className = 'status-badge ok';
+          badge.style.background = '';
+          badge.style.color = '';
+          badge.style.border = '';
+        } else {
+          badge.textContent = `${report.failed_tests} FAILED`;
+          badge.className = 'status-badge err';
+          badge.style.background = '';
+          badge.style.color = '';
+          badge.style.border = '';
+        }
+
+        countLabel.textContent = `${report.passed_tests} of ${report.total_tests} verification criteria passed (${Math.round(report.passed_tests / report.total_tests * 100)}%)`;
+        durLabel.textContent = `Latency: ${report.total_duration_ms} ms total`;
+        timeLabel.textContent = `Audit: ${new Date(report.timestamp).toLocaleTimeString()}`;
+
+        tbody.innerHTML = report.tests.map((t, idx) => `
+          <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+            <td style="padding: 0.75rem 0.85rem;">
+              <span class="status-badge ${t.passed ? 'ok' : 'err'}">
+                ${t.passed ? '✓ PASS' : '✕ FAIL'}
+              </span>
+            </td>
+            <td style="padding: 0.75rem 0.85rem;">
+              <div style="font-weight: 600; color: #fff; margin-bottom: 2px;">${idx + 1}. ${escapeHtml(t.name)}</div>
+              <div style="font-size: 0.72rem; color: var(--text-muted);">${escapeHtml(t.message)}</div>
+            </td>
+            <td style="padding: 0.75rem 0.85rem;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:0.7rem;background:rgba(99,102,241,0.12);color:#a5b4fc;border:1px solid rgba(99,102,241,0.25);padding:0.15rem 0.45rem;border-radius:4px;">
+                ${escapeHtml(t.category)}
+              </span>
+            </td>
+            <td style="padding: 0.75rem 0.85rem; text-align: right; font-family:'JetBrains Mono',monospace; color: #38bdf8;">
+              ${t.latency_ms} ms
+            </td>
+          </tr>
+        `).join('');
+
+      } catch (err) {
+        badge.textContent = 'AUDIT ERROR';
+        badge.className = 'status-badge err';
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#f87171;padding:2rem;">Failed to execute verification suite: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    // Initial Load
+    loadSummary();
+    loadActs();
+  </script>
+</body>
+</html>

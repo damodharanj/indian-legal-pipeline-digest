@@ -1,0 +1,34 @@
+---
+type: section
+id: in-act-1963-marine-insurance-act-1963-sec-55
+act_id: IN-ACT-1963-marine-insurance-act-1963
+act_title: The Marine Insurance Act, 1963
+chapter: General Provisions
+section_number: '55'
+title: Included and excluded losses
+temporal:
+  enacted_date: 1963-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 55: Included and excluded losses
+
+—(1) Subject to the provisions of this Act, and unless the policy
+otherwise provides, the insurer is liable for any loss proximately caused by a peril insured against, but,
+subject as aforesaid, he is not liable for any loss which is not proximately caused by a peril insured
+against.
+(2) In particular—
+(a) the insurer is not liable for any loss attributable to the wilful misconduct of the assured, but,
+unless the policy otherwise provides, he is liable for any loss proximately caused by a peril insured
+against, even though the loss would not have happened but for the misconduct or negligence of the
+master or crew;
+(b) unless the policy otherwise provides, the insurer on ship or goods is not liable for any loss
+proximately caused by delay, although the delay be caused by a peril insured against;
+(c) unless the policy otherwise provides, the insurer is not liable for ordinary wear and tear,
+ordinary leakage and breakage, inherent vice or nature of the subject-matter insured, or for any loss
+proximately caused by rats or vermin, or for any injury to machinery not proximately caused by
+maritime perils.

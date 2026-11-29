@@ -1,0 +1,45 @@
+---
+type: section
+id: in-act-2019-recycling-of-ships-act-2019-sec-1
+act_id: IN-ACT-2019-recycling-of-ships-act-2019
+act_title: The Recycling of Ships Act, 2019
+chapter: CHAPTER I
+section_number: '1'
+title: Short title, commencement and application
+temporal:
+  enacted_date: 2019-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 1: Short title, commencement and application
+
+—(1) This Act may be called the Recycling of Ships
+Act, 2019.
+(2) It shall come into force on such date1 as the Central Government may, by notification in the
+Official Gazette, appoint and different dates may be appointed for different provisions of this Act and any
+reference in any such provision to the commencement of this Act shall be construed as a reference to the
+coming into force of that provision.
+(3) Unless otherwise expressly provided, the provisions of this Act shall apply to—
+(a) any existing ship which is registered in India wherever it may be;
+1. 27th October, 2020,- S. 3 vide notifn. No. S.O. 3838(E), dated 27th October, 2020, see Gazette of India, Extraordinary, Part
+II, sec. 3 (ii).
+25th February, 2021,- S. 6, 30 and 42 vide notifn. No. S.O. 889 (E), dated 25th February, 2021, see Gazette of India,
+Extraordinary, Part II, sec. 3(ii).
+10th December, 2025,- S. 43 vide notifn. No. S.O. 5648(E), dated 8th December, 2025, see Gazette of India, Extraordinary,
+Part II, sec. 3 (ii).
+(b) any new ship which is required to be registered in India, wherever it may be;
+(c) ships, other than those referred to in clauses (a) and (b), that enter a port, shipyard or off-shore
+terminal or a place in India or within the Exclusive Economic Zone or territorial waters of India or
+any marine areas adjacent thereto over which India has, or may have, exclusive jurisdiction with
+respect to control of pollution under the provisions of the Territorial Waters, Continental Shelf,
+Exclusive Economic Zone and Other Maritime Zones Act, 1976, or any other law for the time being
+in force;
+(d) any warship, naval auxiliary or other ship owned or operated by an Administration and used
+on Government non-commercial service, and which is destined for recycling in a ship recycling
+facility operating in or within the territorial jurisdiction of India; and
+(e) ship recycling facilities operating in India or within any area falling under the exclusive
+territorial jurisdiction of India.

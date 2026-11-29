@@ -1,0 +1,36 @@
+---
+type: section
+id: in-act-2023-bharatiya-nyaya-sanhita-2023-sec-24
+act_id: IN-ACT-2023-bharatiya-nyaya-sanhita-2023
+act_title: The Bharatiya Nyaya Sanhita, 2023
+chapter: CHAPTER III
+section_number: '24'
+title: Offence requiring a particular intent or knowledge committed by one who is intoxicated
+temporal:
+  enacted_date: 2023-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 24: Offence requiring a particular intent or knowledge committed by one who is intoxicated
+
+—
+In cases where an act done is not an offence unless done with a particular knowledge or intent, a person
+who does the act in a state of intoxication shall be liable to be dealt with as if he had the same knowledge
+as he would have had if he had not been intoxicated, unless the thing which intoxicated him was
+administered to him without his knowledge or against his will.
+25. Act not intended and not known to be likely to cause death or grievous hurt, done by
+consent.—Nothing which is not intended to cause death, or grievous hurt, and which is not known by the
+doer to be likely to cause death or grievous hurt, is an offence by reason of any harm which it may cause,
+or be intended by the doer to cause, to any person, above eighteen years of age, who has given consent,
+whether express or implied, to suffer that harm; or by reason of any harm which it may be known by the
+doer to be likely to cause to any such person who has consented to take the risk of that harm.
+A and Z agree to fence with each other for amusement. This agreement implies the consent of each to
+suffer any harm which, in the course of such fencing, may be caused without foul play; and if A, while
+playing fairly, hurts Z, A commits no offence.
+
+## Illustrations
+- *Illustration.*

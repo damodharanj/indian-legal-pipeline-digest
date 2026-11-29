@@ -1,0 +1,29 @@
+---
+type: section
+id: in-act-2003-electricity-act-2003-sec-8
+act_id: IN-ACT-2003-electricity-act-2003
+act_title: The Electricity Act, 2003
+chapter: General Provisions
+section_number: '8'
+title: Hydro
+temporal:
+  enacted_date: 2003-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 7
+last_verified: 2026-11-28
+---
+
+# Section 8: Hydro
+
+electric generation.—(1) Notwithstanding anything contained in section 7, any generating
+company intending to set up a hydro-generating station shall prepare and submit to the Authority for its
+concurrence, a scheme estimated to involve a capital expenditure exceeding such sum, as may be fixed by
+the Central Government, from time to time, by notification.
+(2) The Authority shall, before concurring in any scheme submitted to it under sub-section (1) have
+particular regard to, whether or not in its opinion,—
+(a) the proposed river-works will prejudice the prospects for the best ultimate development of the
+river or its tributaries for power generation, consistent with the requirements of drinking water,

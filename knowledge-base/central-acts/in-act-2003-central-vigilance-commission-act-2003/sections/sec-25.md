@@ -1,0 +1,54 @@
+---
+type: section
+id: in-act-2003-central-vigilance-commission-act-2003-sec-25
+act_id: IN-ACT-2003-central-vigilance-commission-act-2003
+act_title: The Central Vigilance Commission Act, 2003
+chapter: CHAPTER V
+section_number: '25'
+title: Appointments, etc
+temporal:
+  enacted_date: 2003-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Prohibition
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 25: Appointments, etc
+
+, of officers of Directorate of Enforcement.—Notwithstanding anything
+contained in the Foreign Exchange Management Act, 1999 (42 of 1999) or any other law for the time
+being in force,—
+(a) the Central Government shall appoint a Director of Enforcement in the Directorate of
+Enforcement in the Ministry of Finance on the recommendation of the Committee consisting of—
+(i) the Central Vigilance Commissioner — Chairperson;
+(ii) Vigilance Commissioners — Members;
+(iii) Secretary to the Government of India in-charge of the Ministry of Home Affairs in the
+Central Government — Member;
+(iv) Secretary to the Government of India in-charge of the Ministry of Personnel in the
+Central Government — Member;
+(v) Secretary to the Government of India in-charge of the Department of Revenue, Ministry
+of Finance in the Central Government — Member;
+(b) while making a recommendation, the Committee shall take into consideration the integrity and
+experience of the officers eligible for appointment;
+(c) no person below the rank of Additional Secretary to the Government of India shall be eligible
+for appointment as a Director of Enforcement;
+(d) a Director of Enforcement shall continue to hold office for a period of not less than two years
+from the date on which he assumes office:
+1[Provided that the period for which the Director of Enforcement holds the office on his initial
+appointment may, in public interest, on the recommendation of the Committee under clause (a) and
+for the reasons to be recorded in writing, be extended up to one year at a time:
+years in total including the period mentioned in the initial appointment;]
+(e) a Director of Enforcement shall not be transferred except with the previous consent of the
+Committee referred to in clause (a);
+(f) the Committee referred to in clause (a) shall, in consultation with the Director of Enforcement,
+recommend officers for appointment to the posts above the level of the Deputy Director of
+Enforcement and also recommend the extension or curtailment of the tenure of such officers in the
+Directorate of Enforcement;
+(g) on receipt of the recommendation under clause (f), the Central Government shall pass such
+orders as it thinks fit to give effect to the said recommendation.
+
+## Provisos
+> Provided further that no such extension shall be granted after the completion of a period of five
+

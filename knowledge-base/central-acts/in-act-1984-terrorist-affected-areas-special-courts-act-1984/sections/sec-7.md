@@ -1,0 +1,60 @@
+---
+type: section
+id: in-act-1984-terrorist-affected-areas-special-courts-act-1984-sec-7
+act_id: IN-ACT-1984-terrorist-affected-areas-special-courts-act-1984
+act_title: The Terrorist Affected Areas (Special Courts) Act, 1984
+chapter: General Provisions
+section_number: '7'
+title: Jurisdiction of Special Court
+temporal:
+  enacted_date: 1984-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Prohibition
+classification: {}
+cross_references:
+- Section 3
+- Section 4
+last_verified: 2026-11-28
+---
+
+# Section 7: Jurisdiction of Special Court
+
+—(1) Notwithstanding anything contained in the Code or in any
+other law, a scheduled offence committed in a judicial zone in a State at any time during the period during
+which such judicial zone is, or is part of, a terrorist affected area shall be triable, whether during or after
+the expiry of such period, only by the Special Court established for such judicial zone in the State:
+an area declared by notification under sub-section (1) of that section to be a terrorist affected area
+commences from a date earlier than the date on which such notification is issued, then—
+(a) nothing in the foregoing provisions of this sub-section shall apply to a scheduled offence
+committed in such area in which the whole of the evidence for the prosecution has been taken before
+the date of issue of such notification; and
+(b) all other cases involving scheduled offences committed in such area and pending before any
+court immediately before the date of issue of such notification shall stand transferred to the Special
+Court having jurisdiction under this section and the Special Court to which such proceedings stand
+transferred shall proceed with such cases from the stage at which they were pending at that time.
+(2) Notwithstanding anything contained in sub-section (1), if in respect of a case involving a
+scheduled offence committed in any judicial zone in a State, the Central Government, having regard to the
+provisions of sub-section (2) of section 4 and the facts and circumstances of the case and all other relevant
+factors, is of the opinion that it is expedient that such offence should be tried by the Additional Special
+Court established in relation to such judicial zone outside the State, the Central Government may make a
+declaration to that effect:
+Central Government a report in writing containing a request for making of such declaration.
+zones, such Additional Special Court shall be deemed, for the purposes of this sub-section, to have been
+established in relation to each of such judicial zones.
+(3) A declaration made under sub-section (2) shall not be called in question in any court.
+(4) Where any declaration is made in respect of any offence committed in a judicial zone in a State,
+any prosecution in respect of such offence shall be instituted only in the Additional Special Court
+established in relation to such judicial zone outside the State, and if any prosecution in respect of such
+offence is pending immediately before such declaration in any other court, the same shall stand
+transferred to such Additional Special Court and such Additional Special Court shall proceed with such
+case from the stage at which it was pending at that time.
+
+## Provisos
+> Provided that where the period specified under sub-section (2) of section 3 as the period during which
+
+> Provided that no such declaration shall be made unless the State Government has forwarded to the
+
+
+## Explanations
+- **Explanation.—Where an Additional Special Court is established in relation to two or more judicial**

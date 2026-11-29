@@ -1,0 +1,62 @@
+---
+type: act_index
+id: "IN-ACT-2018-repealing-and-amending-act-2017"
+title: "The Repealing and Amending Act, 2017"
+year: 2018
+---
+
+# The Repealing and Amending Act, 2017
+
+## Preamble
+1 
+
+ 
+
+THE REPEALING AND AMENDING ACT, 2017 
+
+_________ 
+
+ARRANGEMENT OF SECTIONS 
+
+________ 
+
+SECTIONS 
+
+1. Short title. 
+
+2. Repeal of certain enactments. 
+
+3. Amendment of certain enactments. 
+
+4. Savings. 
+THE FIRST SCHEDULE. 
+
+THE SECOND SCHEDULE. 
+
+ 
+
+ 
+
+  
+
+
+
+2 
+
+ 
+
+THE REPEALING AND AMENDING ACT, 2017 
+
+ACT NO. 2 OF 2018 
+
+[5th January, 2018.] 
+
+An Act to repeal certain enactments and to amend certain other enactments. 
+
+BE it enacted by Parliament in the Sixty-eighth Year of the Republic of India as follows:—
+
+## Table of Sections
+- [Section 1: Short title](./sections/sec-1.md)
+- [Section 2: Repeal of certain enactments](./sections/sec-2.md)
+- [Section 3: Amendment of certain enactments](./sections/sec-3.md)
+- [Section 4: Savings](./sections/sec-4.md)

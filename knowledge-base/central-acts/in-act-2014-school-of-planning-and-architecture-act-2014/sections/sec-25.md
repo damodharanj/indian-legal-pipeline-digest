@@ -1,0 +1,43 @@
+---
+type: section
+id: in-act-2014-school-of-planning-and-architecture-act-2014-sec-25
+act_id: IN-ACT-2014-school-of-planning-and-architecture-act-2014
+act_title: The School of Planning and Architecture Act, 2014
+chapter: CHAPTER IV
+section_number: '25'
+title: Accounts and audit
+temporal:
+  enacted_date: 2014-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 25: Accounts and audit
+
+—(1) Every School shall maintain proper accounts and other relevant
+records and prepare annual statement of accounts including the balance sheet in such form and
+accounting standard as may be specified by notification, by the Central Government in consultation
+with the Comptroller and Auditor-General of India.
+(2) Where the statement of income and expenditure and the balance sheet of the School do not
+comply with the accounting standards, the School shall disclose in its statement of income and
+expenditure and balance sheet, the following, namely:—
+(a) the deviation from the accounting standards;
+(b) the reasons for such deviation; and
+(c) the financial effect, if any, arising out of such deviation.
+(3) The accounts of every School shall be audited by the Comptroller and Auditor-General of
+India and any expenditure incurred by audit team in connection with such audit shall be payable by
+the School to the Comptroller and Auditor-General of India.
+(4) The Comptroller and Auditor-General of India and any person appointed by him in connection
+with the audit of the accounts of the School shall have the same rights, privileges and authority in
+connection with such audit as the Comptroller and Auditor-General of India has in connection with
+the audit of the Government accounts and, in particular shall have the rights to demand the production
+of books, accounts, connected vouchers and other documents and papers and to inspect the offices of
+the School.
+(5) The accounts of every School as certified by the Comptroller and Auditor-General of India or
+any other person appointed by him in this behalf together with the audit report thereon shall be
+forwarded annually to the Central Government and that Government shall cause the same to be laid
+before each House of Parliament in accordance with such procedure as may be laid down by the
+Central Government.

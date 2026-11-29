@@ -1,0 +1,23 @@
+---
+type: section
+id: in-act-1957-delhi-municipal-corporation-act-1957-sec-12
+act_id: IN-ACT-1957-delhi-municipal-corporation-act-1957
+act_title: The Delhi Municipal Corporation Act, 1957
+chapter: CHAPTER XXVI
+section_number: '12'
+title: G.T
+temporal:
+  enacted_date: 1957-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 12: G.T
+
+B. Nagar
+13.  Dhir Pur
+14.  Adarsh Nagar
+15.  Sarai Pipal Thala

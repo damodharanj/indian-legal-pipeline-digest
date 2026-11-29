@@ -1,0 +1,20 @@
+---
+type: section
+id: in-act-1971-north-eastern-council-act-1971-sec-18
+act_id: IN-ACT-1971-north-eastern-council-act-1971
+act_title: The North-Eastern Council Act, 1971
+chapter: Chapter I of Part XIV of the Constitution in relation to determination of conditions of service of persons
+section_number: '18'
+title: Mental Hospital, Tezpur
+temporal:
+  enacted_date: 1971-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 18: Mental Hospital, Tezpur
+
+

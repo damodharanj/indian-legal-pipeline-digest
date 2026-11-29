@@ -1,0 +1,21 @@
+---
+type: section
+id: in-act-2003-competition-act-2002-sec-62
+act_id: IN-ACT-2003-competition-act-2002
+act_title: The Competition Act, 2002
+chapter: CHAPTER IX
+section_number: '62'
+title: Application of other laws not barred
+temporal:
+  enacted_date: 2003-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 62: Application of other laws not barred
+
+—The provisions of this Act shall be in addition to, and
+not in derogation of, the provisions of any other law for the time being in force.

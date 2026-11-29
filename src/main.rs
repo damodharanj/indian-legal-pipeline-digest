@@ -1,0 +1,451 @@
+mod api;
+mod compiler;
+mod crawler;
+mod mcp;
+mod schema;
+mod search;
+mod seed;
+mod verify;
+
+use clap::{Parser, Subcommand};
+use compiler::OKFWriter;
+use mcp::tools::LegalMCPTools;
+use mcp::MCPServer;
+use search::citation::CitationResolver;
+use search::indexer::LegalSearchEngine;
+use std::path::PathBuf;
+use std::sync::Arc;
+use tracing::info;
+use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
+
+#[derive(Parser)]
+#[command(name = "indian-legal-engine")]
+#[command(about = "High-performance OKF Legal Knowledge Engine, FTS5 Search, and MCP Server for Indian Law", long_about = None)]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+
+    #[arg(short, long, default_value = "knowledge-base")]
+    kb_dir: PathBuf,
+
+    #[arg(short, long, default_value = "data/statutes.db")]
+    db_path: PathBuf,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Seed foundational Central Acts (BNS 2023, DPDP Act 2023, IT Act 2000) into OKF Markdown and index them
+    Seed,
+
+    /// Scan all OKF Markdown files in the knowledge base and re-index into SQLite FTS5
+    Index,
+
+    /// Run an instant high-precision legal search query from the CLI
+    Search {
+        /// Search query or natural language question
+        query: String,
+
+        /// Optional Act ID filter (e.g. 'IN-ACT-2023-45')
+        #[arg(short, long)]
+        act: Option<String>,
+
+        /// Limit number of results
+        #[arg(short, long, default_value_t = 5)]
+        limit: usize,
+    },
+
+    /// Resolve a raw legal citation (e.g. 'S. 420 IPC' or 'BNS 318(4)') to its canonical OKF document path
+    Resolve {
+        /// Raw citation string
+        citation: String,
+    },
+
+    /// Start the Axum HTTP REST API service
+    Serve {
+        #[arg(short, long, default_value = "127.0.0.1:8080")]
+        bind: String,
+    },
+
+    /// Launch the Model Context Protocol (MCP) server over stdio for AI agents
+    Mcp,
+
+    /// Synchronize the catalog of Central Acts from India Code into the message board
+    Sync {
+        /// Limit number of pages to fetch (default all pages)
+        #[arg(long)]
+        max_pages: Option<usize>,
+    },
+
+    /// Display the crawler sync board summary and task status
+    SyncStatus,
+
+    /// Concurrently download pending bare act PDFs from India Code with MD5 verification
+    DownloadPdfs {
+        /// Maximum number of acts to download in this run
+        #[arg(short, long, default_value_t = 10)]
+        limit: usize,
+
+        /// Number of concurrent downloads (1-8, default 2)
+        #[arg(short, long, default_value_t = 2)]
+        concurrency: usize,
+
+        /// Output directory for downloaded PDFs
+        #[arg(short, long, default_value = "data/raw/pdfs")]
+        out_dir: PathBuf,
+
+        /// Automatically detect and replace Hindi PDFs with official English editions
+        #[arg(long)]
+        fix_hindi: bool,
+    },
+
+    /// Compile downloaded act PDFs to OKF Markdown and index into FTS5 BM25
+    CompileOkf {
+        /// Maximum number of acts to compile in this run
+        #[arg(short, long, default_value_t = 850)]
+        limit: usize,
+
+        /// Number of concurrent compilation tasks (1-8, default 4)
+        #[arg(short, long, default_value_t = 4)]
+        concurrency: usize,
+    },
+
+    /// Continuous watcher daemon that monitors India Code and downloads updates
+    Watch {
+        /// Polling interval in seconds (default 86400 / 24 hours)
+        #[arg(short, long, default_value_t = 86400)]
+        interval_secs: u64,
+
+        /// Output directory for downloaded PDFs
+        #[arg(short, long, default_value = "data/raw/pdfs")]
+        out_dir: PathBuf,
+    },
+
+    /// Run comprehensive system verification suite testing all APIs vs real OKF data
+    Verify,
+}
+
+#[tokio::main]
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let cli = Cli::parse();
+
+    // Use stdout logging only for non-MCP commands so stdio isn't corrupted for JSON-RPC
+    let is_mcp = matches!(cli.command, Commands::Mcp);
+    if !is_mcp {
+        tracing_subscriber::registry()
+            .with(tracing_subscriber::fmt::layer())
+            .with(tracing_subscriber::EnvFilter::from_default_env().add_directive(tracing::Level::INFO.into()))
+            .init();
+    }
+
+    match cli.command {
+        Commands::Seed => {
+            info!("==> Seeding foundational Central Acts into OKF Markdown...");
+            let writer = OKFWriter::new(&cli.kb_dir);
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+
+            let seed_docs = seed::get_seed_statutes();
+            let mut bns_sections = Vec::new();
+            let mut dpdp_sections = Vec::new();
+            let mut it_sections = Vec::new();
+
+            for doc in seed_docs {
+                let written_path = writer.write_section(&doc)?;
+                let rel_path = written_path
+                    .strip_prefix(&cli.kb_dir)
+                    .unwrap_or(&written_path)
+                    .to_string_lossy()
+                    .to_string();
+
+                engine.index_section(&doc, &rel_path)?;
+
+                let sec_pair = (doc.metadata.section_number.clone(), doc.metadata.title.clone());
+                match doc.metadata.act_id.as_str() {
+                    "IN-ACT-2023-45" => bns_sections.push(sec_pair),
+                    "IN-ACT-2023-22" => dpdp_sections.push(sec_pair),
+                    "IN-ACT-2000-21" => it_sections.push(sec_pair),
+                    _ => {}
+                }
+            }
+
+            // Write act index files
+            let bns_sec_refs: Vec<(&str, &str)> = bns_sections.iter().map(|(s, t)| (s.as_str(), t.as_str())).collect();
+            writer.write_act_index(
+                "IN-ACT-2023-45",
+                "Bharatiya Nyaya Sanhita, 2023",
+                2023,
+                "An Act to consolidate and amend the provisions relating to offences and for matters connected therewith or incidental thereto.",
+                &bns_sec_refs,
+            )?;
+
+            let dpdp_sec_refs: Vec<(&str, &str)> = dpdp_sections.iter().map(|(s, t)| (s.as_str(), t.as_str())).collect();
+            writer.write_act_index(
+                "IN-ACT-2023-22",
+                "Digital Personal Data Protection Act, 2023",
+                2023,
+                "An Act to provide for the processing of digital personal data in a manner that recognises both the right of individuals to protect their personal data and the need to process such personal data for lawful purposes.",
+                &dpdp_sec_refs,
+            )?;
+
+            let it_sec_refs: Vec<(&str, &str)> = it_sections.iter().map(|(s, t)| (s.as_str(), t.as_str())).collect();
+            writer.write_act_index(
+                "IN-ACT-2000-21",
+                "Information Technology Act, 2000",
+                2000,
+                "An Act to provide legal recognition for transactions carried out by means of electronic data interchange and other means of electronic communication.",
+                &it_sec_refs,
+            )?;
+
+            let count = engine.total_count()?;
+            info!("✅ Successfully seeded and indexed {} sections into SQLite FTS5!", count);
+            info!("📁 OKF Markdown Knowledge Base: {}", cli.kb_dir.display());
+            info!("🗄️  SQLite Search Database: {}", cli.db_path.display());
+        }
+
+        Commands::Index => {
+            info!("==> Re-indexing all OKF Markdown files into SQLite FTS5...");
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let mut count = 0;
+
+            for entry in walkdir::WalkDir::new(&cli.kb_dir)
+                .into_iter()
+                .filter_map(|e| e.ok())
+                .filter(|e| e.path().extension().map_or(false, |ext| ext == "md"))
+            {
+                let path = entry.path();
+                if path.file_name().map_or(false, |n| n == "index.md" || n == "log.md") {
+                    continue;
+                }
+
+                if let Ok(content) = std::fs::read_to_string(path) {
+                    if let Some(frontmatter_str) = content.strip_prefix("---\n").and_then(|s| s.split("---\n").next()) {
+                        if let Ok(metadata) = serde_yaml::from_str::<schema::OKFSectionMetadata>(frontmatter_str) {
+                            let body = content.split("---\n").nth(2).unwrap_or("").to_string();
+                            let doc = schema::OKFSectionDocument {
+                                metadata,
+                                body_text: body,
+                                provisos: vec![],
+                                explanations: vec![],
+                                illustrations: vec![],
+                            };
+                            let rel_path = path
+                                .strip_prefix(&cli.kb_dir)
+                                .unwrap_or(path)
+                                .to_string_lossy()
+                                .to_string();
+
+                            engine.index_section(&doc, &rel_path)?;
+                            count += 1;
+                        }
+                    }
+                }
+            }
+
+            info!("✅ Re-indexed {} OKF documents in sub-second time!", count);
+        }
+
+        Commands::Search { query, act, limit } => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let results = engine.search(&query, act.as_deref(), None, None, limit)?;
+
+            println!("\n🔍 Query: \"{}\" (Found {} results)\n", query, results.len());
+            for (idx, r) in results.iter().enumerate() {
+                println!("{}. [{}] Section {}: {}", idx + 1, r.act_title, r.section_number, r.title);
+                println!("   Type: {} | Cognizable: {} | Bailable: {} | Match: {}", r.normative_type, r.cognizable, r.bailable, r.match_type);
+                println!("   Path: {}", r.file_path);
+                if !r.snippet.is_empty() {
+                    println!("   Snippet: {}", r.snippet);
+                }
+                println!();
+            }
+        }
+
+        Commands::Resolve { citation } => {
+            let resolver = CitationResolver::new();
+            if let Some(mat) = resolver.resolve(&citation) {
+                println!("\n✅ Citation Resolved Successfully:");
+                println!("   Canonical ID: {}", mat.canonical_id);
+                println!("   Act ID:       {}", mat.act_id);
+                println!("   Section:      {}", mat.section_number);
+                if let Some(sub) = mat.subsection {
+                    println!("   Subsection:   ({})", sub);
+                }
+                println!("   OKF Path:     {}\n", mat.relative_path);
+            } else {
+                println!("\n❌ Could not resolve citation: \"{}\"\n", citation);
+            }
+        }
+
+        Commands::Serve { bind } => {
+            info!("==> Initializing Indian Legal Engine HTTP API...");
+            let tools = Arc::new(LegalMCPTools::new(&cli.db_path, &cli.kb_dir).map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?);
+            let router = api::create_router(tools);
+
+            let listener = tokio::net::TcpListener::bind(&bind).await?;
+            info!("🚀 Server running on http://{}", bind);
+            info!("   - Search: GET http://{}/api/v1/search?q=cheating", bind);
+            info!("   - Section: GET http://{}/api/v1/statutes/IN-ACT-2023-45/sections/318", bind);
+            info!("   - Resolve: GET http://{}/api/v1/resolve?citation=S.+420+IPC", bind);
+
+            axum::serve(listener, router).await?;
+        }
+
+        Commands::Mcp => {
+            let tools = LegalMCPTools::new(&cli.db_path, &cli.kb_dir).map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
+            let server = MCPServer::new(tools);
+            server.run_stdio()?;
+        }
+
+        Commands::Sync { max_pages } => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let conn = Arc::new(tokio::sync::Mutex::new(engine.get_connection()?));
+            let client = crawler::client::IndiaCodeClient::new();
+            let total = crawler::sync_catalog(conn, &client, max_pages).await?;
+            println!("\n✅ Successfully synced {} Central Acts to crawler message board!\n", total);
+        }
+
+        Commands::SyncStatus => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let conn = engine.get_connection()?;
+            crawler::ledger::init_sync_board(&conn)?;
+            let summary = crawler::ledger::get_board_summary(&conn)?;
+            println!("\n📋 India Code Crawler Message Board");
+            println!("═════════════════════════════════════════════════════════════");
+            println!(" Total Central Acts Tracked:  {}", summary.total_tracked);
+            println!(" Discovered:                 {}", summary.discovered);
+            println!(" Pending Download:           {}", summary.pending_download);
+            println!(" Downloading:                {}", summary.downloading);
+            println!(" Downloaded (PDF):           {}", summary.downloaded);
+            println!(" Failed:                     {}", summary.failed);
+            println!(" Compiled to OKF:            {}", summary.compiled_okf);
+            println!(
+                " Latest Accession Date:      {}",
+                summary.latest_accessioned_date.unwrap_or_else(|| "None".to_string())
+            );
+            println!("═════════════════════════════════════════════════════════════\n");
+        }
+
+        Commands::DownloadPdfs {
+            limit,
+            concurrency,
+            out_dir,
+            fix_hindi,
+        } => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let conn = Arc::new(tokio::sync::Mutex::new(engine.get_connection()?));
+            let client = crawler::client::IndiaCodeClient::new();
+            std::fs::create_dir_all(&out_dir)?;
+
+            let report = if fix_hindi {
+                crawler::fix_hindi_pdf_downloads(conn, &client, &out_dir, limit, concurrency).await?
+            } else {
+                crawler::download_pending_pdfs(conn, &client, &out_dir, limit, concurrency).await?
+            };
+
+            println!("\n📥 PDF Download Run Summary");
+            println!("═════════════════════════════════════════════════════════════");
+            println!(" Attempted:          {}", report.total_attempted);
+            println!(" Successfully saved: {}", report.successful);
+            println!(" Failed:             {}", report.failed);
+            println!(
+                " Total size:         {:.2} MB",
+                report.bytes_downloaded as f64 / (1024.0 * 1024.0)
+            );
+            println!(" Target Directory:   {}", out_dir.display());
+            println!("═════════════════════════════════════════════════════════════\n");
+        }
+
+        Commands::CompileOkf { limit, concurrency } => {
+            info!("==> Compiling pending Central Acts to OKF Markdown (limit={}, concurrency={})...", limit, concurrency);
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let conn = Arc::new(tokio::sync::Mutex::new(engine.get_connection()?));
+            {
+                let guard = conn.lock().await;
+                crawler::ledger::init_sync_board(&guard)?;
+            }
+            let client = reqwest::Client::builder()
+                .user_agent("IndiaCodeOKFEngine/0.1 (+https://github.com/saranyadamo/indian-legal-pipeline-digest)")
+                .timeout(std::time::Duration::from_secs(90))
+                .build()?;
+
+            let report = compiler::compile_pending_okf(conn, &client, &cli.kb_dir, &engine, limit, concurrency)
+                .await
+                .map_err(|e| -> Box<dyn std::error::Error> { e })?;
+
+            println!("\n📚 OKF Compilation Run Summary");
+            println!("═════════════════════════════════════════════════════════════");
+            println!(" Attempted:          {}", report.attempted);
+            println!(" Successfully compiled: {}", report.successful);
+            println!(" Failed:             {}", report.failed);
+            println!(" Total Sections:     {}", report.total_sections);
+            println!(" Knowledge Base Dir: {}", cli.kb_dir.display());
+            println!("═════════════════════════════════════════════════════════════\n");
+        }
+
+        Commands::Watch {
+            interval_secs,
+            out_dir,
+        } => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let client = crawler::client::IndiaCodeClient::new();
+            std::fs::create_dir_all(&out_dir)?;
+
+            info!(
+                "👀 Starting continuous watcher daemon (polling every {} seconds)...",
+                interval_secs
+            );
+
+            loop {
+                info!("Running catalog synchronization check...");
+                let conn = Arc::new(tokio::sync::Mutex::new(engine.get_connection()?));
+                match crawler::sync_catalog(conn.clone(), &client, Some(2)).await {
+                    Ok(count) => info!("Catalog check complete ({} items scanned)", count),
+                    Err(e) => tracing::error!("Sync error: {}", e),
+                }
+
+                match crawler::download_pending_pdfs(conn, &client, &out_dir, 5, 2).await {
+                    Ok(rep) => {
+                        if rep.successful > 0 {
+                            info!("Downloaded {} new statute PDFs", rep.successful);
+                        }
+                    }
+                    Err(e) => tracing::error!("Download error: {}", e),
+                }
+
+                info!("Sleeping for {} seconds until next poll...", interval_secs);
+                tokio::time::sleep(std::time::Duration::from_secs(interval_secs)).await;
+            }
+        }
+
+        Commands::Verify => {
+            println!("\n🧪 Running OKF Legal Engine System Verification Suite");
+            println!("══════════════════════════════════════════════════════════════════════");
+            let tools = LegalMCPTools::new(&cli.db_path, &cli.kb_dir)?;
+            let report = verify::run_system_verification(&tools, &cli.kb_dir, &cli.db_path);
+
+            for (idx, test) in report.tests.iter().enumerate() {
+                let badge = if test.passed { "✅ PASS" } else { "❌ FAIL" };
+                println!("{}. [{}] {:<52} ({:.1} ms)", idx + 1, badge, test.name, test.latency_ms);
+                println!("   Category: {}", test.category);
+                println!("   Message:  {}", test.message);
+                println!();
+            }
+
+            println!("══════════════════════════════════════════════════════════════════════");
+            println!(
+                " Verification Summary: {}/{} Passed ({}%) in {:.1} ms",
+                report.passed_tests,
+                report.total_tests,
+                (report.passed_tests * 100) / report.total_tests,
+                report.total_duration_ms
+            );
+            println!(" Status: {}", report.status.to_uppercase());
+            println!("══════════════════════════════════════════════════════════════════════\n");
+
+            if report.failed_tests > 0 {
+                std::process::exit(1);
+            }
+        }
+    }
+
+    Ok(())
+}

@@ -1,0 +1,22 @@
+---
+type: section
+id: in-act-2013-sexual-harassment-of-women-at-workplace-prevention-prohibition-and-redressal-act-2013-sec-23
+act_id: IN-ACT-2013-sexual-harassment-of-women-at-workplace-prevention-prohibition-and-redressal-act-2013
+act_title: The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013
+chapter: CHAPTER VIII
+section_number: '23'
+title: Appropriate Government to monitor implementation and maintain data
+temporal:
+  enacted_date: 2013-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 23: Appropriate Government to monitor implementation and maintain data
+
+—The appropriate
+Government shall monitor the implementation of this Act and maintain date on the number of cases filed
+and disposed of in respect of all cases of sexual harassment at workplace.

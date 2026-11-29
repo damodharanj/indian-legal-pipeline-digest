@@ -1,0 +1,24 @@
+---
+type: section
+id: in-act-2023-bharatiya-nyaya-sanhita-2023-sec-23
+act_id: IN-ACT-2023-bharatiya-nyaya-sanhita-2023
+act_title: The Bharatiya Nyaya Sanhita, 2023
+chapter: CHAPTER III
+section_number: '23'
+title: Act of a person incapable of judgment by reason of intoxication caused against his will
+temporal:
+  enacted_date: 2023-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Procedural
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 23: Act of a person incapable of judgment by reason of intoxication caused against his will
+
+—
+Nothing is an offence which is done by a person who, at the time of doing it, is, by reason of intoxication,
+incapable of knowing the nature of the act, or that he is doing what is either wrong, or contrary to law;
+provided that the thing which intoxicated him was administered to him without his knowledge or against
+his will.

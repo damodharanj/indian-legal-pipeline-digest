@@ -1,0 +1,34 @@
+---
+type: section
+id: in-act-1960-bombay-reorganisation-act-1960-sec-92
+act_id: IN-ACT-1960-bombay-reorganisation-act-1960
+act_title: The Bombay Reorganisation Act, 1960
+chapter: General Provisions
+section_number: '92'
+title: Transfer of pending proceedings
+temporal:
+  enacted_date: 1960-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+last_verified: 2026-11-28
+---
+
+# Section 92: Transfer of pending proceedings
+
+—(1) Every proceeding pending immediately before the
+appointed day before a court (other than a High Court), tribunal, authority or officer in any area which on
+that day falls within the State of Maharashtra shall, if it is a proceeding relating exclusively to the
+transferred territory stand transferred to the corresponding court, tribunal, authority or officer in the State
+of Gujarat.
+(2) If any question arises as to whether any proceeding should stand transferred under sub-section (1),
+it shall be referred to the High Court at Bombay and the decision of that High Court shall be final.
+(3) in this section—
+(a) “proceeding” includes any suit, case or appeal; and
+(b) “corresponding court, tribunal, authority or officer” in the State of Gujarat means—
+(i) the court, tribunal, authority or officer in which, or before whom, the proceeding would
+have lain if it had been instituted after the appointed day; or
+(ii) in case of doubt, such court, tribunal, authority, or officer in that State, as may be
+determined after the appointed day by the Government of that State, or before the appointed day
+by the Government of Bombay, to be the corresponding court, tribunal, authority or officer.

@@ -1,0 +1,57 @@
+---
+type: section
+id: in-act-2016-insolvency-and-bankruptcy-code-2016-sec-54a
+act_id: IN-ACT-2016-insolvency-and-bankruptcy-code-2016
+act_title: The Insolvency and Bankruptcy Code, 2016.
+chapter: CHAPTER III
+section_number: 54A
+title: Corporate debtors eligible for pre
+temporal:
+  enacted_date: 2016-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 7
+- Section 4
+- Section 33
+- Section 29A
+last_verified: 2026-11-28
+---
+
+# Section 54A: Corporate debtors eligible for pre
+
+packaged insolvency resolution process.—(1) An
+application for initiating pre-packaged insolvency resolution process may be made in respect of a
+corporate debtor classified as a micro, small or medium enterprise under sub-section (1) of section 7 of
+the Micro, Small and Medium Enterprises Development Act, 2006 (27 of 2006).
+(2) Without prejudice to sub-section (1), an application for initiating pre-packaged insolvency
+resolution process may be made in respect of a corporate debtor, who commits a default referred to in
+section 4, subject to the following conditions, that—
+(a) it has not undergone pre-packaged insolvency resolution process or completed corporate
+insolvency resolution process, as the case may be, during the period of three years preceding the
+initiation date;
+(b) it is not undergoing a corporate insolvency resolution process;
+(c) no order requiring it to be liquidated is passed under section 33;
+(d) it is eligible to submit a resolution plan under section 29A;
+(e) the financial creditors of the corporate debtor, not being its related parties, representing such
+number and in such manner as may be specified, have proposed the name of the insolvency
+professional to be appointed as resolution professional for conducting the pre-packaged insolvency
+resolution process of the corporate debtor, and the financial creditors of the corporate debtor, not
+being its related parties, representing not less than sixty-six per cent. in value of the financial debt due
+to such creditors, have approved such proposal in such form as may be specified:
+parties, the proposal and approval under this clause shall be provided by such persons as may be
+specified;
+(f) the majority of the directors or partners of the corporate debtor, as the case may be, have made
+a declaration, in such form as may be specified, stating, inter alia, that—
+(i) the corporate debtor shall file an application for initiating pre-packaged insolvency
+resolution process within a definite time period not exceeding ninety days;
+(ii) the pre-packaged insolvency resolution process is not being initiated to defraud any
+person; and
+(iii) the name of the insolvency professional proposed and approved to be appointed as
+resolution professional under clause (e);
+
+## Provisos
+> Provided that where a corporate debtor does not have any financial creditors, not being its related
+

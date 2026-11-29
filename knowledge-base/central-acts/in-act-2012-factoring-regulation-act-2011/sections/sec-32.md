@@ -1,0 +1,37 @@
+---
+type: section
+id: in-act-2012-factoring-regulation-act-2011-sec-32
+act_id: IN-ACT-2012-factoring-regulation-act-2011
+act_title: The Factoring Regulation Act, 2011
+chapter: CHAPTER VII
+section_number: '32'
+title: Power of Central Government to make rules
+temporal:
+  enacted_date: 2012-01-01
+  status: in_force
+jurisdiction: IN
+normative_type: Obligation
+classification: {}
+cross_references:
+- Section 2
+- Section 19
+- Section 20
+last_verified: 2026-11-28
+---
+
+# Section 32: Power of Central Government to make rules
+
+—(1) The Central Government may, in
+consultation with the Reserve Bank, by notification and in the Electronic Gazette as defined in clause (5)
+of sub-section (1) of section 2 of the Information Technology Act, 2000 (21 of 2000) make rules for
+carrying out the provisions of this Act.
+(2) In particular and without prejudice to the generality of the foregoing power such rules may
+provide for all or any of the following matters, namely:—
+(a) 1[the time within which, the form and manner] in which the transactions of assignment of
+receivables in favour of a factor shall be filed and the fee for filing such transaction under sub-section
+(1) of section 19;
+(b) the form and manner in which the satisfaction of assignment of receivable or settlement of the
+claim shall be registered and the fee for filing such transactions under sub-section (3) of section 19;
+(c) fee for inspecting the Central Register under section 20; and
+(d) any other matter which is required to be or may be prescribed, in respect of which provision is
+to be made or may be made by rules.
