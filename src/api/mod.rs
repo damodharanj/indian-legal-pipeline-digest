@@ -1,4 +1,6 @@
+pub mod economy_routes;
 pub mod feed;
 pub mod routes;
 
-pub use routes::create_router;
+#[allow(unused_imports)]
+pub use routes::{create_router, create_router_with_economy};

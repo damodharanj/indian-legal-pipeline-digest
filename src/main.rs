@@ -1,6 +1,7 @@
 mod api;
 mod compiler;
 mod crawler;
+mod economy;
 mod mcp;
 mod schema;
 mod search;
@@ -122,10 +123,49 @@ enum Commands {
 
     /// Run comprehensive system verification suite testing all APIs vs real OKF data
     Verify,
+
+    /// Manage API economy keys, tiers, and metering
+    Key {
+        #[command(subcommand)]
+        action: KeyCommands,
+    },
+}
+
+#[derive(Subcommand)]
+enum KeyCommands {
+    /// Create a new API key
+    Create {
+        #[arg(long)]
+        email: String,
+        #[arg(long, default_value = "free")]
+        tier: String,
+        #[arg(long)]
+        label: Option<String>,
+        #[arg(long)]
+        clerk_user_id: Option<String>,
+    },
+    /// List API keys and their usage
+    List {
+        #[arg(long)]
+        email: Option<String>,
+    },
+    /// Upgrade an API key tier
+    Upgrade {
+        #[arg(long)]
+        key_id: String,
+        #[arg(long)]
+        tier: String,
+    },
+    /// Revoke an API key
+    Revoke {
+        #[arg(long)]
+        key_id: String,
+    },
 }
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    dotenvy::dotenv().ok();
     let cli = Cli::parse();
 
     // Use stdout logging only for non-MCP commands so stdio isn't corrupted for JSON-RPC
@@ -443,6 +483,66 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             if report.failed_tests > 0 {
                 std::process::exit(1);
+            }
+        }
+
+        Commands::Key { action } => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let conn = engine.get_connection()?;
+            economy::EconomyLedger::init_schema(&conn)?;
+
+            match action {
+                KeyCommands::Create {
+                    email,
+                    tier,
+                    label,
+                    clerk_user_id,
+                } => {
+                    let parsed_tier = economy::Tier::from_str(&tier)
+                        .ok_or_else(|| format!("Invalid tier '{}'", tier))?;
+                    let (raw_key, key) = economy::EconomyLedger::generate_key(
+                        &conn,
+                        clerk_user_id.as_deref(),
+                        &email,
+                        parsed_tier,
+                        label.as_deref(),
+                    )?;
+                    println!("\n🔑 Created API Key (Save now — shown once):");
+                    println!("   Key ID:  {}", key.id);
+                    println!("   Raw Key: {}", raw_key);
+                    println!("   Tier:    {} ({} req/mo, {} req/s)\n", key.tier, key.monthly_quota, key.rate_limit_rps);
+                }
+                KeyCommands::List { email } => {
+                    let keys = economy::EconomyLedger::list_keys_with_usage(&conn, None, email.as_deref())?;
+                    println!("\n📋 API Keys ({} total)", keys.len());
+                    for item in keys {
+                        println!(
+                            " - {} | {} | {} | {}/{} reqs | {}",
+                            item.key.id,
+                            item.key.key_prefix,
+                            item.key.tier,
+                            item.usage.monthly_used,
+                            item.usage.monthly_quota,
+                            item.key.status
+                        );
+                    }
+                    println!();
+                }
+                KeyCommands::Upgrade { key_id, tier } => {
+                    let parsed_tier = economy::Tier::from_str(&tier)
+                        .ok_or_else(|| format!("Invalid tier '{}'", tier))?;
+                    match economy::EconomyLedger::upgrade_tier(&conn, &key_id, parsed_tier)? {
+                        Some(k) => println!("✅ Upgraded {} to {} ({} req/mo)", k.id, k.tier, k.monthly_quota),
+                        None => println!("❌ Key '{}' not found", key_id),
+                    }
+                }
+                KeyCommands::Revoke { key_id } => {
+                    if economy::EconomyLedger::revoke_key(&conn, &key_id, None)? {
+                        println!("✅ Revoked key {}", key_id);
+                    } else {
+                        println!("❌ Key '{}' not found", key_id);
+                    }
+                }
             }
         }
     }

@@ -1126,8 +1126,8 @@
       <div class="brand">
         <div class="brand-logo">§</div>
         <div>
-          <h1>India Code Legislative Sync Board</h1>
-          <span>Central Acts Synchronization Ledger</span>
+          <h1 id="app-brand-title">Indian Legal Knowledge API</h1>
+          <span id="app-brand-sub">Developer Portal, Metering &amp; Billing</span>
         </div>
       </div>
       <div class="view-switcher">
@@ -1139,8 +1139,12 @@
           <span style="color:#38bdf8;">⚡</span> OKF API Playground
           <span class="badge" style="background:rgba(56,189,248,0.2);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);font-size:0.65rem;padding:0.1rem 0.35rem;">29,844 Secs</span>
         </button>
+        <button class="view-tab-btn" id="tab-btn-economy" onclick="switchMainView('economy')">
+          <span style="color:#10b981;">🔑</span> API Economy &amp; Billing
+        </button>
       </div>
       <div class="header-actions">
+        <div id="clerk-auth-box" style="display:flex;align-items:center;gap:0.5rem;"></div>
         <div class="live-badge">
           <div class="live-dot"></div>
           Engine Active
@@ -1256,6 +1260,88 @@
   </main>
 
   <!-- Interactive OKF API Playground View -->
+  <main id="view-economy" style="display: none; max-width: 1400px; margin: 1.5rem auto; padding: 0 1.5rem; width: 100%;">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+      <div>
+        <h2 style="font-size:1.35rem; font-weight:700; color:#fff;">API Economy, Metering &amp; Hosted Auth</h2>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">
+          Authenticated via <strong>Clerk.com</strong> · Metered per-key in SQLite · Pluggable Payment Slot (<span id="eco-provider-badge" style="color:#10b981; font-family:'JetBrains Mono',monospace;">mock</span>)
+        </p>
+      </div>
+      <div id="eco-auth-status" style="font-size:0.82rem; padding:0.45rem 0.85rem; border-radius:8px; background:var(--bg-card); border:1px solid var(--border); color:var(--text-muted);">
+        Checking auth...
+      </div>
+    </div>
+
+    <!-- Clerk Sign-In Gate (shown when Clerk is enabled and user is signed out) -->
+    <div id="eco-signin-gate" style="display:none; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:2.5rem; text-align:center; margin-bottom:1.5rem;">
+      <h3 style="font-size:1.15rem; color:#fff; margin-bottom:0.5rem;">Sign in to manage your API Keys &amp; Quota</h3>
+      <p style="font-size:0.85rem; color:var(--text-muted); max-width:520px; margin:0 auto 1.25rem;">
+        Your developer account is secured by Clerk. Sign in to generate API keys, inspect real-time metering, or upgrade your subscription tier.
+      </p>
+      <button class="btn btn-primary" onclick="openClerkSignIn()">Sign In / Sign Up with Clerk</button>
+    </div>
+
+    <!-- Pricing & Plan Grid -->
+    <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom:1.5rem;" id="eco-tiers-grid">
+    </div>
+
+    <!-- Create Key + Secret Reveal -->
+    <div style="display:grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1.35fr); gap:1.25rem; margin-bottom:1.5rem; align-items:start;">
+      <div style="min-width:0; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem;">
+        <h3 style="font-size:1rem; font-weight:600; color:#fff; margin-bottom:0.75rem;">Generate New API Key</h3>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <input type="text" id="eco-key-label" class="search-input" style="padding-left:0.85rem; width:100%;" placeholder="Key label (e.g. claude-mcp-prod)">
+          <input type="email" id="eco-key-email" class="search-input" style="padding-left:0.85rem; width:100%; display:none;" placeholder="Developer email (sandbox mode)">
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="createEconomyKey()">Generate API Key (Free Sandbox)</button>
+        </div>
+        <div id="eco-new-key-box" style="display:none; margin-top:1rem; padding:0.85rem; border-radius:8px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.35);">
+          <div style="font-size:0.75rem; color:#6ee7b7; font-weight:600; margin-bottom:0.35rem;">SAVE THIS KEY NOW — SHOWN ONCE</div>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <code id="eco-new-key-value" style="font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:#fff; word-break:break-all; flex:1; min-width:0;"></code>
+            <button class="btn btn-sm" style="flex-shrink:0;" onclick="copyNewKey()">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Metered Test Console -->
+      <div style="min-width:0; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem;">
+        <h3 style="font-size:1rem; font-weight:600; color:#fff; margin-bottom:0.75rem;">Live Metered API Test Console</h3>
+        <div style="display:flex; flex-direction:column; gap:0.75rem;">
+          <input type="text" id="eco-test-key" class="search-input" style="padding-left:0.85rem; width:100%; font-family:'JetBrains Mono',monospace;" placeholder="Bearer key: ile_live_...">
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" id="eco-test-query" class="search-input" style="padding-left:0.85rem; flex:1; min-width:0;" value="cheating property" placeholder="Search query...">
+            <button class="btn btn-primary" style="flex-shrink:0;" onclick="runMeteredTest()">Send Metered Call</button>
+          </div>
+        </div>
+        <pre id="eco-test-output" style="margin-top:0.85rem; padding:0.75rem; border-radius:8px; background:#090d16; border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:#94a3b8; max-height:180px; overflow:auto; white-space:pre-wrap; word-break:break-word;">Headers &amp; response will appear here...</pre>
+      </div>
+    </div>
+
+    <!-- Active Keys & Quota Meter Table -->
+    <div class="table-container" style="margin-bottom:1.5rem;">
+      <div style="padding:1rem 1.25rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:1rem; font-weight:600; color:#fff;">Your API Keys &amp; Real-Time Quota</h3>
+        <button class="btn btn-sm" onclick="loadEconomyKeys()">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Label &amp; Prefix</th>
+            <th>Tier</th>
+            <th>Monthly Quota Usage</th>
+            <th>Burst Limit</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="eco-keys-tbody">
+          <tr><td colspan="6" style="text-align:center; padding:1.5rem; color:var(--text-muted);">No keys loaded yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
   <main id="view-playground" class="playground-container" style="display: none;">
     <!-- Hero / Status Banner -->
     <div class="playground-hero">
@@ -3015,24 +3101,34 @@
     function switchMainView(view) {
       const viewDash = document.getElementById('view-dashboard');
       const viewPlay = document.getElementById('view-playground');
+      const viewEco = document.getElementById('view-economy');
       const btnDash = document.getElementById('tab-btn-dashboard');
       const btnPlay = document.getElementById('tab-btn-playground');
+      const btnEco = document.getElementById('tab-btn-economy');
+
+      viewDash.style.display = 'none';
+      viewPlay.style.display = 'none';
+      if (viewEco) viewEco.style.display = 'none';
+      btnDash.classList.remove('active');
+      btnPlay.classList.remove('active');
+      if (btnEco) btnEco.classList.remove('active');
 
       if (view === 'playground') {
-        viewDash.style.display = 'none';
         viewPlay.style.display = 'block';
-        btnDash.classList.remove('active');
         btnPlay.classList.add('active');
         history.replaceState(null, '', '#playground');
         if (!window.playgroundInitialized) {
           initPlayground();
           window.playgroundInitialized = true;
         }
+      } else if (view === 'economy' && viewEco) {
+        viewEco.style.display = 'block';
+        btnEco.classList.add('active');
+        history.replaceState(null, '', '#economy');
+        loadEconomyKeys();
       } else {
         viewDash.style.display = 'block';
-        viewPlay.style.display = 'none';
         btnDash.classList.add('active');
-        btnPlay.classList.remove('active');
         history.replaceState(null, '', '#dashboard');
       }
     }
@@ -3508,9 +3604,236 @@
       }
     }
 
-    // Initial Load
-    loadSummary();
-    loadActs();
+    // ─── Clerk Auth & API Economy Controller ───────────────────────────────
+    let economyConfig = { clerk_enabled: false, payment_provider: 'mock', tiers: [] };
+
+    async function getEconomyHeaders() {
+      const headers = { 'Content-Type': 'application/json' };
+      if (economyConfig.clerk_enabled && window.Clerk && window.Clerk.session) {
+        const token = await window.Clerk.session.getToken();
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+      }
+      return headers;
+    }
+
+    function openClerkSignIn() {
+      if (window.Clerk) window.Clerk.openSignIn();
+    }
+
+    async function initEconomyAndClerk() {
+      try {
+        const res = await fetch('/api/v1/economy/config');
+        economyConfig = await res.json();
+        document.getElementById('eco-provider-badge').textContent = economyConfig.payment_provider || 'mock';
+        renderTiersGrid(economyConfig.tiers || []);
+
+        const savedKey = localStorage.getItem('ile_active_key');
+        if (savedKey) document.getElementById('eco-test-key').value = savedKey;
+
+        if (economyConfig.clerk_enabled && economyConfig.clerk_publishable_key && economyConfig.clerk_frontend_domain) {
+          const script = document.createElement('script');
+          script.src = `https://${economyConfig.clerk_frontend_domain}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
+          script.setAttribute('data-clerk-publishable-key', economyConfig.clerk_publishable_key);
+          script.crossOrigin = 'anonymous';
+          script.async = true;
+          const renderClerkState = () => {
+            const authBox = document.getElementById('clerk-auth-box');
+            const statusEl = document.getElementById('eco-auth-status');
+            const gateEl = document.getElementById('eco-signin-gate');
+            if (window.Clerk && window.Clerk.user) {
+              authBox.innerHTML = '<div id="clerk-user-button"></div>';
+              window.Clerk.mountUserButton(document.getElementById('clerk-user-button'));
+              const email = window.Clerk.user.primaryEmailAddress?.emailAddress || window.Clerk.user.id;
+              statusEl.innerHTML = `Signed in as <strong style="color:#6ee7b7;">${escapeHtml(email)}</strong>`;
+              gateEl.style.display = 'none';
+              loadEconomyKeys();
+            } else {
+              authBox.innerHTML = `<button class="btn btn-sm btn-primary" onclick="openClerkSignIn()">Sign In</button>`;
+              statusEl.textContent = 'Not signed in';
+              gateEl.style.display = 'block';
+            }
+          };
+          script.onload = async () => {
+            await window.Clerk.load();
+            renderClerkState();
+            window.Clerk.addListener(renderClerkState);
+          };
+          document.head.appendChild(script);
+        } else {
+          document.getElementById('eco-auth-status').textContent = 'Sandbox Mode (Local)';
+          document.getElementById('eco-key-email').style.display = 'block';
+          loadEconomyKeys();
+        }
+      } catch (e) {
+        console.error('Economy init failed:', e);
+      }
+    }
+
+    function renderTiersGrid(tiers) {
+      const grid = document.getElementById('eco-tiers-grid');
+      if (!grid) return;
+      grid.innerHTML = tiers.map(t => `
+        <div class="metric-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem;">
+          <div>
+            <div class="metric-label">${escapeHtml(t.name)}</div>
+            <div class="metric-value" style="font-size:1.35rem; color:#fff;">${escapeHtml(t.price_usd)} <span style="font-size:0.8rem; color:var(--text-muted); font-weight:400;">/ ${escapeHtml(t.price_inr)}</span></div>
+            <div class="metric-sub">${t.monthly_quota.toLocaleString()} req/mo · ${t.rate_limit_rps} req/sec</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function createEconomyKey() {
+      const label = document.getElementById('eco-key-label').value.trim() || 'default';
+      const email = document.getElementById('eco-key-email').value.trim();
+      const headers = await getEconomyHeaders();
+      const res = await fetch('/api/v1/economy/keys', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ label, email: email || undefined })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Failed to create key');
+        return;
+      }
+      document.getElementById('eco-new-key-value').textContent = data.raw_key;
+      document.getElementById('eco-new-key-box').style.display = 'block';
+      document.getElementById('eco-test-key').value = data.raw_key;
+      localStorage.setItem('ile_active_key', data.raw_key);
+      loadEconomyKeys();
+    }
+
+    function copyNewKey() {
+      const val = document.getElementById('eco-new-key-value').textContent;
+      navigator.clipboard.writeText(val);
+    }
+
+    async function loadEconomyKeys() {
+      const tbody = document.getElementById('eco-keys-tbody');
+      if (!tbody) return;
+      if (economyConfig.clerk_enabled && (!window.Clerk || !window.Clerk.session)) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">Sign in with Clerk to view your API keys.</td></tr>';
+        return;
+      }
+      const headers = await getEconomyHeaders();
+      const res = await fetch('/api/v1/economy/keys/list', { headers });
+      const data = await res.json();
+      const keys = data.keys || [];
+      if (keys.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--text-muted);">No API keys yet. Generate one above!</td></tr>';
+        return;
+      }
+      tbody.innerHTML = keys.map(item => {
+        const pct = Math.min(100, Math.round((item.usage.monthly_used / Math.max(1, item.usage.monthly_quota)) * 100));
+        return `
+          <tr>
+            <td>
+              <div style="font-weight:600;color:#fff;">${escapeHtml(item.label)}</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-muted);">${escapeHtml(item.key_prefix)}</div>
+            </td>
+            <td><span class="status-badge ok">${escapeHtml(item.tier.toUpperCase())}</span></td>
+            <td>
+              <div style="font-size:0.78rem;margin-bottom:4px;">${item.usage.monthly_used.toLocaleString()} / ${item.usage.monthly_quota.toLocaleString()}</div>
+              <div style="height:6px;background:#1e293b;border-radius:4px;overflow:hidden;width:160px;">
+                <div style="height:100%;width:${pct}%;background:#10b981;"></div>
+              </div>
+            </td>
+            <td style="font-family:'JetBrains Mono',monospace;">${item.rate_limit_rps} req/s</td>
+            <td><span class="status-badge ${item.status === 'active' ? 'ok' : 'err'}">${escapeHtml(item.status)}</span></td>
+            <td style="display:flex;gap:0.4rem;">
+              ${item.status === 'active' && item.tier === 'free' ? `<button class="btn btn-sm btn-primary" onclick="upgradeKeyTier('${item.id}','builder')">Upgrade Builder</button>` : ''}
+              ${item.status === 'active' && item.tier !== 'pro' ? `<button class="btn btn-sm" onclick="upgradeKeyTier('${item.id}','pro')">Upgrade Pro</button>` : ''}
+              ${item.status === 'active' ? `<button class="btn btn-sm" style="color:#f87171;" onclick="revokeEconomyKey('${item.id}')">Revoke</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function upgradeKeyTier(keyId, tier) {
+      const headers = await getEconomyHeaders();
+      const checkoutRes = await fetch('/api/v1/economy/billing/checkout', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ key_id: keyId, tier })
+      });
+      const checkoutData = await checkoutRes.json();
+      if (!checkoutRes.ok) {
+        alert(checkoutData.error || 'Checkout failed');
+        return;
+      }
+      if (checkoutData.session?.provider === 'mock') {
+        const upgRes = await fetch('/api/v1/economy/billing/simulate-upgrade', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ key_id: keyId, tier })
+        });
+        if (upgRes.ok) loadEconomyKeys();
+      } else if (checkoutData.session?.checkout_url) {
+        window.location.href = checkoutData.session.checkout_url;
+      }
+    }
+
+    async function revokeEconomyKey(keyId) {
+      const headers = await getEconomyHeaders();
+      await fetch('/api/v1/economy/keys/revoke', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ key_id: keyId })
+      });
+      loadEconomyKeys();
+    }
+
+    async function runMeteredTest() {
+      const key = document.getElementById('eco-test-key').value.trim();
+      const q = document.getElementById('eco-test-query').value.trim() || 'cheating';
+      const out = document.getElementById('eco-test-output');
+      const headers = {};
+      if (key) headers['Authorization'] = `Bearer ${key}`;
+      const res = await fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=2`, { headers });
+      const rl = res.headers.get('X-RateLimit-Remaining');
+      const ql = res.headers.get('X-Quota-Limit');
+      const qr = res.headers.get('X-Quota-Remaining');
+      const tier = res.headers.get('X-Key-Tier');
+      const body = await res.json();
+      out.textContent = `HTTP ${res.status} | Tier: ${tier || 'anon'} | RateLimit-Remaining: ${rl} | Quota: ${qr ?? '-'} / ${ql ?? '-'}\n\n` + JSON.stringify(body, null, 2);
+      loadEconomyKeys();
+    }
+
+    // Initial Load — Separate Public API Portal ('api') vs Internal Sync Board ('sync')
+    (function bootstrapAppMode() {
+      const mode = window.__APP_MODE__ || (window.location.pathname.startsWith('/admin') || window.location.pathname.startsWith('/sync') ? 'sync' : 'api');
+      const btnDash = document.getElementById('tab-btn-dashboard');
+      const btnPlay = document.getElementById('tab-btn-playground');
+      const btnEco = document.getElementById('tab-btn-economy');
+      const syncBtns = ['btn-sync', 'btn-batch', 'btn-compile-okf', 'btn-corpus-graph'];
+
+      if (mode === 'sync') {
+        document.title = 'Internal Sync Board · India Code Ingestion';
+        document.getElementById('app-brand-title').textContent = 'India Code Legislative Sync Board';
+        document.getElementById('app-brand-sub').textContent = 'Internal Ingestion & Compilation Console';
+        if (btnEco) btnEco.style.display = 'none';
+        const authBox = document.getElementById('clerk-auth-box');
+        if (authBox) authBox.innerHTML = '<a href="/" class="btn btn-sm" style="border-color:rgba(16,185,129,0.4);color:#6ee7b7;">API Portal ↗</a>';
+        switchMainView('dashboard');
+        loadSummary();
+        loadActs();
+      } else {
+        document.title = 'Indian Legal Knowledge API · Developer Portal';
+        if (btnDash) btnDash.style.display = 'none';
+        syncBtns.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = 'none';
+        });
+        initEconomyAndClerk();
+        if (window.location.pathname === '/playground' || window.location.hash === '#playground') {
+          switchMainView('playground');
+        } else {
+          switchMainView('economy');
+        }
+      }
+    })();
   </script>
 </body>
 </html>

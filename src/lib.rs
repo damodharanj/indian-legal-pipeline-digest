@@ -1,6 +1,7 @@
 pub mod api;
 pub mod compiler;
 pub mod crawler;
+pub mod economy;
 pub mod mcp;
 pub mod schema;
 pub mod search;

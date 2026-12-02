@@ -1,3 +1,4 @@
+use crate::api::economy_routes::{economy_router, meter_middleware, EconomyState};
 use crate::api::feed::handle_rss_feed;
 use crate::crawler::client::IndiaCodeClient;
 use crate::mcp::tools::LegalMCPTools;
@@ -23,6 +24,7 @@ pub struct BatchCompileParams {
 }
 
 const DASHBOARD_HTML: &str = include_str!("dashboard.html");
+const PORTAL_HTML: &str = include_str!("portal.html");
 
 #[derive(Deserialize)]
 pub struct SearchQueryParams {
@@ -57,48 +59,112 @@ pub struct CatalogSyncParams {
 }
 
 pub fn create_router(tools: Arc<LegalMCPTools>) -> Router {
-    Router::new()
-        // Dashboard WebUI
-        .route("/", get(handle_dashboard))
-        .route("/dashboard", get(handle_dashboard))
-        .route("/playground", get(handle_dashboard))
+    let economy_state = EconomyState::from_env(tools);
+    create_router_with_economy(economy_state)
+}
 
-        // Existing search & resolution endpoints
+pub fn create_router_with_economy(economy_state: EconomyState) -> Router {
+    let tools = economy_state.tools.clone();
+
+    let metered_routes = Router::new()
         .route("/api/v1/search", get(handle_search))
         .route("/api/v1/statutes/:act_id/sections/:sec_id", get(handle_get_section))
         .route("/api/v1/statutes/:act_id/outline", get(handle_get_outline))
         .route("/api/v1/resolve", get(handle_resolve))
-        .route("/api/v1/health", get(handle_health))
-        .route("/api/v1/verify", get(handle_verify_system))
-
-        // Sync board, acts ledger, and download controls
-        .route("/api/v1/sync/status", get(handle_sync_status))
-        .route("/api/v1/sync/acts", get(handle_list_acts))
-        .route("/api/v1/sync/download/:uuid", post(handle_download_single))
-        .route("/api/v1/sync/batch", post(handle_download_batch))
-        .route("/api/v1/sync/catalog", post(handle_sync_catalog))
-
-        // PDF file streaming
         .route("/api/v1/pdfs/:filename", get(handle_get_pdf))
         .route("/api/v1/sync/pdf/:uuid", get(handle_get_pdf_by_uuid))
-
-        // OKF compilation and retrieval endpoints
-        .route("/api/v1/okf/compile/:uuid", post(handle_compile_single_okf))
-        .route("/api/v1/okf/compile-batch", post(handle_compile_batch_okf))
         .route("/api/v1/okf/sections/:act_slug", get(handle_list_okf_sections))
         .route("/api/v1/okf/graph/:act_slug", get(handle_get_okf_graph))
         .route("/api/v1/okf/corpus-graph", get(handle_get_corpus_graph))
+        .layer(axum::middleware::from_fn_with_state(
+            economy_state.clone(),
+            meter_middleware,
+        ))
+        .with_state(tools.clone());
+
+    let internal_mutation_routes = Router::new()
+        .route("/api/v1/sync/download/:uuid", post(handle_download_single))
+        .route("/api/v1/sync/batch", post(handle_download_batch))
+        .route("/api/v1/sync/catalog", post(handle_sync_catalog))
+        .route("/api/v1/okf/compile/:uuid", post(handle_compile_single_okf))
+        .route("/api/v1/okf/compile-batch", post(handle_compile_batch_okf))
+        .layer(axum::middleware::from_fn(internal_admin_middleware))
+        .with_state(tools.clone());
+
+    let core_routes = Router::new()
+        // Public Developer API Portal (End Product)
+        .route("/", get(handle_api_portal))
+        .route("/portal", get(handle_api_portal))
+        .route("/playground", get(handle_api_portal))
+        .route("/dashboard", get(handle_api_portal))
+
+        // Internal Legislative Sync & Ingestion Board
+        .route("/admin", get(handle_sync_board))
+        .route("/sync", get(handle_sync_board))
+
+        // Health & verification
+        .route("/api/v1/health", get(handle_health))
+        .route("/api/v1/verify", get(handle_verify_system))
+
+        // Internal Sync Board read-only status & acts ledger
+        .route("/api/v1/sync/status", get(handle_sync_status))
+        .route("/api/v1/sync/acts", get(handle_list_acts))
 
         // RSS / Atom syndication
         .route("/api/v1/feed.rss", get(handle_rss_feed))
         .route("/api/v1/feed.atom", get(handle_rss_feed))
+        .with_state(tools);
 
+    Router::new()
+        .merge(metered_routes)
+        .merge(internal_mutation_routes)
+        .merge(core_routes)
+        .merge(economy_router(economy_state))
         .layer(CorsLayer::permissive())
-        .with_state(tools)
 }
 
-async fn handle_dashboard() -> impl IntoResponse {
-    Html(DASHBOARD_HTML)
+async fn handle_api_portal() -> impl IntoResponse {
+    Html(PORTAL_HTML)
+}
+
+async fn handle_sync_board() -> impl IntoResponse {
+    Html(DASHBOARD_HTML.replace(
+        "</head>",
+        "<script>window.__APP_MODE__ = 'sync';</script></head>",
+    ))
+}
+
+async fn internal_admin_middleware(
+    req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> Response {
+    if let Ok(secret) = std::env::var("ADMIN_SECRET") {
+        let secret = secret.trim();
+        if !secret.is_empty() {
+            let provided = req
+                .headers()
+                .get("x-admin-secret")
+                .and_then(|v| v.to_str().ok())
+                .or_else(|| {
+                    req.headers()
+                        .get(header::AUTHORIZATION)
+                        .and_then(|v| v.to_str().ok())
+                        .and_then(|v| v.strip_prefix("Bearer "))
+                });
+
+            if provided != Some(secret) {
+                return (
+                    StatusCode::FORBIDDEN,
+                    Json(json!({
+                        "error": "Internal sync endpoint requires valid X-Admin-Secret",
+                        "code": "INTERNAL_ADMIN_ONLY"
+                    })),
+                )
+                    .into_response();
+            }
+        }
+    }
+    next.run(req).await
 }
 
 async fn handle_sync_status(State(tools): State<Arc<LegalMCPTools>>) -> impl IntoResponse {

@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Legal Knowledge API — Developer Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --accent-text: #4338ca;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --radius: 10px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .brand-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-tag {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .nav-tab {
+      background: transparent;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover {
+      color: var(--text);
+      background: var(--bg-muted);
+    }
+    .nav-tab.active {
+      color: var(--text);
+      background: var(--bg-muted);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .btn:hover { background: var(--bg-subtle); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { background: #4338ca; border-color: #4338ca; }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; border-radius: 6px; }
+    .btn-danger { color: var(--rose); border-color: #fecaca; background: #fff; }
+    .btn-danger:hover { background: var(--rose-bg); }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .page-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* Cards & Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .stat-foot {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Alert / Secret Reveal */
+    .secret-banner {
+      display: none;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .secret-banner-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 0.5rem;
+    }
+    .secret-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #ffffff;
+      border: 1px solid var(--emerald-border);
+      padding: 0.55rem 0.8rem;
+      border-radius: 7px;
+    }
+    .secret-code {
+      flex: 1;
+      min-width: 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+    .table-head {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+    }
+    .table-head h2 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    td {
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafbfc; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-free { background: var(--bg-muted); color: var(--text-secondary); }
+    .badge-builder { background: var(--accent-soft); color: var(--accent-text); }
+    .badge-pro { background: #fef3c7; color: #92400e; }
+    .badge-active { background: var(--emerald-bg); color: var(--emerald); }
+    .badge-revoked { background: var(--rose-bg); color: var(--rose); }
+
+    .progress-track {
+      width: 150px;
+      height: 6px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Quickstart Code Block */
+    .code-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .code-tabs {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.6rem 1rem;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .code-tab-group { display: flex; gap: 0.25rem; }
+    .code-tab {
+      border: none;
+      background: transparent;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .code-tab.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .code-pre {
+      padding: 1.15rem 1.25rem;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .pricing-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .popular-tag {
+      position: absolute;
+      top: -11px;
+      right: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .plan-name { font-size: 1rem; font-weight: 600; color: var(--text); }
+    .plan-price { font-size: 1.85rem; font-weight: 700; color: var(--text); margin: 0.65rem 0 0.25rem; letter-spacing: -0.02em; }
+    .plan-price span { font-size: 0.85rem; font-weight: 400; color: var(--text-muted); }
+    .plan-inr { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .plan-features { list-style: none; margin: 1rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .plan-features li { font-size: 0.82rem; color: var(--text-secondary); display: flex; align-items: center; gap: 0.5rem; }
+    .plan-features li::before { content: "✓"; color: var(--emerald); font-weight: 700; }
+
+    /* Playground Split */
+    .play-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.35fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .play-grid { grid-template-columns: 1fr; }
+    }
+    .field-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    .signin-banner {
+      display: none;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="brand" onclick="switchTab('keys')">
+        <div class="brand-mark">§</div>
+        <span class="brand-name">Indian Legal Knowledge API</span>
+        <span class="brand-tag">v1</span>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" id="tab-keys" onclick="switchTab('keys')">API Keys</button>
+        <button class="nav-tab" id="tab-usage" onclick="switchTab('usage')">Usage &amp; Metering</button>
+        <button class="nav-tab" id="tab-plans" onclick="switchTab('plans')">Plans &amp; Billing</button>
+        <button class="nav-tab" id="tab-playground" onclick="switchTab('playground')">API Playground</button>
+      </nav>
+
+      <div class="nav-right">
+        <div class="status-pill"><span class="status-dot"></span> Operational</div>
+        <div id="clerk-auth-box" style="display:flex;align-items:center;gap:0.5rem;"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Signed-out Gate -->
+    <div id="signin-gate" class="signin-banner">
+      <h2 style="font-size:1.25rem;font-weight:700;margin-bottom:0.5rem;">Sign in to access your API Keys</h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);max-width:460px;margin:0 auto 1.25rem;">
+        Authenticate with Clerk to create API keys, monitor real-time usage quotas, and manage your subscription.
+      </p>
+      <button class="btn btn-primary" onclick="openClerkSignIn()">Sign In / Create Account</button>
+    </div>
+
+    <!-- VIEW 1: API KEYS (OpenRouter Style) -->
+    <section id="view-keys">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">API Keys</h1>
+          <p class="page-sub" id="user-subtitle">Create and manage secret keys to authenticate your applications and AI agents.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openCreateModal()">+ Create Key</button>
+      </div>
+
+      <div class="summary-grid">
+        <div class="card">
+          <div class="stat-label">Active Keys</div>
+          <div class="stat-value" id="stat-active-keys">0</div>
+          <div class="stat-foot">Scoped Bearer tokens</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Monthly Requests</div>
+          <div class="stat-value" id="stat-total-used">0</div>
+          <div class="stat-foot" id="stat-total-quota">of 500 quota</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Current Tier</div>
+          <div class="stat-value" id="stat-tier" style="text-transform:capitalize;">Free</div>
+          <div class="stat-foot"><a href="javascript:void(0)" onclick="switchTab('plans')" style="color:var(--accent-text);text-decoration:none;font-weight:500;">Compare plans →</a></div>
+        </div>
+      </div>
+
+      <!-- One-time Secret Key Reveal -->
+      <div id="new-key-banner" class="secret-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+          <span class="secret-banner-title">New API key created — copy it now, it won't be shown again.</span>
+          <button class="btn btn-sm" onclick="document.getElementById('new-key-banner').style.display='none'">Dismiss</button>
+        </div>
+        <div class="secret-row">
+          <code id="new-key-value" class="secret-code"></code>
+          <button class="btn btn-sm btn-primary" id="copy-new-key-btn" onclick="copyNewKey()">Copy Key</button>
+        </div>
+      </div>
+
+      <!-- Keys Table -->
+      <div class="table-card">
+        <div class="table-head">
+          <h2>Secret Keys</h2>
+          <button class="btn btn-sm" onclick="loadKeys()">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Key</th>
+              <th>Plan</th>
+              <th>Monthly Usage</th>
+              <th>Rate Limit</th>
+              <th>Status</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="keys-tbody">
+            <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading your API keys...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Quickstart Integration Snippets -->
+      <div class="code-card">
+        <div class="code-tabs">
+          <div class="code-tab-group">
+            <button class="code-tab active" onclick="setSnippet('curl', this)">cURL</button>
+            <button class="code-tab" onclick="setSnippet('python', this)">Python</button>
+            <button class="code-tab" onclick="setSnippet('node', this)">TypeScript / Node</button>
+            <button class="code-tab" onclick="setSnippet('mcp', this)">Claude / Cursor MCP</button>
+          </div>
+          <button class="btn btn-sm" onclick="copySnippet()">Copy Snippet</button>
+        </div>
+        <pre class="code-pre" id="quickstart-code"></pre>
+      </div>
+    </section>
+
+    <!-- VIEW 2: USAGE & METERING -->
+    <section id="view-usage" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Usage &amp; Metering</h1>
+          <p class="page-sub">Real-time request metering, daily volume, per-key quota consumption, and billing history.</p>
+        </div>
+        <button class="btn" onclick="loadKeys()">Refresh Metrics</button>
+      </div>
+
+      <div class="summary-grid">
+        <div class="card">
+          <div class="stat-label">Today's Requests</div>
+          <div class="stat-value" id="meter-today">0</div>
+          <div class="stat-foot">UTC day</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Monthly Requests</div>
+          <div class="stat-value" id="meter-month">0</div>
+          <div class="stat-foot" id="meter-month-sub">Across all keys</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Remaining Quota</div>
+          <div class="stat-value" id="meter-remaining">0</div>
+          <div class="stat-foot" id="meter-util">0% utilized</div>
+        </div>
+        <div class="card">
+          <div class="stat-label">Billing Cycle</div>
+          <div class="stat-value" id="meter-cycle">—</div>
+          <div class="stat-foot">Resets 1st of month</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.75rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+          <h2 style="font-size:0.95rem;font-weight:600;">Daily Request Volume (Last 14 Days)</h2>
+          <span style="font-size:0.78rem;color:var(--text-muted);">Metered API calls</span>
+        </div>
+        <div id="meter-chart" style="display:flex;align-items:flex-end;gap:0.6rem;height:140px;padding-top:1rem;border-bottom:1px solid var(--border);">
+          <div style="color:var(--text-muted);font-size:0.84rem;margin:auto;">No metered requests recorded yet.</div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-head">
+          <h2>Per-Key Metering Breakdown</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Key Name</th>
+              <th>Prefix</th>
+              <th>Tier</th>
+              <th>Today</th>
+              <th>Monthly Used</th>
+              <th>Remaining</th>
+              <th>Burst RPS</th>
+              <th>Utilization</th>
+            </tr>
+          </thead>
+          <tbody id="meter-keys-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-card">
+        <div class="table-head">
+          <h2>Billing &amp; Upgrade History</h2>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Tier</th>
+              <th>Gateway</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="meter-tx-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PLANS & BILLING -->
+    <section id="view-plans" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Plans &amp; Pricing</h1>
+          <p class="page-sub">Scale from sandbox prototyping to high-throughput statutory search and citation resolution.</p>
+        </div>
+      </div>
+
+      <div class="pricing-grid" id="plans-grid"></div>
+    </section>
+
+    <!-- VIEW 3: API PLAYGROUND -->
+    <section id="view-playground" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">API Playground</h1>
+          <p class="page-sub">Test live metered endpoints and inspect rate-limit and quota headers.</p>
+        </div>
+      </div>
+
+      <div class="play-grid">
+        <div class="card" style="min-width:0;">
+          <div style="display:flex;flex-direction:column;gap:0.9rem;">
+            <div>
+              <label class="field-label">Endpoint</label>
+              <select id="play-endpoint" class="input" onchange="onEndpointChange()">
+                <option value="search">GET /api/v1/search — Statutory FTS5 Search</option>
+                <option value="resolve">GET /api/v1/resolve — Citation Normalizer (IPC → BNS)</option>
+                <option value="section">GET /api/v1/statutes/:act_id/sections/:sec_id</option>
+                <option value="outline">GET /api/v1/statutes/:act_id/outline</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">API Key (Bearer)</label>
+              <input id="play-key" type="text" class="input mono" placeholder="ile_live_...">
+            </div>
+            <div id="play-param-wrap">
+              <label class="field-label" id="play-param-label">Query (`q`)</label>
+              <input id="play-param-1" type="text" class="input" value="cheating property">
+            </div>
+            <div id="play-param2-wrap" style="display:none;">
+              <label class="field-label">Section Number</label>
+              <input id="play-param-2" type="text" class="input" value="318">
+            </div>
+            <button class="btn btn-primary" onclick="runPlayground()">Send Request</button>
+          </div>
+        </div>
+
+        <div class="code-card" style="min-width:0;">
+          <div class="code-tabs">
+            <span id="play-meta" style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--text-secondary);">Ready</span>
+          </div>
+          <pre id="play-output" class="code-pre" style="min-height:280px;max-height:460px;white-space:pre-wrap;word-break:break-word;">Click "Send Request" to inspect the response and metering headers.</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Create Key Modal -->
+  <div id="create-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.35rem;">Create API Key</h3>
+      <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:1.1rem;">Keys start on the Free Sandbox tier (500 req/mo) and can be upgraded anytime.</p>
+      <div style="display:flex;flex-direction:column;gap:0.85rem;">
+        <div>
+          <label class="field-label">Key Name</label>
+          <input id="modal-key-label" type="text" class="input" placeholder="e.g. production-agent">
+        </div>
+        <div id="modal-email-wrap" style="display:none;">
+          <label class="field-label">Developer Email</label>
+          <input id="modal-key-email" type="email" class="input" placeholder="dev@company.com">
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:0.5rem;">
+          <button class="btn" onclick="closeCreateModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="createKey()">Create Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let config = { clerk_enabled: false, payment_provider: 'mock', tiers: [] };
+    let cachedKeys = [];
+    let cachedTransactions = [];
+    let cachedDailyUsage = [];
+    let currentSnippet = 'curl';
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function switchTab(tab) {
+      ['keys', 'usage', 'plans', 'playground'].forEach(t => {
+        document.getElementById('view-' + t).style.display = (t === tab) ? 'block' : 'none';
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'playground') {
+        const saved = localStorage.getItem('ile_active_key');
+        if (saved && !document.getElementById('play-key').value) {
+          document.getElementById('play-key').value = saved;
+        }
+      }
+      if (tab === 'usage') {
+        renderUsageView();
+      }
+    }
+
+    function openCreateModal() {
+      document.getElementById('create-modal').classList.add('open');
+      document.getElementById('modal-key-label').focus();
+    }
+    function closeCreateModal() {
+      document.getElementById('create-modal').classList.remove('open');
+    }
+
+    async function authHeaders() {
+      const h = { 'Content-Type': 'application/json' };
+      if (config.clerk_enabled && window.Clerk && window.Clerk.session) {
+        const tok = await window.Clerk.session.getToken();
+        if (tok) h['Authorization'] = `Bearer ${tok}`;
+      }
+      return h;
+    }
+
+    function openClerkSignIn() {
+      if (window.Clerk) window.Clerk.openSignIn();
+    }
+
+    async function bootstrap() {
+      const res = await fetch('/api/v1/economy/config');
+      config = await res.json();
+      renderPlans();
+      renderSnippet();
+
+      if (config.clerk_enabled && config.clerk_publishable_key && config.clerk_frontend_domain) {
+        const script = document.createElement('script');
+        script.src = `https://${config.clerk_frontend_domain}/npm/@clerk/clerk-js@5/dist/clerk.browser.js`;
+        script.setAttribute('data-clerk-publishable-key', config.clerk_publishable_key);
+        script.crossOrigin = 'anonymous';
+        script.async = true;
+
+        const syncClerkUI = () => {
+          const box = document.getElementById('clerk-auth-box');
+          const gate = document.getElementById('signin-gate');
+          const sub = document.getElementById('user-subtitle');
+          if (window.Clerk && window.Clerk.user) {
+            box.innerHTML = '<div id="clerk-user-btn"></div>';
+            window.Clerk.mountUserButton(document.getElementById('clerk-user-btn'));
+            gate.style.display = 'none';
+            const email = window.Clerk.user.primaryEmailAddress?.emailAddress || '';
+            if (email) sub.textContent = `Manage API keys and usage for ${email}`;
+            loadKeys();
+          } else {
+            box.innerHTML = `<button class="btn btn-primary btn-sm" onclick="openClerkSignIn()">Sign In</button>`;
+            gate.style.display = 'block';
+            document.getElementById('keys-tbody').innerHTML =
+              '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">Sign in above to view and create API keys.</td></tr>';
+          }
+        };
+
+        script.onload = async () => {
+          await window.Clerk.load();
+          syncClerkUI();
+          window.Clerk.addListener(syncClerkUI);
+        };
+        document.head.appendChild(script);
+      } else {
+        document.getElementById('modal-email-wrap').style.display = 'block';
+        loadKeys();
+      }
+    }
+
+    async function loadKeys() {
+      if (config.clerk_enabled && (!window.Clerk || !window.Clerk.session)) return;
+      const headers = await authHeaders();
+      const res = await fetch('/api/v1/economy/keys/list', { headers });
+      const data = await res.json();
+      cachedKeys = data.keys || [];
+      cachedTransactions = data.transactions || [];
+      cachedDailyUsage = data.daily_usage || [];
+      renderKeysTable();
+      renderUsageView();
+      renderPlans();
+    }
+
+    function renderUsageView() {
+      const active = cachedKeys.filter(k => k.status === 'active');
+      const todaySum = cachedKeys.reduce((a, k) => a + (k.usage?.today_used || 0), 0);
+      const monthSum = cachedKeys.reduce((a, k) => a + (k.usage?.monthly_used || 0), 0);
+      const remSum = active.reduce((a, k) => a + (k.usage?.monthly_remaining || 0), 0);
+      const quotaSum = active.reduce((a, k) => a + (k.usage?.monthly_quota || k.monthly_quota || 0), 0);
+      const cycle = cachedKeys[0]?.usage?.billing_month || new Date().toISOString().slice(0, 7);
+      const utilPct = quotaSum > 0 ? Math.min(100, Math.round((monthSum / quotaSum) * 100)) : 0;
+
+      document.getElementById('meter-today').textContent = todaySum.toLocaleString();
+      document.getElementById('meter-month').textContent = monthSum.toLocaleString();
+      document.getElementById('meter-month-sub').textContent = `Across ${cachedKeys.length} key(s)`;
+      document.getElementById('meter-remaining').textContent = remSum.toLocaleString();
+      document.getElementById('meter-util').textContent = `${utilPct}% of ${quotaSum.toLocaleString()} quota`;
+      document.getElementById('meter-cycle').textContent = cycle;
+
+      const chartEl = document.getElementById('meter-chart');
+      if (cachedDailyUsage.length === 0) {
+        chartEl.innerHTML = '<div style="color:var(--text-muted);font-size:0.84rem;margin:auto;">No metered requests recorded yet. Send a request in API Playground to see live metering.</div>';
+      } else {
+        const maxVal = Math.max(1, ...cachedDailyUsage.map(d => d.request_count));
+        chartEl.innerHTML = cachedDailyUsage.map(d => {
+          const h = Math.max(8, Math.round((d.request_count / maxVal) * 105));
+          return `
+            <div style="flex:1;min-width:28px;display:flex;flex-direction:column;align-items:center;gap:0.3rem;">
+              <span style="font-size:0.7rem;font-weight:600;color:var(--text-secondary);">${d.request_count}</span>
+              <div style="width:100%;max-width:38px;height:${h}px;background:var(--accent);border-radius:6px 6px 0 0;"></div>
+              <span style="font-size:0.68rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">${esc(d.usage_date.slice(5))}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const mBody = document.getElementById('meter-keys-tbody');
+      if (cachedKeys.length === 0) {
+        mBody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">No keys to meter yet.</td></tr>';
+      } else {
+        mBody.innerHTML = cachedKeys.map(k => {
+          const used = k.usage?.monthly_used || 0;
+          const quota = k.usage?.monthly_quota || k.monthly_quota || 500;
+          const rem = k.usage?.monthly_remaining ?? Math.max(0, quota - used);
+          const today = k.usage?.today_used || 0;
+          const pct = Math.min(100, Math.round((used / Math.max(1, quota)) * 100));
+          return `
+            <tr>
+              <td style="font-weight:600;">${esc(k.label)}</td>
+              <td><code class="mono" style="font-size:0.78rem;color:var(--text-secondary);">${esc(k.key_prefix)}</code></td>
+              <td><span class="badge badge-free">${esc(k.tier.toUpperCase())}</span></td>
+              <td class="mono">${today.toLocaleString()}</td>
+              <td class="mono">${used.toLocaleString()}</td>
+              <td class="mono">${rem.toLocaleString()}</td>
+              <td class="mono">${k.rate_limit_rps} req/s</td>
+              <td>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <div class="progress-track" style="width:90px;margin-top:0;"><div class="progress-fill" style="width:${pct}%"></div></div>
+                  <span style="font-size:0.76rem;color:var(--text-muted);">${pct}%</span>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const txBody = document.getElementById('meter-tx-tbody');
+      if (cachedTransactions.length === 0) {
+        txBody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:2rem;color:var(--text-muted);">No billing transactions yet.</td></tr>';
+      } else {
+        txBody.innerHTML = cachedTransactions.map(tx => `
+          <tr>
+            <td><code class="mono" style="font-size:0.78rem;">${esc(tx.id)}</code></td>
+            <td><span class="badge badge-builder">${esc(tx.tier.toUpperCase())}</span></td>
+            <td style="text-transform:capitalize;">${esc(tx.provider)}</td>
+            <td class="mono">$${(tx.amount_cents / 100).toFixed(2)} ${esc(tx.currency)}</td>
+            <td><span class="badge badge-active">${esc(tx.status)}</span></td>
+            <td class="mono" style="font-size:0.78rem;color:var(--text-muted);">${esc(tx.created_at)}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function renderKeysTable() {
+      const tbody = document.getElementById('keys-tbody');
+      const active = cachedKeys.filter(k => k.status === 'active');
+      const totalUsed = cachedKeys.reduce((acc, k) => acc + (k.usage?.monthly_used || 0), 0);
+      const maxQuota = active.reduce((acc, k) => Math.max(acc, k.monthly_quota || 0), 500);
+      const topTier = active[0]?.tier || 'free';
+
+      document.getElementById('stat-active-keys').textContent = active.length;
+      document.getElementById('stat-total-used').textContent = totalUsed.toLocaleString();
+      document.getElementById('stat-total-quota').textContent = `of ${maxQuota.toLocaleString()} monthly quota`;
+      document.getElementById('stat-tier').textContent = topTier;
+
+      if (cachedKeys.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:2.5rem;color:var(--text-muted);">No API keys yet. Click <strong>+ Create Key</strong> to generate your first key.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = cachedKeys.map(k => {
+        const used = k.usage?.monthly_used || 0;
+        const quota = k.usage?.monthly_quota || k.monthly_quota || 500;
+        const pct = Math.min(100, Math.round((used / Math.max(1, quota)) * 100));
+        const tierBadge = k.tier === 'pro' ? 'badge-pro' : (k.tier === 'builder' ? 'badge-builder' : 'badge-free');
+
+        return `
+          <tr>
+            <td style="font-weight:600;color:var(--text);">${esc(k.label)}</td>
+            <td><code class="mono" style="font-size:0.8rem;color:var(--text-secondary);background:var(--bg-muted);padding:0.2rem 0.45rem;border-radius:5px;">${esc(k.key_prefix)}</code></td>
+            <td><span class="badge ${tierBadge}">${esc(k.tier.toUpperCase())}</span></td>
+            <td>
+              <div style="font-size:0.8rem;font-weight:500;">${used.toLocaleString()} <span style="color:var(--text-muted);">/ ${quota.toLocaleString()}</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </td>
+            <td class="mono" style="font-size:0.8rem;color:var(--text-secondary);">${k.rate_limit_rps} req/s</td>
+            <td><span class="badge ${k.status === 'active' ? 'badge-active' : 'badge-revoked'}">${esc(k.status)}</span></td>
+            <td style="text-align:right;white-space:nowrap;">
+              ${k.status === 'active' && k.tier === 'free' ? `<button class="btn btn-sm btn-accent" onclick="upgradeKey('${k.id}','builder')">Upgrade</button>` : ''}
+              ${k.status === 'active' && k.tier === 'builder' ? `<button class="btn btn-sm btn-accent" onclick="upgradeKey('${k.id}','pro')">Go Pro</button>` : ''}
+              ${k.status === 'active' ? `<button class="btn btn-sm btn-danger" style="margin-left:0.35rem;" onclick="revokeKey('${k.id}')">Revoke</button>` : ''}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function createKey() {
+      const label = document.getElementById('modal-key-label').value.trim() || 'default';
+      const email = document.getElementById('modal-key-email').value.trim();
+      const headers = await authHeaders();
+      const res = await fetch('/api/v1/economy/keys', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ label, email: email || undefined })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Failed to create key');
+        return;
+      }
+      closeCreateModal();
+      document.getElementById('modal-key-label').value = '';
+      document.getElementById('new-key-value').textContent = data.raw_key;
+      document.getElementById('new-key-banner').style.display = 'block';
+      localStorage.setItem('ile_active_key', data.raw_key);
+      document.getElementById('play-key').value = data.raw_key;
+      renderSnippet();
+      loadKeys();
+    }
+
+    function copyNewKey() {
+      const val = document.getElementById('new-key-value').textContent;
+      navigator.clipboard.writeText(val);
+      const btn = document.getElementById('copy-new-key-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Key', 1500);
+    }
+
+    async function upgradeKey(keyId, tier) {
+      const headers = await authHeaders();
+      const res = await fetch('/api/v1/economy/billing/checkout', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ key_id: keyId, tier })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Checkout failed');
+        return;
+      }
+      if (data.session?.provider === 'mock') {
+        const upg = await fetch('/api/v1/economy/billing/simulate-upgrade', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ key_id: keyId, tier })
+        });
+        if (upg.ok) loadKeys();
+      } else if (data.session?.checkout_url) {
+        window.location.href = data.session.checkout_url;
+      }
+    }
+
+    async function revokeKey(keyId) {
+      if (!confirm('Revoke this API key? Applications using it will immediately lose access.')) return;
+      const headers = await authHeaders();
+      await fetch('/api/v1/economy/keys/revoke', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ key_id: keyId })
+      });
+      loadKeys();
+    }
+
+    function renderPlans() {
+      const grid = document.getElementById('plans-grid');
+      const activeKey = cachedKeys.find(k => k.status === 'active');
+      const featureMap = {
+        free: ['500 requests / month', '3 req/sec burst limit', 'FTS5 BM25 Statute Search', 'Citation Normalizer (IPC → BNS)'],
+        builder: ['50,000 requests / month', '30 req/sec burst limit', 'Full OKF Markdown Access', 'Claude & Cursor MCP Access'],
+        pro: ['250,000 requests / month', '100 req/sec burst limit', 'Bare Act PDF Streaming', 'Priority Support & Webhooks'],
+        enterprise: ['10,000,000+ requests / month', '500 req/sec dedicated SLA', 'Bulk Corpus Sync License', 'Custom Synonym Dictionaries']
+      };
+
+      grid.innerHTML = (config.tiers || []).map(t => {
+        const featured = t.id === 'builder';
+        const feats = featureMap[t.id] || [];
+        let btnHtml = `<button class="btn" style="width:100%;" onclick="switchTab('keys')">Current Base Tier</button>`;
+        if (t.id === 'enterprise') {
+          btnHtml = `<a href="mailto:founders@indianlegalapi.in" class="btn" style="width:100%;text-decoration:none;">Contact Sales</a>`;
+        } else if (t.id !== 'free') {
+          btnHtml = activeKey
+            ? `<button class="btn ${featured ? 'btn-accent' : 'btn-primary'}" style="width:100%;" onclick="upgradeKey('${activeKey.id}','${t.id}');switchTab('keys');">Upgrade to ${esc(t.name)}</button>`
+            : `<button class="btn ${featured ? 'btn-accent' : 'btn-primary'}" style="width:100%;" onclick="switchTab('keys');openCreateModal();">Create Key to Subscribe</button>`;
+        }
+
+        return `
+          <div class="pricing-card ${featured ? 'featured' : ''}">
+            ${featured ? '<span class="popular-tag">Most Popular</span>' : ''}
+            <div>
+              <div class="plan-name">${esc(t.name)}</div>
+              <div class="plan-price">${esc(t.price_usd.replace('/mo',''))} <span>/ mo</span></div>
+              <div class="plan-inr">${esc(t.price_inr)} (UPI / GST supported)</div>
+              <ul class="plan-features">${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setSnippet(kind, btn) {
+      currentSnippet = kind;
+      document.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderSnippet();
+    }
+
+    function renderSnippet() {
+      const key = localStorage.getItem('ile_active_key') || 'ile_live_YOUR_API_KEY';
+      const base = window.location.origin;
+      const snippets = {
+        curl: `curl -s "${base}/api/v1/search?q=cheating+property&limit=3" \\\n  -H "Authorization: Bearer ${key}"`,
+        python: `import requests\n\nresp = requests.get(\n    "${base}/api/v1/search",\n    params={"q": "cheating property", "limit": 3},\n    headers={"Authorization": "Bearer ${key}"}\n)\nprint(resp.json())`,
+        node: `const res = await fetch("${base}/api/v1/search?q=cheating+property&limit=3", {\n  headers: { Authorization: "Bearer ${key}" }\n});\nconst data = await res.json();\nconsole.log(data);`,
+        mcp: `// claude_desktop_config.json\n{\n  "mcpServers": {\n    "indian-legal-engine": {\n      "command": "indian-legal-engine",\n      "args": ["mcp"],\n      "env": { "INDIAN_LEGAL_API_KEY": "${key}" }\n    }\n  }\n}`
+      };
+      document.getElementById('quickstart-code').textContent = snippets[currentSnippet] || snippets.curl;
+    }
+
+    function copySnippet() {
+      navigator.clipboard.writeText(document.getElementById('quickstart-code').textContent);
+    }
+
+    function onEndpointChange() {
+      const ep = document.getElementById('play-endpoint').value;
+      const lbl = document.getElementById('play-param-label');
+      const p1 = document.getElementById('play-param-1');
+      const p2Wrap = document.getElementById('play-param2-wrap');
+      p2Wrap.style.display = 'none';
+      if (ep === 'search') { lbl.textContent = 'Query (q)'; p1.value = 'cheating property'; }
+      else if (ep === 'resolve') { lbl.textContent = 'Citation'; p1.value = 'S. 420 IPC'; }
+      else if (ep === 'section') { lbl.textContent = 'Act ID'; p1.value = 'IN-ACT-2023-45'; p2Wrap.style.display = 'block'; }
+      else if (ep === 'outline') { lbl.textContent = 'Act ID'; p1.value = 'IN-ACT-2023-45'; }
+    }
+
+    async function runPlayground() {
+      const ep = document.getElementById('play-endpoint').value;
+      const key = document.getElementById('play-key').value.trim();
+      const p1 = document.getElementById('play-param-1').value.trim();
+      const p2 = document.getElementById('play-param-2').value.trim();
+      let url = `/api/v1/search?q=${encodeURIComponent(p1)}&limit=3`;
+      if (ep === 'resolve') url = `/api/v1/resolve?citation=${encodeURIComponent(p1)}`;
+      if (ep === 'section') url = `/api/v1/statutes/${encodeURIComponent(p1)}/sections/${encodeURIComponent(p2)}`;
+      if (ep === 'outline') url = `/api/v1/statutes/${encodeURIComponent(p1)}/outline`;
+
+      const headers = {};
+      if (key) headers['Authorization'] = `Bearer ${key}`;
+      const t0 = performance.now();
+      const res = await fetch(url, { headers });
+      const ms = Math.round(performance.now() - t0);
+      const rl = res.headers.get('X-RateLimit-Remaining');
+      const ql = res.headers.get('X-Quota-Limit');
+      const qr = res.headers.get('X-Quota-Remaining');
+      const tier = res.headers.get('X-Key-Tier') || 'anon';
+      const json = await res.json();
+
+      document.getElementById('play-meta').textContent =
+        `HTTP ${res.status} · ${ms} ms · Tier: ${tier} · RateLimit-Remaining: ${rl ?? '-'} · Quota: ${qr ?? '-'} / ${ql ?? '-'}`;
+      document.getElementById('play-output').textContent = JSON.stringify(json, null, 2);
+      loadKeys();
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
