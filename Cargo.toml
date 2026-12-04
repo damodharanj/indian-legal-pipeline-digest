@@ -26,6 +26,7 @@ dotenvy = "0.15"
 jsonwebtoken = "9"
 base64 = "0.22"
 uuid = { version = "1", features = ["v4"] }
+pdf-extract = "0.7"
 
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }

@@ -21,9 +21,7 @@ last_verified: 2026-11-28
 parties thereto or their agents agree to admit at the hearing, or which, before the hearing, they agree to
 admit by any writing under their hands, or which by any rule of pleading in force at the time they are
 deemed to have admitted by their pleadings:
-by such admissions.
-OF ORAL EVIDENCE
 
 ## Provisos
-> Provided that the Court may, in its discretion, require the facts admitted to be proved otherwise than
+> Provided that the Court may, in its discretion, require the facts admitted to be proved otherwise than by such admissions. OF ORAL EVIDENCE
 

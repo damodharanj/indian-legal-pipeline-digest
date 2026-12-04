@@ -40,3 +40,18 @@ extent that—
 (i) such security interest secures new value and was given at the time of or after the signing of
 a security agreement that contains a description of such property as security interest and was used
 by corporate debtor to acquire such property; and
+1. Ins. by Act 26 of 2018, s. 27 (w.e.f. 6-6-2018).
+(ii) such transfer was registered with an information utility on or before thirty days after the
+corporate debtor receives possession of such property:
+(4) A preference shall be deemed to be given at a relevant time, if—
+(a) it is given to a related party (other than by reason only of being an employee), during the
+period of two years preceding the insolvency commencement date; or
+(b) a preference is given to a person other than a related party during the period of one year
+preceding the insolvency commencement date.
+
+## Provisos
+> Provided that any transfer made in pursuance of the order of a court shall not, preclude such transfer to be deemed as giving of preference by the corporate debtor.
+
+
+## Explanations
+- **Explanation.—For the purpose of sub-section (3) of this section, “new value” means money or its worth in goods, services, or new credit, or release by the transferee of property previously transferred to such transferee in a transaction that is neither void nor voidable by the liquidator or the resolution professional under this Code, including proceeds of such property, but does not include a financial debt or operational debt substituted for existing financial debt or operational debt.**

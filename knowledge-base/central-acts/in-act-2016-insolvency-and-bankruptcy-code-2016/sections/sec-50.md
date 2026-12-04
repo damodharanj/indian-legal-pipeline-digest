@@ -25,8 +25,6 @@ Adjudicating Authority if the terms of such transaction required exorbitant paym
 corporate debtor.
 (2) The Board may specify the circumstances in which a transactions which shall be covered under
 sub-section (1).
-providing financial services which is in compliance with any law for the time being in force in relation to
-such debt shall in no event be considered as an extortionate credit transaction.
 
 ## Explanations
-- **Explanation.—For the purpose of this section, it is clarified that any debt extended by any person**
+- **Explanation.—For the purpose of this section, it is clarified that any debt extended by any person providing financial services which is in compliance with any law for the time being in force in relation to such debt shall in no event be considered as an extortionate credit transaction.**

@@ -3,22 +3,81 @@ type: section
 id: in-act-2016-insolvency-and-bankruptcy-code-2016-sec-21
 act_id: IN-ACT-2016-insolvency-and-bankruptcy-code-2016
 act_title: The Insolvency and Bankruptcy Code, 2016.
-chapter: CHAPTER VII
+chapter: Chapter III-A, twelve months preceding the date of making of the application; or]
 section_number: '21'
-title: 'For section 329, the following section shall be substituted, namely:'
+title: Committee of creditors
 temporal:
   enacted_date: 2016-01-01
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Prohibition
 classification: {}
+cross_references:
+- Section 24
 last_verified: 2026-11-28
 ---
 
-# Section 21: For section 329, the following section shall be substituted, namely:
+# Section 21: Committee of creditors
 
-“329. Transfers not in good faith to be void.—Any transfer of property, movable or immovable,
-or any delivery of goods, made by a company, not being a transfer or delivery made in the ordinary
-course of its business or in favour of a purchaser or encumbrancer in good faith and for valuable
-consideration, if made within a period of one year before the presentation of a petition for winding up
-by the Tribunal under this Act shall be void against the Company Liquidator.”.
+—(1) The interim resolution professional shall after collation of all
+claims received against the corporate debtor and determination of the financial position of the corporate
+debtor, constitute a committee of creditors.
+(2) The committee of creditors shall comprise all financial creditors of the corporate debtor:
+(4) Where any person is a financial creditor as well as an operational creditor,—
+(a) such person shall be a financial creditor to the extent of the financial debt owed by the
+corporate debtor, and shall be included in the committee of creditors, with voting share proportionate
+to the extent of financial debts owed to such creditor;
+(b) such person shall be considered to be an operational creditor to the extent of the operational
+debt owed by the corporate debtor to such creditor.
+(5) Where an operational creditor has assigned or legally transferred any operational debt to a
+financial creditor, the assignee or transferee shall be considered as an operational creditor to the extent of
+such assignment or legal transfer.
+(6) Where the terms of the financial debt extended as part of a consortium arrangement or syndicated
+facility 4*** provide for a single trustee or agent to act for all financial creditors, each financial creditor
+may—
+(a) authorise the trustee or agent to act on his behalf in the committee of creditors to the extent of
+his voting share;
+(b) represent himself in the committee of creditors to the extent of his voting share;
+(c) appoint an insolvency professional (other than the resolution professional) at his own cost to
+represent himself in the committee of creditors to the extent of his voting share; or
+(d) exercise his right to vote to the extent of his voting share with one or more financial creditors
+jointly or severally.
+5[(6A) Where a financial debt—
+(a) is in the form of securities or deposits and the terms of the financial debt provide for
+appointment of a trustee or agent to act as authorised representative for all the financial creditors, such
+trustee or agent shall act on behalf of such financial creditors;
+(b) is owed to a class of creditors exceeding the number as may be specified, other than the
+creditors covered under clause (a) or sub-section (6), the interim resolution professional shall make an
+application to the Adjudicating Authority along with the list of all financial creditors, containing the
+name of an insolvency professional, other than the interim resolution professional, to act as their
+authorised representative who shall be appointed by the Adjudicating Authority prior to the first
+meeting of the committee of creditors;
+1. Ins. by Act 26 of 2018, s. 15 (w.e.f. 6-6-2018).
+2. Ins. by Act 1 of 2020, s. 7 (w.e.f. 28-12-2019).
+3. Subs. by Act 26 of 2018, s. 15, for “Where” (w.e.f. 6-6-2018).
+4. The words “or issued as securities” omitted by s.15, ibid. (w.e.f. 6-6-2018).
+5. Ins. by s. 15, ibid., (w.e.f. 6-6-2018).
+(c) is represented by a guardian, executor or administrator, such person shall act as authorised
+representative on behalf of such financial creditors,
+and such authorised representative under clause (a) or clause (b) or clause (c) shall attend the meetings of
+the committee of creditors, and vote on behalf of each financial creditor to the extent of his voting share.
+(6B) The remuneration payable to the authorised representative—
+(i) under clauses (a) and (c) of sub-section (6A), if any, shall be as per the terms of the financial
+debt or the relevant documentation; and
+(ii) under clause (b) of sub-section (6A) shall be as specified which shall form part of the
+insolvency resolution process costs];
+1[(7) The Board may specify the manner of voting and the determining of the voting share in respect
+of financial debts covered under sub-sections (6) and (6A).
+(8) Save as otherwise provided in this Code, all decisions of the committee of creditors shall be taken
+by a vote of not less than fifty-one per cent. of voting share of the financial creditors:
+(9) The committee of creditors shall have the right to require the resolution professional to furnish
+any financial information in relation to the corporate debtor at any time during the corporate insolvency
+resolution process.
+(10) The resolution professional shall make available any financial information so required by the
+committee of creditors under sub-section (9) within a period of seven days of such requisition.
+
+## Provisos
+> Provided that a 2[financial creditor or the authorised representative of the financial creditor referred to in sub-section (6) or sub-section (6A) or sub-section (5) of section 24, if it is a related party of the 1. Subs. by Act 26 of 2018, s. 14, for “sub-section” (w.e.f. 6-6-2018). 2. Subs. by s.15, ibid., for “related party to whom a corporate debtor owes a financial debt” (w.e.f. 6-6-2018). corporate debtor,] shall not have any right of representation, participation or voting in a meeting of the committee of creditors. 1[Provided further that the first proviso shall not apply to a financial creditor, regulated by a financial sector regulator, if it is a related party of the corporate debtor solely on account of conversion or substitution of debt into equity shares or instruments convertible into equity shares 2[or completion of such transactions as may be prescribed,] prior to the insolvency commencement date.]; (3) 3[Subject to sub-sections (6) and (6A), where] the corporate debtor owes financial debts to two or more financial creditors as part of a consortium or agreement, each such financial creditor shall be part of the committee of creditors and their voting share shall be determined on the basis of the financial debts owed to them.
+
+> Provided that where a corporate debtor does not have any financial creditors, the committee of creditors shall be constituted and shall comprise of such persons to exercise such functions in such manner as may be specified.]
+

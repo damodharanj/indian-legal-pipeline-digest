@@ -25,11 +25,7 @@ conducting any case or class of cases in the Courts of Magistrates.
 Prosecutor is available for the purposes of any particular case, the District Magistrate may appoint any other
 person to be the Assistant Public Prosecutor in charge of that case after giving notice of fourteen days to
 the State Government:
-he—
-(a) has taken any part in the investigation into the offence with respect to which the accused is
-being prosecuted; or
-(b) is below the rank of Inspector.
 
 ## Provisos
-> Provided that no police officer shall be eligible to be appointed as an Assistant Public Prosecutor, if
+> Provided that no police officer shall be eligible to be appointed as an Assistant Public Prosecutor, if he— (a) has taken any part in the investigation into the offence with respect to which the accused is being prosecuted; or (b) is below the rank of Inspector.
 

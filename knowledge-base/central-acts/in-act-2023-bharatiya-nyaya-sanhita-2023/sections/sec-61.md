@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -22,9 +24,6 @@ cause to be done—
 (a) an illegal act; or
 (b) an act which is not illegal by illegal means, such an agreement is designated a criminal
 conspiracy:
-conspiracy unless some act besides the agreement is done by one or more parties to such agreement in
-pursuance thereof.
-merely incidental to that object.
 (2) Whoever is a party to a criminal conspiracy,—
 (a) to commit an offence punishable with death, imprisonment for life or rigorous imprisonment
 for a term of two years or upwards, shall, where no express provision is made in this Sanhita for the
@@ -41,20 +40,14 @@ Sanhita for the punishment of such attempt, be punished with imprisonment of any
 for the offence, for a term which may extend to one-half of the imprisonment for life or, as the case may
 be, one-half of the longest term of imprisonment provided for that offence, or with such fine as is
 provided for the offence, or with both.
-box, that there is no jewel in it. He has done an act towards the commission of theft, and therefore is
-guilty under this section.
-(b) A makes an attempt to pick the pocket of Z by thrusting his hand into Z’s pocket. A fails in the
-attempt in consequence of Z’s having nothing in his pocket. A is guilty under this section.
-OF OFFENCES AGAINST WOMAN AND CHILD
-Of sexual offences
 
 ## Provisos
-> Provided that no agreement except an agreement to commit an offence shall amount to a criminal
+> Provided that no agreement except an agreement to commit an offence shall amount to a criminal conspiracy unless some act besides the agreement is done by one or more parties to such agreement in pursuance thereof.
 
 
 ## Explanations
-- **Explanation.—It is immaterial whether the illegal act is the ultimate object of such agreement, or is**
+- **Explanation.—It is immaterial whether the illegal act is the ultimate object of such agreement, or is merely incidental to that object.**
 
 ## Illustrations
 - *Illustrations.*
-- *(a) A makes an attempt to steal some jewels by breaking open a box, and finds after so opening the*
+- *(a) A makes an attempt to steal some jewels by breaking open a box, and finds after so opening the box, that there is no jewel in it. He has done an act towards the commission of theft, and therefore is guilty under this section. (b) A makes an attempt to pick the pocket of Z by thrusting his hand into Z’s pocket. A fails in the attempt in consequence of Z’s having nothing in his pocket. A is guilty under this section. OF OFFENCES AGAINST WOMAN AND CHILD Of sexual offences*

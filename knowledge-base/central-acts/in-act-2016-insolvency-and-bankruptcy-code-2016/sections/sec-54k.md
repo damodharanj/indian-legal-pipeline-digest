@@ -59,15 +59,12 @@ professional and select a resolution plan from amongst them.
 (10) Where, on the basis of such criteria as may be laid down by it, the committee of creditors decides
 that the resolution plan selected under sub-section (9) is significantly better than the base resolution plan,
 such resolution plan may be selected for approval under sub-section (12):
-subject to such conditions as may be specified.
 (11) Where the resolution plan selected under sub-section (9) is not considered for approval or does
 not fulfil the requirements of sub-section (10), it shall compete with the base resolution plan, in such
 manner and subject to such conditions as may be specified, and one of them shall be selected for approval
 under sub-section (12).
 (12) The resolution plan selected for approval under sub-section (10) or sub-section (11), as the case
 may be, may be approved by the committee of creditors for submission to the Adjudicating Authority:
-by the committee of creditors, the resolution professional shall file an application for termination of the
-pre-packaged insolvency resolution process in such form and manner as may be specified.
 (13) The approval of the resolution plan under sub-section (4) or sub-section (12), as the case may be,
 by the committee of creditors, shall be by a vote of not less than sixty-six per cent. of the voting shares,
 after considering its feasibility and viability, the manner of distribution proposed, taking into account the
@@ -77,23 +74,17 @@ value of the security interest of a secured creditor and such other requirements
 submitted by the corporate debtor provides for impairment of any claims owed by the corporate debtor,
 the committee of creditors may require the promoters of the corporate debtor to dilute their shareholding
 or voting or control rights in the corporate debtor:
-shall, prior to the approval of such resolution plan under sub-section (4) or sub-section (12), as the case
-may be, record reasons for its approval.
 (15) The resolution professional shall submit the resolution plan as approved by the committee of
 creditors under sub-section (4) or sub-section (12), as the case may be, to the Adjudicating Authority.
-resolution applicant under clause (25) of section 5, may submit the base resolution plan either individually
-or jointly with any other person.
-where the resolution plan does not provide for the full payment of the confirmed claims as per the updated
-list of claims maintained by the resolution professional.
 
 ## Provisos
-> Provided that the criteria laid down by the committee of creditors under this sub-section shall be
+> Provided that the criteria laid down by the committee of creditors under this sub-section shall be subject to such conditions as may be specified.
 
-> Provided that where the resolution plan selected for approval under sub-section (11) is not approved
+> Provided that where the resolution plan selected for approval under sub-section (11) is not approved by the committee of creditors, the resolution professional shall file an application for termination of the pre-packaged insolvency resolution process in such form and manner as may be specified.
 
-> Provided that where the resolution plan does not provide for such dilution, the committee of creditors
+> Provided that where the resolution plan does not provide for such dilution, the committee of creditors shall, prior to the approval of such resolution plan under sub-section (4) or sub-section (12), as the case may be, record reasons for its approval.
 
 
 ## Explanations
-- **Explanation I.—For the removal of doubts, it is hereby clarified that, the corporate debtor being a**
-- **Explanation II.—For the purposes of sub-sections (4) and (14), claims shall be considered to be impaired**
+- **Explanation I.—For the removal of doubts, it is hereby clarified that, the corporate debtor being a resolution applicant under clause (25) of section 5, may submit the base resolution plan either individually or jointly with any other person.**
+- **Explanation II.—For the purposes of sub-sections (4) and (14), claims shall be considered to be impaired where the resolution plan does not provide for the full payment of the confirmed claims as per the updated list of claims maintained by the resolution professional.**

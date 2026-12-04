@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
+  compoundable: false
+  triable_by: Court of Session
 last_verified: 2026-11-28
 ---
 
@@ -22,19 +26,17 @@ in furtherance of a common intention, each of those persons shall be deemed to h
 offence of rape and shall be punished with rigorous imprisonment for a term which shall not be less than
 twenty years, but which may extend to imprisonment for life which shall mean imprisonment for the
 remainder of that person’s natural life, and with fine:
-of the victim:
 (2) Where a woman under eighteen years of age is raped by one or more persons constituting a group
 or acting in furtherance of a common intention, each of those persons shall be deemed to have committed
 the offence of rape and shall be punished with imprisonment for life, which shall mean imprisonment for
 the remainder of that person’s natural life, and with fine, or with death:
-of the victim:
 
 ## Provisos
-> Provided that such fine shall be just and reasonable to meet the medical expenses and rehabilitation
+> Provided that such fine shall be just and reasonable to meet the medical expenses and rehabilitation of the victim:
 
 > Provided further that any fine imposed under this sub-section shall be paid to the victim.
 
-> Provided that such fine shall be just and reasonable to meet the medical expenses and rehabilitation
+> Provided that such fine shall be just and reasonable to meet the medical expenses and rehabilitation of the victim:
 
 > Provided further that any fine imposed under this sub-section shall be paid to the victim.
 

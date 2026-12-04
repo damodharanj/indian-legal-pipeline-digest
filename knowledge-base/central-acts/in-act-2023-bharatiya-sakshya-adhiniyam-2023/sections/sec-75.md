@@ -23,7 +23,6 @@ payment of the legal fees therefor, together with a certificate written at the f
 true copy of such document or part thereof, as the case may be, and such certificate shall be dated and
 subscribed by such officer with his name and his official title, and shall be sealed, whenever such officer
 is authorised by law to make use of a seal; and such copies so certified shall be called certified copies.
-copies, shall be deemed to have the custody of such documents within the meaning of this section.
 
 ## Explanations
-- **Explanation.—Any officer who, by the ordinary course of official duty, is authorised to deliver such**
+- **Explanation.—Any officer who, by the ordinary course of official duty, is authorised to deliver such copies, shall be deemed to have the custody of such documents within the meaning of this section.**

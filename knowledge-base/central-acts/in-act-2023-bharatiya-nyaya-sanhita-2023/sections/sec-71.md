@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
+  compoundable: false
+  triable_by: Court of Session
 cross_references:
 - Section 64
 - Section 65

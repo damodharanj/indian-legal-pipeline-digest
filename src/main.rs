@@ -11,7 +11,6 @@ mod verify;
 use clap::{Parser, Subcommand};
 use compiler::OKFWriter;
 use mcp::tools::LegalMCPTools;
-use mcp::MCPServer;
 use search::citation::CitationResolver;
 use search::indexer::LegalSearchEngine;
 use std::path::PathBuf;
@@ -61,14 +60,11 @@ enum Commands {
         citation: String,
     },
 
-    /// Start the Axum HTTP REST API service
+    /// Start the Axum HTTP REST & MCP API service
     Serve {
         #[arg(short, long, default_value = "127.0.0.1:8080")]
         bind: String,
     },
-
-    /// Launch the Model Context Protocol (MCP) server over stdio for AI agents
-    Mcp,
 
     /// Synchronize the catalog of Central Acts from India Code into the message board
     Sync {
@@ -168,14 +164,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     dotenvy::dotenv().ok();
     let cli = Cli::parse();
 
-    // Use stdout logging only for non-MCP commands so stdio isn't corrupted for JSON-RPC
-    let is_mcp = matches!(cli.command, Commands::Mcp);
-    if !is_mcp {
-        tracing_subscriber::registry()
-            .with(tracing_subscriber::fmt::layer())
-            .with(tracing_subscriber::EnvFilter::from_default_env().add_directive(tracing::Level::INFO.into()))
-            .init();
-    }
+    tracing_subscriber::registry()
+        .with(tracing_subscriber::fmt::layer())
+        .with(tracing_subscriber::EnvFilter::from_default_env().add_directive(tracing::Level::INFO.into()))
+        .init();
 
     match cli.command {
         Commands::Seed => {
@@ -290,7 +282,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("\n🔍 Query: \"{}\" (Found {} results)\n", query, results.len());
             for (idx, r) in results.iter().enumerate() {
                 println!("{}. [{}] Section {}: {}", idx + 1, r.act_title, r.section_number, r.title);
-                println!("   Type: {} | Cognizable: {} | Bailable: {} | Match: {}", r.normative_type, r.cognizable, r.bailable, r.match_type);
+                let cog_str = r.cognizable.map_or("N/A".to_string(), |b| b.to_string());
+                let bail_str = r.bailable.map_or("N/A".to_string(), |b| b.to_string());
+                println!("   Type: {} | Cognizable: {} | Bailable: {} | Match: {}", r.normative_type, cog_str, bail_str, r.match_type);
                 println!("   Path: {}", r.file_path);
                 if !r.snippet.is_empty() {
                     println!("   Snippet: {}", r.snippet);
@@ -309,6 +303,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 if let Some(sub) = mat.subsection {
                     println!("   Subsection:   ({})", sub);
                 }
+                println!("   Status:       {} (repealed={}, struck_down={})", mat.status, mat.repealed, mat.struck_down);
+                if let Some(note) = &mat.struck_down_note {
+                    println!("   Note:         {}", note);
+                }
+                for succ in &mat.successor_citations {
+                    let sub_fmt = succ.subsection.as_deref().map(|s| format!("({})", s)).unwrap_or_default();
+                    println!("   Successor:    {} Section {}{} ({})", succ.act_name, succ.section_number, sub_fmt, succ.relative_path);
+                }
                 println!("   OKF Path:     {}\n", mat.relative_path);
             } else {
                 println!("\n❌ Could not resolve citation: \"{}\"\n", citation);
@@ -322,17 +324,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
             let listener = tokio::net::TcpListener::bind(&bind).await?;
             info!("🚀 Server running on http://{}", bind);
+            info!("   - MCP API: POST http://{}/mcp (and /api/v1/mcp)", bind);
             info!("   - Search: GET http://{}/api/v1/search?q=cheating", bind);
             info!("   - Section: GET http://{}/api/v1/statutes/IN-ACT-2023-45/sections/318", bind);
             info!("   - Resolve: GET http://{}/api/v1/resolve?citation=S.+420+IPC", bind);
 
             axum::serve(listener, router).await?;
-        }
-
-        Commands::Mcp => {
-            let tools = LegalMCPTools::new(&cli.db_path, &cli.kb_dir).map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e))?;
-            let server = MCPServer::new(tools);
-            server.run_stdio()?;
         }
 
         Commands::Sync { max_pages } => {

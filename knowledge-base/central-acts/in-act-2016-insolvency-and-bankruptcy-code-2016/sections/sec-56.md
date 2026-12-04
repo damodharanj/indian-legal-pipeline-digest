@@ -28,8 +28,7 @@ seventy five per cent. of the voting share.
 the subject matter of the case is such that fast track corporate insolvency resolution process cannot be
 completed within a period of ninety days, it may, by order, extend the duration of such process beyond
 the said period of ninety days by such further period, as it thinks fit, but not exceeding forty-five days:
-section shall not be granted more than once.
 
 ## Provisos
-> Provided that any extension of the fast track corporate insolvency resolution process under this
+> Provided that any extension of the fast track corporate insolvency resolution process under this section shall not be granted more than once.
 

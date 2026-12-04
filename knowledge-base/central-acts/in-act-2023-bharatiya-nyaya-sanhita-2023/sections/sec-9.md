@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: false
+  bailable: true
 last_verified: 2026-11-28
 ---
 
@@ -27,18 +29,7 @@ the time being by which offences are defined or punished; or
 offence, constitute, when combined, a different offence,
 the offender shall not be punished with a more severe punishment than the Court which tries him could
 award for any one of such offences.
-causing hurt to Z by the whole beating, and also by each of the blows which make up the whole beating.
-If A were liable to punishment for every blow, he might be imprisoned for fifty years, one for each blow.
-But he is liable only to one punishment for the whole beating.
-(b) But, if, while A is beating Z, Y interferes, and A intentionally strikes Y, here, as the blow given to
-Y is no part of the act whereby A voluntarily causes hurt to Z, A is liable to one punishment for
-voluntarily causing hurt to Z, and to another for the blow given to Y.
-10. Punishment of person guilty of one of several offences, judgment stating that it is doubtful
-of which.—In all cases in which judgment is given that a person is guilty of one of several offences
-specified in the judgment, but that it is doubtful of which of these offences he is guilty, the offender shall
-be punished for the offence for which the lowest punishment is provided if the same punishment is not
-provided for all.
 
 ## Illustrations
 - *Illustrations.*
-- *(a) A gives Z fifty strokes with a stick. Here A may have committed the offence of voluntarily*
+- *(a) A gives Z fifty strokes with a stick. Here A may have committed the offence of voluntarily causing hurt to Z by the whole beating, and also by each of the blows which make up the whole beating. If A were liable to punishment for every blow, he might be imprisoned for fifty years, one for each blow. But he is liable only to one punishment for the whole beating. (b) But, if, while A is beating Z, Y interferes, and A intentionally strikes Y, here, as the blow given to Y is no part of the act whereby A voluntarily causes hurt to Z, A is liable to one punishment for voluntarily causing hurt to Z, and to another for the blow given to Y. 10. Punishment of person guilty of one of several offences, judgment stating that it is doubtful of which.—In all cases in which judgment is given that a person is guilty of one of several offences specified in the judgment, but that it is doubtful of which of these offences he is guilty, the offender shall be punished for the offence for which the lowest punishment is provided if the same punishment is not provided for all.*

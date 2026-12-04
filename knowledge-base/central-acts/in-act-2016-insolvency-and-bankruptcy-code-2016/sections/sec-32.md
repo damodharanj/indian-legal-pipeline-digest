@@ -3,22 +3,21 @@ type: section
 id: in-act-2016-insolvency-and-bankruptcy-code-2016-sec-32
 act_id: IN-ACT-2016-insolvency-and-bankruptcy-code-2016
 act_title: The Insolvency and Bankruptcy Code, 2016.
-chapter: CHAPTER VII
+chapter: Chapter III-A, twelve months preceding the date of making of the application; or]
 section_number: '32'
-title: In section 419, for sub
+title: Appeal
 temporal:
   enacted_date: 2016-01-01
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
+cross_references:
+- Section 61
 last_verified: 2026-11-28
 ---
 
-# Section 32: In section 419, for sub
+# Section 32: Appeal
 
-section (4), the following sub-section shall be substituted, namely:—
-“(4) The Central Government shall, by notification, establish such number of benches of the
-Tribunal, as it may consider necessary, to exercise the jurisdiction, powers and authority of the
-Adjudicating Authority conferred on such Tribunal by or under Part II of the Insolvency and
-Bankruptcy Code, 2016.”.
+—Any appeal from an order approving the resolution plan shall be in the manner and on
+the grounds laid down in sub-section (3) of section 61.

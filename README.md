@@ -45,10 +45,11 @@ cargo build --release
 ./target/release/indian-legal-engine resolve "IT Act 43A"
 ```
 
-### 3. Run the HTTP REST API
+### 3. Run the HTTP REST & MCP API
 ```bash
 ./target/release/indian-legal-engine serve --bind 127.0.0.1:8080
 ```
+- **MCP (Streamable HTTP JSON-RPC 2.0)**: `POST /mcp` (and `POST /api/v1/mcp`), `GET /mcp` (discovery / SSE)
 - **Search**: `GET /api/v1/search?q=cheating&limit=5`
 - **Section**: `GET /api/v1/statutes/IN-ACT-2023-45/sections/318`
 - **Resolve**: `GET /api/v1/resolve?citation=BNS+318(4)`
@@ -56,17 +57,20 @@ cargo build --release
 
 ---
 
-## Connecting to AI Agents via MCP
+## Connecting to AI Agents via MCP (HTTP API)
 
-Add `mcp-indian-law` to your agent configuration:
+Start the server (`indian-legal-engine serve`) and connect your MCP client over HTTP using your API key (no local binary execution required):
 
-### Claude Desktop (`claude_desktop_config.json`)
+### Claude Desktop / Cursor / Antigravity (`mcp.json` / `claude_desktop_config.json`)
 ```json
 {
   "mcpServers": {
     "indian-law": {
-      "command": "/Users/saranyadamo/indian-legal-pipeline-digest/target/release/indian-legal-engine",
-      "args": ["mcp"]
+      "type": "http",
+      "url": "http://127.0.0.1:8080/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_API_KEY"
+      }
     }
   }
 }
@@ -77,6 +81,8 @@ Add `mcp-indian-law` to your agent configuration:
 2. `get_section(act_id: str, section_number: str)`
 3. `resolve_citation(citation: str)`
 4. `get_act_outline(act_id: str)`
+5. `get_sync_status()`
+6. `get_recent_statutory_updates(limit?: int)`
 
 ---
 

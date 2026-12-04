@@ -36,11 +36,10 @@ months immediately preceding the insolvency commencement date,
 he shall be punishable with imprisonment for a term which shall not be less than three years, but which
 may extend to five years, or with fine, which shall not be less than one lakh rupees, but may extend to one
 crore rupees, or with both:
-if he proves that he had no intent to do so in relation to the state of affairs of the corporate debtor.
 (2) If an insolvency professional deliberately contravenes the provisions of this Part he shall be
 punishable with imprisonment for a term which may extend to six months, or with fine which shall not be
 less than one lakh rupees, but may extend to five lakhs rupees, or with both.
 
 ## Provisos
-> Provided that nothing in this section shall render a person liable to any punishment under this section
+> Provided that nothing in this section shall render a person liable to any punishment under this section if he proves that he had no intent to do so in relation to the state of affairs of the corporate debtor.
 

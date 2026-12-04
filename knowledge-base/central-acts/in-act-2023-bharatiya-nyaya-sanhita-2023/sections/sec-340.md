@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
+  compoundable: false
+  triable_by: Magistrate of the first class
 last_verified: 2026-11-28
 ---
 

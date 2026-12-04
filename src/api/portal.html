@@ -103,6 +103,9 @@
       gap: 0.25rem;
     }
     .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
       background: transparent;
       border: none;
       padding: 0.45rem 0.85rem;
@@ -511,17 +514,17 @@
 
   <header>
     <div class="nav-inner">
-      <div class="brand" onclick="switchTab('keys')">
+      <a href="/keys" class="brand" style="text-decoration:none;color:inherit;" onclick="return navigateTab(event, 'keys')">
         <div class="brand-mark">§</div>
         <span class="brand-name">Indian Legal Knowledge API</span>
         <span class="brand-tag">v1</span>
-      </div>
+      </a>
 
       <nav class="nav-tabs">
-        <button class="nav-tab active" id="tab-keys" onclick="switchTab('keys')">API Keys</button>
-        <button class="nav-tab" id="tab-usage" onclick="switchTab('usage')">Usage &amp; Metering</button>
-        <button class="nav-tab" id="tab-plans" onclick="switchTab('plans')">Plans &amp; Billing</button>
-        <button class="nav-tab" id="tab-playground" onclick="switchTab('playground')">API Playground</button>
+        <a href="/keys" class="nav-tab active" id="tab-keys" onclick="return navigateTab(event, 'keys')">API Keys</a>
+        <a href="/usage" class="nav-tab" id="tab-usage" onclick="return navigateTab(event, 'usage')">Usage &amp; Metering</a>
+        <a href="/plans" class="nav-tab" id="tab-plans" onclick="return navigateTab(event, 'plans')">Plans &amp; Billing</a>
+        <a href="/playground" class="nav-tab" id="tab-playground" onclick="return navigateTab(event, 'playground')">API Playground</a>
       </nav>
 
       <div class="nav-right">
@@ -566,7 +569,7 @@
         <div class="card">
           <div class="stat-label">Current Tier</div>
           <div class="stat-value" id="stat-tier" style="text-transform:capitalize;">Free</div>
-          <div class="stat-foot"><a href="javascript:void(0)" onclick="switchTab('plans')" style="color:var(--accent-text);text-decoration:none;font-weight:500;">Compare plans →</a></div>
+          <div class="stat-foot"><a href="/plans" onclick="return navigateTab(event, 'plans')" style="color:var(--accent-text);text-decoration:none;font-weight:500;">Compare plans →</a></div>
         </div>
       </div>
 
@@ -736,6 +739,7 @@
                 <option value="resolve">GET /api/v1/resolve — Citation Normalizer (IPC → BNS)</option>
                 <option value="section">GET /api/v1/statutes/:act_id/sections/:sec_id</option>
                 <option value="outline">GET /api/v1/statutes/:act_id/outline</option>
+                <option value="mcp">POST /mcp — MCP JSON-RPC 2.0 (tools/call)</option>
               </select>
             </div>
             <div>
@@ -798,11 +802,47 @@
       return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
-    function switchTab(tab) {
-      ['keys', 'usage', 'plans', 'playground'].forEach(t => {
+    const PORTAL_TABS = ['keys', 'usage', 'plans', 'playground'];
+
+    function resolveTabFromLocation() {
+      const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      const seg = path.split('/').filter(Boolean).pop() || '';
+      if (seg === 'billing') return 'plans';
+      if (PORTAL_TABS.includes(seg)) return seg;
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (hash === 'billing') return 'plans';
+      if (PORTAL_TABS.includes(hash)) return hash;
+      return 'keys';
+    }
+
+    function routeForTab(tab) {
+      const path = window.location.pathname;
+      if (path.startsWith('/portal/')) return `/portal/${tab}`;
+      if (path.startsWith('/dashboard/')) return `/dashboard/${tab}`;
+      return `/${tab}`;
+    }
+
+    function navigateTab(event, tab) {
+      if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) {
+        return true;
+      }
+      if (event) event.preventDefault();
+      switchTab(tab);
+      return false;
+    }
+
+    function switchTab(tab, updateHistory = true) {
+      if (!PORTAL_TABS.includes(tab)) tab = 'keys';
+      PORTAL_TABS.forEach(t => {
         document.getElementById('view-' + t).style.display = (t === tab) ? 'block' : 'none';
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
       });
+      if (updateHistory) {
+        const nextPath = routeForTab(tab);
+        if (window.location.pathname !== nextPath || window.location.hash) {
+          history.pushState({ tab }, '', nextPath);
+        }
+      }
       if (tab === 'playground') {
         const saved = localStorage.getItem('ile_active_key');
         if (saved && !document.getElementById('play-key').value) {
@@ -813,6 +853,13 @@
         renderUsageView();
       }
     }
+
+    window.addEventListener('popstate', () => {
+      switchTab(resolveTabFromLocation(), false);
+    });
+    window.addEventListener('hashchange', () => {
+      switchTab(resolveTabFromLocation(), false);
+    });
 
     function openCreateModal() {
       document.getElementById('create-modal').classList.add('open');
@@ -836,6 +883,7 @@
     }
 
     async function bootstrap() {
+      switchTab(resolveTabFromLocation(), false);
       const res = await fetch('/api/v1/economy/config');
       config = await res.json();
       renderPlans();
@@ -1134,7 +1182,7 @@
         curl: `curl -s "${base}/api/v1/search?q=cheating+property&limit=3" \\\n  -H "Authorization: Bearer ${key}"`,
         python: `import requests\n\nresp = requests.get(\n    "${base}/api/v1/search",\n    params={"q": "cheating property", "limit": 3},\n    headers={"Authorization": "Bearer ${key}"}\n)\nprint(resp.json())`,
         node: `const res = await fetch("${base}/api/v1/search?q=cheating+property&limit=3", {\n  headers: { Authorization: "Bearer ${key}" }\n});\nconst data = await res.json();\nconsole.log(data);`,
-        mcp: `// claude_desktop_config.json\n{\n  "mcpServers": {\n    "indian-legal-engine": {\n      "command": "indian-legal-engine",\n      "args": ["mcp"],\n      "env": { "INDIAN_LEGAL_API_KEY": "${key}" }\n    }\n  }\n}`
+        mcp: `// claude_desktop_config.json / mcp.json (Streamable HTTP API)\n{\n  "mcpServers": {\n    "indian-legal-engine": {\n      "type": "http",\n      "url": "${base}/mcp",\n      "headers": {\n        "Authorization": "Bearer ${key}"\n      }\n    }\n  }\n}`
       };
       document.getElementById('quickstart-code').textContent = snippets[currentSnippet] || snippets.curl;
     }
@@ -1153,6 +1201,7 @@
       else if (ep === 'resolve') { lbl.textContent = 'Citation'; p1.value = 'S. 420 IPC'; }
       else if (ep === 'section') { lbl.textContent = 'Act ID'; p1.value = 'IN-ACT-2023-45'; p2Wrap.style.display = 'block'; }
       else if (ep === 'outline') { lbl.textContent = 'Act ID'; p1.value = 'IN-ACT-2023-45'; }
+      else if (ep === 'mcp') { lbl.textContent = 'Search Query (search_statutes)'; p1.value = 'cheating property'; }
     }
 
     async function runPlayground() {
@@ -1161,14 +1210,26 @@
       const p1 = document.getElementById('play-param-1').value.trim();
       const p2 = document.getElementById('play-param-2').value.trim();
       let url = `/api/v1/search?q=${encodeURIComponent(p1)}&limit=3`;
+      const fetchOpts = { headers: {} };
+      if (key) fetchOpts.headers['Authorization'] = `Bearer ${key}`;
+
       if (ep === 'resolve') url = `/api/v1/resolve?citation=${encodeURIComponent(p1)}`;
       if (ep === 'section') url = `/api/v1/statutes/${encodeURIComponent(p1)}/sections/${encodeURIComponent(p2)}`;
       if (ep === 'outline') url = `/api/v1/statutes/${encodeURIComponent(p1)}/outline`;
+      if (ep === 'mcp') {
+        url = '/mcp';
+        fetchOpts.method = 'POST';
+        fetchOpts.headers['Content-Type'] = 'application/json';
+        fetchOpts.body = JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'tools/call',
+          params: { name: 'search_statutes', arguments: { query: p1, limit: 3 } }
+        });
+      }
 
-      const headers = {};
-      if (key) headers['Authorization'] = `Bearer ${key}`;
       const t0 = performance.now();
-      const res = await fetch(url, { headers });
+      const res = await fetch(url, fetchOpts);
       const ms = Math.round(performance.now() - t0);
       const rl = res.headers.get('X-RateLimit-Remaining');
       const ql = res.headers.get('X-Quota-Limit');

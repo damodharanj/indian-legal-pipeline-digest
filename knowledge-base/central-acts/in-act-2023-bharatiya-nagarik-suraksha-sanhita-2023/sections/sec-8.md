@@ -41,9 +41,6 @@ distribution of business among such Additional Sessions Judges.
 of his absence or inability to act, by an Additional Sessions Judge or if there be no Additional Sessions
 Judge, by the Chief Judicial Magistrate, and such Judge or Magistrate shall be deemed to have jurisdiction
 to deal with any such application.
-posting or promotion of a person by the Government to any Service, or post in connection with the affairs
-of the Union or of a State, where under any law, such appointment, posting or promotion is required to be
-made by the Government.
 
 ## Explanations
-- **Explanation.—For the purposes of this Sanhita, “appointment” does not include the first appointment,**
+- **Explanation.—For the purposes of this Sanhita, “appointment” does not include the first appointment, posting or promotion of a person by the Government to any Service, or post in connection with the affairs of the Union or of a State, where under any law, such appointment, posting or promotion is required to be made by the Government.**

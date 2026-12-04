@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -25,11 +27,6 @@ extend to seven years, and shall also be liable to fine; and if any act for whic
 consequence of the abetment, and which causes hurt to any person, is done, the abettor shall be liable to
 imprisonment of either description for a term which may extend to fourteen years, and shall also be liable
 to fine.
-A instigates B to murder Z. The offence is not committed. If B had murdered Z, he would have been
-subject to the punishment of death or imprisonment for life. Therefore, A is liable to imprisonment for a
-term which may extend to seven years and also to a fine; and if any hurt be done to Z in consequence of
-the abetment, he will be liable to imprisonment for a term which may extend to fourteen years, and to
-fine.
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A instigates B to murder Z. The offence is not committed. If B had murdered Z, he would have been subject to the punishment of death or imprisonment for life. Therefore, A is liable to imprisonment for a term which may extend to seven years and also to a fine; and if any hurt be done to Z in consequence of the abetment, he will be liable to imprisonment for a term which may extend to fourteen years, and to fine.*

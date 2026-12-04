@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 cross_references:
 - Section 98
 last_verified: 2026-11-28
@@ -25,12 +27,7 @@ prostitution or illicit intercourse with any person or for any unlawful and immo
 to be likely that such child will at any age be employed or used for any such purpose, shall be punished
 with imprisonment of either description for a term which shall not be less than seven years but which
 may extend to fourteen years, and shall also be liable to fine.
-otherwise obtains possession of a female under the age of eighteen years shall, until the contrary is
-proved, be presumed to have obtained possession of such female with the intent that she shall be used for
-the purpose of prostitution.
-OF OFFENCES AFFECTING THE HUMAN BODY
-Of offences affecting life
 
 ## Explanations
-- **Explanation 1.—Any prostitute or any person keeping or managing a brothel, who buys, hires or**
-- **Explanation 2.— “Illicit intercourse” has the same meaning as in section 98.**
+- **Explanation 1.—Any prostitute or any person keeping or managing a brothel, who buys, hires or otherwise obtains possession of a female under the age of eighteen years shall, until the contrary is proved, be presumed to have obtained possession of such female with the intent that she shall be used for the purpose of prostitution.**
+- **Explanation 2.— “Illicit intercourse” has the same meaning as in section 98. OF OFFENCES AFFECTING THE HUMAN BODY Of offences affecting life**

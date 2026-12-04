@@ -24,11 +24,10 @@ reason to believe to be false, he may be arrested by such officer in order that 
 ascertained.
 (2) When the true name and residence of such person have been ascertained, he shall be released on a
 bond or bail bond, to appear before a Magistrate if so required:
-resident in India.
 (3) If the true name and residence of such person is not ascertained within twenty-four hours from the
 time of arrest or if he fails to execute the bond or bail bond, or, if so required, to furnish sufficient sureties,
 he shall forthwith be forwarded to the nearest Magistrate having jurisdiction.
 
 ## Provisos
-> Provided that if such person is not resident in India, the bail bond shall be secured by a surety or sureties
+> Provided that if such person is not resident in India, the bail bond shall be secured by a surety or sureties resident in India.
 

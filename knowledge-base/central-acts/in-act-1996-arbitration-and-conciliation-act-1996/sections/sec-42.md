@@ -22,7 +22,3 @@ the time being in force, where with respect to an arbitration agreement any appl
 been made in a Court, that Court alone shall have jurisdiction over the arbitral proceedings and all
 subsequent applications arising out of that agreement and the arbitral proceedings shall be made in that
 Court and in no other Court.
-1[42A. Confidentiality of information.—Notwithstanding anything contained by any other law for
-the time being in force, the arbitrator, the arbitral institution and the parties to the arbitration agreement
-shall maintain confidentially of all arbitral proceedings except award where its disclosure is necessary for
-the purpose of implementation and enforcement of award.

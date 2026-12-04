@@ -29,3 +29,7 @@ scope of the arbitration agreement.]
 (3) Unless otherwise agreed by the parties, either party may amend or supplement his claim or
 defence during the course of the arbitral proceedings, unless the arbitral tribunal considers it inappropriate
 to allow the amendment or supplement having regard to the delay in making it.
+1. Ins. by Act 3 of 2016, s. 11 (w.e.f. 23-10-2015).
+1[(4) The statement of claim and defence under this section shall be completed within a period of six
+months from the date the arbitrator or all the arbitrators, as the case may be, received notice, in writing of
+their appointment.]

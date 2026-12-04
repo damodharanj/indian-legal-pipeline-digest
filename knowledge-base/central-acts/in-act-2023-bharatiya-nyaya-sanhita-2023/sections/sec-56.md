@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: false
+  bailable: true
 last_verified: 2026-11-28
 ---
 
@@ -26,14 +28,7 @@ both; and if the abettor or the person abetted is a public servant, whose duty i
 commission of such offence, the abettor shall be punished with imprisonment of any description provided
 for that offence, for a term which may extend to one-half of the longest term provided for that offence, or
 with such fine as is provided for the offence, or with both.
-committed the offence defined in this section, and is punishable accordingly.
-(b) A, a police officer, whose duty it is to prevent robbery, abets the commission of robbery. Here,
-though the robbery be not committed, A is liable to one-half of the longest term of imprisonment
-provided for that offence, and also to fine.
-(c) B abets the commission of a robbery by A, a police officer, whose duty it is to prevent that
-offence. Here, though the robbery be not committed, B is liable to one-half of the longest term of
-imprisonment provided for the offence of robbery, and also to fine.
 
 ## Illustrations
 - *Illustrations.*
-- *(a) A instigates B to give false evidence. Here, if B does not give false evidence, A has nevertheless*
+- *(a) A instigates B to give false evidence. Here, if B does not give false evidence, A has nevertheless committed the offence defined in this section, and is punishable accordingly. (b) A, a police officer, whose duty it is to prevent robbery, abets the commission of robbery. Here, though the robbery be not committed, A is liable to one-half of the longest term of imprisonment provided for that offence, and also to fine. (c) B abets the commission of a robbery by A, a police officer, whose duty it is to prevent that offence. Here, though the robbery be not committed, B is liable to one-half of the longest term of imprisonment provided for the offence of robbery, and also to fine.*

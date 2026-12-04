@@ -22,10 +22,6 @@ last_verified: 2026-11-28
 —(1) The Court issuing a proclamation under
 section 84 may, for reasons to be recorded in writing, at any time after the issue of the proclamation, order
 the attachment of any property, movable or immovable, or both, belonging to the proclaimed person:
-otherwise, that the person in relation to whom the proclamation is to be issued,—
-(a) is about to dispose of the whole or any part of his property; or
-(b) is about to remove the whole or any part of his property from the local jurisdiction of the Court,
-it may order the attachment of property simultaneously with the issue of the proclamation.
 (2) Such order shall authorise the attachment of any property belonging to such person within the
 district in which it is made; and it shall authorise the attachment of any property belonging to such person
 without such district when endorsed by the District Magistrate within whose district such property is situate.
@@ -51,5 +47,5 @@ abide the order of the Court.
 those of a receiver appointed under the Code of Civil Procedure, 1908 (5 of 1908).
 
 ## Provisos
-> Provided that where at the time of the issue of the proclamation the Court is satisfied, by affidavit or
+> Provided that where at the time of the issue of the proclamation the Court is satisfied, by affidavit or otherwise, that the person in relation to whom the proclamation is to be issued,— (a) is about to dispose of the whole or any part of his property; or (b) is about to remove the whole or any part of his property from the local jurisdiction of the Court, it may order the attachment of property simultaneously with the issue of the proclamation.
 

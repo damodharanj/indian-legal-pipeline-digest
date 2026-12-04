@@ -23,8 +23,7 @@ last_verified: 2026-11-28
 executing a warrant of arrest shall (subject to the provisions of section 73 as to security) without
 unnecessary delay bring the person arrested before the Court before which he is required by law to produce
 such person:
-necessary for the journey from the place of arrest to the Magistrate's Court.
 
 ## Provisos
-> Provided that such delay shall not, in any case, exceed twenty-four hours exclusive of the time
+> Provided that such delay shall not, in any case, exceed twenty-four hours exclusive of the time necessary for the journey from the place of arrest to the Magistrate's Court.
 

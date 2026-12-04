@@ -74,7 +74,7 @@ pub fn run_system_verification(tools: &LegalMCPTools, kb_dir: &Path, db_path: &P
     // 2. BM25 Okapi Full-Text Search
     {
         let t0 = Instant::now();
-        let res = tools.search_statutes("theft", None, 5);
+        let res = tools.search_statutes("theft", None, None, None, 5);
         let passed = res.get("results").and_then(|r| r.as_array()).map_or(false, |arr| !arr.is_empty());
         let count = res.get("count").and_then(|c| c.as_u64()).unwrap_or(0);
 
@@ -92,7 +92,7 @@ pub fn run_system_verification(tools: &LegalMCPTools, kb_dir: &Path, db_path: &P
     // 3. Legal Synonym & Semantic Expansion
     {
         let t0 = Instant::now();
-        let res = tools.search_statutes("cheating property", None, 5);
+        let res = tools.search_statutes("cheating property", None, None, None, 5);
         let passed = res.get("results").and_then(|r| r.as_array()).map_or(false, |arr| {
             arr.iter().any(|item| {
                 let title = item.get("title").and_then(|t| t.as_str()).unwrap_or("");
@@ -262,7 +262,7 @@ pub fn run_system_verification(tools: &LegalMCPTools, kb_dir: &Path, db_path: &P
         });
     }
 
-    // 9. Model Context Protocol (MCP) Stdio Tools
+    // 9. Model Context Protocol (MCP) HTTP API Tools
     {
         let t0 = Instant::now();
         let server = crate::mcp::server::MCPServer::new(
@@ -287,7 +287,7 @@ pub fn run_system_verification(tools: &LegalMCPTools, kb_dir: &Path, db_path: &P
             category: "AI Agent Protocol".to_string(),
             passed,
             latency_ms: (t0.elapsed().as_secs_f64() * 1000.0).round() / 10.0,
-            message: "Exposed all 4 MCP legal tools over JSON-RPC 2.0 (search, section, resolve, outline).".to_string(),
+            message: "Exposed MCP legal tools over HTTP JSON-RPC 2.0 (/mcp and /api/v1/mcp).".to_string(),
             details: resp,
         });
     }

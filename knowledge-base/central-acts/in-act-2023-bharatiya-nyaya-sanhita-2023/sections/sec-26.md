@@ -22,30 +22,11 @@ Nothing, which is not intended to cause death, is an offence by reason of any ha
 be intended by the doer to cause, or be known by the doer to be likely to cause, to any person for whose
 benefit it is done in good faith, and who has given a consent, whether express or implied, to suffer that
 harm, or to take the risk of that harm.
-A, a surgeon, knowing that a particular operation is likely to cause the death of Z, who suffers under
-the painful complaint, but not intending to cause Z’s death, and intending, in good faith, Z’s benefit,
-performs that operation on Z, with Z’s consent. A has committed no offence.
-27. Act done in good faith for benefit of child or person of unsound mind, by, or by consent of
-guardian.—Nothing which is done in good faith for the benefit of a person under twelve years of age, or
-person of unsound mind, by, or by consent, either express or implied, of the guardian or other person
-having lawful charge of that person, is an offence by reason of any harm which it may cause, or be
-intended by the doer to cause or be known by the doer to be likely to cause to that person:
-(a) the intentional causing of death, or to the attempting to cause death;
-(b) the doing of anything which the person doing it knows to be likely to cause death, for any
-purpose other than the preventing of death or grievous hurt, or the curing of any grievous disease or
-infirmity;
-(c) the voluntary causing of grievous hurt, or to the attempting to cause grievous hurt, unless it be
-for the purpose of preventing death or grievous hurt, or the curing of any grievous disease or
-infirmity;
-(d) the abetment of any offence, to the committing of which offence it would not extend.
-A, in good faith, for his child’s benefit without his child’s consent, has his child cut for the stone by a
-surgeon knowing it to be likely that the operation will cause the child’s death, but not intending to cause
-the child’s death. A is within the exception, in as much as his object was the cure of the child.
 
 ## Provisos
-> Provided that this exception shall not extend to—
+> Provided that this exception shall not extend to— (a) the intentional causing of death, or to the attempting to cause death; (b) the doing of anything which the person doing it knows to be likely to cause death, for any purpose other than the preventing of death or grievous hurt, or the curing of any grievous disease or infirmity; (c) the voluntary causing of grievous hurt, or to the attempting to cause grievous hurt, unless it be for the purpose of preventing death or grievous hurt, or the curing of any grievous disease or infirmity; (d) the abetment of any offence, to the committing of which offence it would not extend.
 
 
 ## Illustrations
-- *Illustration.*
-- *Illustration.*
+- *Illustration. A, a surgeon, knowing that a particular operation is likely to cause the death of Z, who suffers under the painful complaint, but not intending to cause Z’s death, and intending, in good faith, Z’s benefit, performs that operation on Z, with Z’s consent. A has committed no offence. 27. Act done in good faith for benefit of child or person of unsound mind, by, or by consent of guardian.—Nothing which is done in good faith for the benefit of a person under twelve years of age, or person of unsound mind, by, or by consent, either express or implied, of the guardian or other person having lawful charge of that person, is an offence by reason of any harm which it may cause, or be intended by the doer to cause or be known by the doer to be likely to cause to that person:*
+- *Illustration. A, in good faith, for his child’s benefit without his child’s consent, has his child cut for the stone by a surgeon knowing it to be likely that the operation will cause the child’s death, but not intending to cause the child’s death. A is within the exception, in as much as his object was the cure of the child.*

@@ -24,7 +24,6 @@ last_verified: 2026-11-28
 Chief  udicial Magistrate may, from time to time, define the local limits of the areas within which the
 Magistrates appointed under section 9 or under section 11 may exercise all or any of the powers with which
 they may respectively be invested under this Sanhita:
-area for which it is established.
 (2) Except as otherwise provided by such definition, the jurisdiction and powers of every such
 Magistrate shall extend throughout the district.
 (3) Where the local jurisdiction of a Magistrate appointed under section 9 or section 11 extends to an
@@ -34,5 +33,5 @@ local jurisdiction, be construed, unless the context otherwise requires, as a re
 or Chief Judicial Magistrate, as the case may be, exercising jurisdiction in relation to the said district.
 
 ## Provisos
-> Provided that the Court of Special Judicial Magistrate may hold its sitting at any place within the local
+> Provided that the Court of Special Judicial Magistrate may hold its sitting at any place within the local area for which it is established.
 

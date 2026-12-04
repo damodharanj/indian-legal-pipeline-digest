@@ -1,4 +1,4 @@
-use crate::schema::{NormativeType, TemporalValidity, SectionClassification, OKFSectionDocument, OKFSectionMetadata};
+use crate::schema::{NormativeType, TemporalValidity, OKFSectionDocument, OKFSectionMetadata};
 use regex::Regex;
 use std::collections::HashMap;
 
@@ -79,11 +79,15 @@ impl StatuteParser {
     /// Extracts chapters and sections from substantive statutory text
     fn extract_sections(act_title: &str, text: &str) -> Vec<ParsedSection> {
         let re_sec_header = Regex::new(
-            r"(?m)^\s*(\d+[A-Z]?)\.\s+([A-Z][^—\-–\n]+?)(?:[—\-–]+|\.)(?:\s*)(.*)$"
+            r"(?m)^\s*(?:\d*\[)?(\d+[A-Z]?)\.\s+([A-Z][^—\-–\n]+?)(?:[—\-–]+|\.)(?:\s*)(.*)$"
         ).unwrap();
         let re_chapter = Regex::new(r"(?im)^\s*(CHAPTER\s+[IVXLCDM\d]+[^\n]*)").unwrap();
+        let re_schedule = Regex::new(
+            r"(?im)^\s*(?:THE\s+)?(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH)\s+)?SCHEDULE(?:\s+[IVXLCDM\d]+)?\s*$"
+        ).unwrap();
 
         let mut sections = Vec::new();
+        let mut seen_sections = std::collections::HashSet::new();
         let lines: Vec<&str> = text.lines().collect();
         let mut current_chapter = "General Provisions".to_string();
 
@@ -97,6 +101,11 @@ impl StatuteParser {
                 continue;
             }
 
+            // Stop parsing main sections once we enter a Schedule
+            if !sections.is_empty() && re_schedule.is_match(trimmed) {
+                break;
+            }
+
             // Check for chapter header
             if let Some(caps) = re_chapter.captures(trimmed) {
                 if let Some(ch) = caps.get(1) {
@@ -107,8 +116,18 @@ impl StatuteParser {
 
             // Check if this line starts a new section
             if let Some(caps) = re_sec_header.captures(trimmed) {
+                let next_num = caps.get(1).unwrap().as_str().trim().to_string();
+                // Skip if a Schedule/footnote duplicate tries to reuse an already-parsed section number
+                if seen_sections.contains(&next_num) {
+                    if current_sec_num.is_some() && !Self::is_noise_line(trimmed) {
+                        current_body_lines.push(trimmed.to_string());
+                    }
+                    continue;
+                }
+
                 // If we already had a section in progress, finalize it
                 if let (Some(num), Some(title)) = (current_sec_num.take(), current_sec_title.take()) {
+                    seen_sections.insert(num.clone());
                     let sec = Self::build_section(
                         num,
                         title,
@@ -120,7 +139,7 @@ impl StatuteParser {
                     current_body_lines.clear();
                 }
 
-                current_sec_num = Some(caps.get(1).unwrap().as_str().trim().to_string());
+                current_sec_num = Some(next_num);
                 current_sec_title = Some(caps.get(2).unwrap().as_str().trim().to_string());
                 let remaining = caps.get(3).map(|m| m.as_str().trim()).unwrap_or("");
                 if !remaining.is_empty() {
@@ -136,14 +155,16 @@ impl StatuteParser {
 
         // Finalize last section
         if let (Some(num), Some(title)) = (current_sec_num, current_sec_title) {
-            let sec = Self::build_section(
-                num,
-                title,
-                &current_chapter,
-                &current_body_lines.join("\n"),
-                act_title,
-            );
-            sections.push(sec);
+            if !seen_sections.contains(&num) {
+                let sec = Self::build_section(
+                    num,
+                    title,
+                    &current_chapter,
+                    &current_body_lines.join("\n"),
+                    act_title,
+                );
+                sections.push(sec);
+            }
         }
 
         // Fallback: If strict regex found 0 sections (e.g. rare non-standard header),
@@ -224,23 +245,74 @@ impl StatuteParser {
     }
 
     fn extract_clauses(text: &str) -> (Vec<String>, Vec<String>, Vec<String>, String) {
+        #[derive(PartialEq)]
+        enum ClauseMode {
+            Body,
+            Proviso,
+            Explanation,
+            Illustration,
+        }
+
+        let re_subsec = Regex::new(r"^(?:—)?\(\d+\)\s+[A-Z]").unwrap();
         let mut provisos = Vec::new();
         let mut explanations = Vec::new();
         let mut illustrations = Vec::new();
         let mut clean_body_lines = Vec::new();
 
+        let mut mode = ClauseMode::Body;
+        let mut current_buf: Vec<String> = Vec::new();
+
+        let flush = |m: &ClauseMode,
+                     buf: &mut Vec<String>,
+                     provisos: &mut Vec<String>,
+                     explanations: &mut Vec<String>,
+                     illustrations: &mut Vec<String>| {
+            if buf.is_empty() {
+                return;
+            }
+            let joined = buf.join(" ");
+            buf.clear();
+            match m {
+                ClauseMode::Proviso => provisos.push(joined),
+                ClauseMode::Explanation => explanations.push(joined),
+                ClauseMode::Illustration => illustrations.push(joined),
+                ClauseMode::Body => {}
+            }
+        };
+
         for line in text.lines() {
             let trimmed = line.trim();
-            if trimmed.starts_with("Provided that") || trimmed.starts_with("Provided further that") {
-                provisos.push(trimmed.to_string());
+            if trimmed.is_empty() {
+                continue;
+            }
+
+            if trimmed.starts_with("Provided that")
+                || trimmed.starts_with("Provided further that")
+                || trimmed.starts_with("Provided also that")
+            {
+                flush(&mode, &mut current_buf, &mut provisos, &mut explanations, &mut illustrations);
+                mode = ClauseMode::Proviso;
+                current_buf.push(trimmed.to_string());
             } else if trimmed.starts_with("Explanation") {
-                explanations.push(trimmed.to_string());
+                flush(&mode, &mut current_buf, &mut provisos, &mut explanations, &mut illustrations);
+                mode = ClauseMode::Explanation;
+                current_buf.push(trimmed.to_string());
             } else if trimmed.starts_with("Illustration") || trimmed.starts_with("(a) A ") {
-                illustrations.push(trimmed.to_string());
+                flush(&mode, &mut current_buf, &mut provisos, &mut explanations, &mut illustrations);
+                mode = ClauseMode::Illustration;
+                current_buf.push(trimmed.to_string());
+            } else if mode != ClauseMode::Body && re_subsec.is_match(trimmed) {
+                flush(&mode, &mut current_buf, &mut provisos, &mut explanations, &mut illustrations);
+                mode = ClauseMode::Body;
+                clean_body_lines.push(line.to_string());
+            } else if mode != ClauseMode::Body {
+                current_buf.push(trimmed.to_string());
             } else {
-                clean_body_lines.push(line);
+                clean_body_lines.push(line.to_string());
             }
         }
+
+        flush(&mode, &mut current_buf, &mut provisos, &mut explanations, &mut illustrations);
 
         (provisos, explanations, illustrations, clean_body_lines.join("\n"))
     }
@@ -312,7 +384,11 @@ pub fn convert_parsed_section_to_okf(
             },
             jurisdiction: "IN".to_string(),
             normative_type: sec.normative_type.clone(),
-            classification: Some(SectionClassification::default()),
+            classification: Some(crate::compiler::classification::classify_section(
+                &act.act_id,
+                &sec.section_number,
+                &sec.body_text,
+            )),
             cross_references: sec.cross_references.clone(),
             formal_specs: HashMap::new(),
             last_verified: chrono_today(),
@@ -363,5 +439,38 @@ Explanation.—For the removal of doubts, it is hereby clarified.
         assert_eq!(parsed.sections[1].provisos.len(), 1);
         assert_eq!(parsed.sections[1].explanations.len(), 1);
         assert!(matches!(parsed.sections[1].normative_type, NormativeType::Definition));
+    }
+
+    #[test]
+    fn test_schedule_boundary_multiline_clauses_and_brackets() {
+        let sample = r#"
+BE it enacted by Parliament as follows:—
+
+11. Appointment of arbitrators.—(1) A person of any nationality may be an arbitrator.
+Provided that where the parties fail to agree on a procedure
+for appointing the arbitrator within thirty days, the appointment shall be made by the Court.
+Explanation.—For the purposes of this sub-section, the expression
+"Court" means the Supreme Court or the High Court.
+
+1[143A. Power to direct interim compensation.—(1) Notwithstanding anything contained in the Code, the Court may order interim compensation.
+
+THE FIFTH SCHEDULE
+11. The arbitrator is a legal representative of an entity that is a party in the arbitration.
+"#;
+        let parsed = StatuteParser::parse("The Arbitration and Conciliation Act, 1996", Some(1996), sample);
+        assert_eq!(parsed.sections.len(), 2);
+        assert_eq!(parsed.sections[0].section_number, "11");
+        assert_eq!(parsed.sections[0].title, "Appointment of arbitrators");
+        assert!(parsed.sections[0].provisos[0].contains("within thirty days"));
+        assert!(parsed.sections[0].explanations[0].contains("Supreme Court or the High Court"));
+        assert_eq!(parsed.sections[1].section_number, "143A");
+
+        let bns_cls = crate::compiler::classification::classify_section(
+            "IN-ACT-2023-bharatiya-nyaya-sanhita-2023",
+            "103",
+            "Whoever commits murder shall be punished with death",
+        );
+        assert_eq!(bns_cls.cognizable, Some(true));
+        assert_eq!(bns_cls.bailable, Some(false));
     }
 }

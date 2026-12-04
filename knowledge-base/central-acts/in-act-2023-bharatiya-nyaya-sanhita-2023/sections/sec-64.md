@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
+  compoundable: false
+  triable_by: Court of Session
 last_verified: 2026-11-28
 ---
 
@@ -48,17 +52,6 @@ life of a woman; or
 shall be punished with rigorous imprisonment for a term which shall not be less than ten years, but which
 may extend to imprisonment for life, which shall mean imprisonment for the remainder of that person’s
 natural life, and shall also be liable to fine.
-(a) “armed forces” means the naval, army and air forces and includes any member of the Armed
-Forces constituted under any law for the time being in force, including the paramilitary forces and
-any auxiliary forces that are under the control of the Central Government or the State Government;
-(b) “hospital” means the precincts of the hospital and includes the precincts of any institution for
-the reception and treatment of persons during convalescence or of persons requiring medical attention
-or rehabilitation;
-(c) “police officer” shall have the same meaning as assigned to the expression “police” under the
-Police Act, 1861 (5 of 1861);
-(d) “women’s or children’s institution” means an institution, whether called an orphanage or a
-home for neglected women or children or a widow’s home or an institution called by any other name,
-which is established and maintained for the reception and care of women or children.
 
 ## Explanations
-- **Explanation.—For the purposes of this sub-section,—**
+- **Explanation.—For the purposes of this sub-section,— (a) “armed forces” means the naval, army and air forces and includes any member of the Armed Forces constituted under any law for the time being in force, including the paramilitary forces and any auxiliary forces that are under the control of the Central Government or the State Government; (b) “hospital” means the precincts of the hospital and includes the precincts of any institution for the reception and treatment of persons during convalescence or of persons requiring medical attention or rehabilitation; (c) “police officer” shall have the same meaning as assigned to the expression “police” under the Police Act, 1861 (5 of 1861); (d) “women’s or children’s institution” means an institution, whether called an orphanage or a home for neglected women or children or a widow’s home or an institution called by any other name, which is established and maintained for the reception and care of women or children.**

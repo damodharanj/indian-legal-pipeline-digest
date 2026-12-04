@@ -24,16 +24,6 @@ common intention, after the time when such intention was first entertained by an
 relevant fact as against each of the persons believed to be so conspiring, as well for the purpose of
 proving the existence of the conspiracy as for the purpose of showing that any such person was a party to
 it.
-Reasonable ground exists for believing that A has joined in a conspiracy to wage war against the
-State.
-The facts that B procured arms in Europe for the purpose of the conspiracy, C collected money in
-Kolkata for a like object, D persuaded persons to join the conspiracy in Mumbai, E published writings
-advocating the object in view at Agra, and F transmitted from Delhi to G at Singapore the money which
-C had collected at Kolkata, and the contents of a letter written by H giving an account of the conspiracy,
-are each relevant, both to prove the existence of the conspiracy, and to prove A's complicity in it,
-although he may have been ignorant of all of them, and although the persons by whom they were done
-were strangers to him, and although they may have taken place before he joined the conspiracy or after he
-left it.
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. Reasonable ground exists for believing that A has joined in a conspiracy to wage war against the State. The facts that B procured arms in Europe for the purpose of the conspiracy, C collected money in Kolkata for a like object, D persuaded persons to join the conspiracy in Mumbai, E published writings advocating the object in view at Agra, and F transmitted from Delhi to G at Singapore the money which C had collected at Kolkata, and the contents of a letter written by H giving an account of the conspiracy, are each relevant, both to prove the existence of the conspiracy, and to prove A's complicity in it, although he may have been ignorant of all of them, and although the persons by whom they were done were strangers to him, and although they may have taken place before he joined the conspiracy or after he left it.*

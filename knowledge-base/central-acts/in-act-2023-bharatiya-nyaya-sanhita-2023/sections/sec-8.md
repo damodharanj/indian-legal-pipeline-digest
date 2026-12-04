@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -47,15 +49,6 @@ that fine is either paid or levied by process of law;
 (b) If, before the expiration of the term of imprisonment fixed in default of payment, such a
 proportion of the fine be paid or levied that the term of imprisonment suffered in default of payment is
 not less than proportional to the part of the fine still unpaid, the imprisonment shall terminate.
-A is sentenced to a fine of one thousand rupees and to four months’ imprisonment in default of
-payment. Here, if seven hundred and fifty rupees of the fine be paid or levied before the expiration of one
-month of the imprisonment, A will be discharged as soon as the first month has expired. If seven hundred
-and fifty rupees be paid or levied at the time of the expiration of the first month, or at any later time while
-A continues in imprisonment, A will be immediately discharged. If five hundred rupees of the fine be
-paid or levied before the expiration of two months of the imprisonment, A will be discharged as soon as
-the two months are completed. If five hundred rupees be paid or levied at the time of the expiration of
-those two months, or at any later time while A continues in imprisonment, A will be immediately
-discharged.
 (7) The fine, or any part thereof which remains unpaid, may be levied at any time within six years
 after the passing of the sentence, and if, under the sentence, the offender be liable to imprisonment for a
 longer period than six years, then at any time previous to the expiration of that period; and the death of
@@ -63,4 +56,4 @@ the offender does not discharge from the liability any property which would, aft
 liable for his debts.
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A is sentenced to a fine of one thousand rupees and to four months’ imprisonment in default of payment. Here, if seven hundred and fifty rupees of the fine be paid or levied before the expiration of one month of the imprisonment, A will be discharged as soon as the first month has expired. If seven hundred and fifty rupees be paid or levied at the time of the expiration of the first month, or at any later time while A continues in imprisonment, A will be immediately discharged. If five hundred rupees of the fine be paid or levied before the expiration of two months of the imprisonment, A will be discharged as soon as the two months are completed. If five hundred rupees be paid or levied at the time of the expiration of those two months, or at any later time while A continues in imprisonment, A will be immediately discharged.*

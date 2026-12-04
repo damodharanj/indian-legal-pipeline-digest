@@ -27,3 +27,4 @@ purpose of transferring absolutely the property therein.
 A promissory note, bill of exchange or cheque payable to bearer is negotiable by the delivery thereof.
 A promissory note, bill of exchange or cheque payable to order is negotiable by the holder by
 indorsement and delivery thereof.
+1. Ins. by Act 2 of 1885, s. 3.

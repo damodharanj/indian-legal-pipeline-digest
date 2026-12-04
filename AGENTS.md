@@ -8,10 +8,10 @@ It compiles Acts into **Open Knowledge Format (OKF)** Markdown bundles on disk, 
 1. **Source of Truth**: Plain OKF Markdown files in `knowledge-base/central-acts/{act_id}/sections/sec-{n}.md`.
 2. **Speed Index**: `data/statutes.db` (SQLite FTS5). Rebuildable at any time with `cargo run -- index`.
 3. **Zero Vector Embeddings**: No vector databases or embedding models. Deterministic citation routing + multi-column BM25 Okapi + legal synonym expansion.
-4. **Agent Integration**: Exposes MCP tools (`search_statutes`, `get_section`, `resolve_citation`, `get_act_outline`) over stdio JSON-RPC.
+4. **Agent Integration**: Exposes MCP tools (`search_statutes`, `get_section`, `resolve_citation`, `get_act_outline`, `get_sync_status`, `get_recent_statutory_updates`) over Streamable HTTP JSON-RPC 2.0 (`POST /mcp` and `POST /api/v1/mcp`).
 
 ## Key Files & Layout
-- `src/main.rs`: Unified CLI entrypoint (`seed`, `index`, `search`, `resolve`, `serve`, `mcp`).
+- `src/main.rs`: Unified CLI entrypoint (`seed`, `index`, `search`, `resolve`, `serve`).
 - `src/schema.rs`: OKF Section and Act metadata schema models.
 - `src/compiler.rs`: OKF Markdown serializer and index generator.
 - `src/search/citation.rs`: O(1) Regex Trie legal citation normalizer (`S. 420 IPC`, `BNS 318(4)`).
@@ -36,6 +36,5 @@ It compiles Acts into **Open Knowledge Format (OKF)** Markdown bundles on disk, 
 - Run continuous watcher: `cargo run --release -- watch --interval-secs 86400`
 - Search statute: `cargo run --release -- search "<QUERY>"`
 - Resolve citation: `cargo run --release -- resolve "<CITATION>"`
-- Start REST API: `cargo run --release -- serve --bind 127.0.0.1:8080`
-- Launch MCP stdio server: `cargo run --release -- mcp`
+- Start REST & MCP HTTP API: `cargo run --release -- serve --bind 127.0.0.1:8080` (MCP endpoint at `/mcp` and `/api/v1/mcp`)
 - Run test suite: `cargo test`

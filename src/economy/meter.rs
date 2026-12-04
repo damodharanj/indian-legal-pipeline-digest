@@ -41,8 +41,8 @@ pub struct ApiMeterEngine {
 impl ApiMeterEngine {
     pub fn from_env() -> Self {
         let require_api_key = std::env::var("REQUIRE_API_KEY")
-            .map(|v| matches!(v.trim().to_lowercase().as_str(), "1" | "true" | "yes"))
-            .unwrap_or(false);
+            .map(|v| !matches!(v.trim().to_lowercase().as_str(), "0" | "false" | "no"))
+            .unwrap_or(true);
 
         Self {
             buckets: Arc::new(Mutex::new(HashMap::new())),

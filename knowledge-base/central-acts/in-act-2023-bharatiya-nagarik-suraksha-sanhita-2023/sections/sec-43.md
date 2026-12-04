@@ -20,9 +20,6 @@ last_verified: 2026-11-28
 —(1) In making an arrest the police officer or other person making the same
 shall actually touch or confine the body of the person to be arrested, unless there be a submission to the
 custody by word or action:
-submission to custody on an oral intimation of arrest shall be presumed and, unless the circumstances
-otherwise require or unless the police officer is a female, the police officer shall not touch the person of the
-woman for making her arrest.
 (2) If such person forcibly resists the endeavour to arrest him, or attempts to evade the arrest, such
 police officer or other person may use all means necessary to effect the arrest.
 (3) The police officer may, keeping in view the nature and gravity of the offence, use handcuff while
@@ -38,5 +35,5 @@ obtain the prior permission of the Magistrate of the first class within whose lo
 committed or the arrest is to be made.
 
 ## Provisos
-> Provided that where a woman is to be arrested, unless the circumstances indicate to the contrary, her
+> Provided that where a woman is to be arrested, unless the circumstances indicate to the contrary, her submission to custody on an oral intimation of arrest shall be presumed and, unless the circumstances otherwise require or unless the police officer is a female, the police officer shall not touch the person of the woman for making her arrest.
 

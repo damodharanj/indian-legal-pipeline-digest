@@ -40,12 +40,6 @@ by any other law in force in India to be given in evidence;
 (g) when the originals consist of numerous accounts or other documents which cannot
 conveniently be examined in Court, and the fact to be proved is the general result of the whole
 collection.
-(i) clauses (a), (c) and (d), any secondary evidence of the contents of the document is admissible;
-(ii) clause (b), the written admission is admissible;
-(iii) clause (e) or (f), a certified copy of the document, but no other kind of secondary evidence, is
-admissible;
-(iv) clause (g), evidence may be given as to the general result of the documents by any person
-who has examined them, and who is skilled in the examination of such document.
 
 ## Explanations
-- **Explanation.—For the purposes of—**
+- **Explanation.—For the purposes of— (i) clauses (a), (c) and (d), any secondary evidence of the contents of the document is admissible; (ii) clause (b), the written admission is admissible; (iii) clause (e) or (f), a certified copy of the document, but no other kind of secondary evidence, is admissible; (iv) clause (g), evidence may be given as to the general result of the documents by any person who has examined them, and who is skilled in the examination of such document.**

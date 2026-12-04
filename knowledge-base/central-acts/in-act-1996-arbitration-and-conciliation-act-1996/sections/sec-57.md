@@ -38,13 +38,26 @@ public policy of India, only if,—
 section 75 or section 81; or
 (ii) it is in contravention with the fundamental policy of Indian law; or
 (iii) it is in conflict with the most basic notions of morality or justice.
-fundamental policy of Indian law shall not entail a review on the merits of the dispute.]
 (2) Even if the conditions laid down in sub-section (1) are fulfilled, enforcement of the award shall be
 refused if the Court is satisfied that—
 (a) the award has been annulled in the country in which it was made;
 (b) the party against whom it is sought to use the award was not given notice of the
 arbitration proceedings in sufficient time to enable him to present his case; or that, being under a
 legal incapacity, he was not properly represented;
+1. Subs. by Act 3 of 2016, s. 23, for the Explanation (w.e.f. 23-10-2015).
+2. Subs. by s. 24, ibid., for the Explanation (w.e.f. 23-10-2015).
+(c) the award does not deal with the differences contemplated by or falling within the terms
+of the submission to arbitration or that it contains decisions on matters beyond the scope of the
+submission to arbitration:
+(3) If the party against whom the award has been made proves that under the law governing the
+arbitration procedure there is a ground, other than the grounds referred to in clauses (a) and (c) of
+sub-section (1) and clauses (b) and (c) of sub-section (2)entitling him to contest the validity of the award,
+the Court may, if it thinks fit, either refuse enforcement of the award or adjourn the consideration thereof,
+giving such party a reasonable time within which to have the award annulled by the competent tribunal.
+
+## Provisos
+> Provided that if the award has not covered all the differences submitted to the arbitral tribunal, the Court may, if it thinks fit, postpone such enforcement or grant it subject to such guarantee as the Court may decide.
+
 
 ## Explanations
-- **Explanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the**
+- **Explanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.]**

@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
+  compoundable: false
+  triable_by: Court of Session
 last_verified: 2026-11-28
 ---
 
@@ -22,7 +26,6 @@ making promise to marry to a woman without any intention of fulfilling the same,
 with her, such sexual intercourse not amounting to the offence of rape, shall be punished with
 imprisonment of either description for a term which may extend to ten years and shall also be liable to
 fine.
-promotion, or marrying by suppressing identity.
 
 ## Explanations
-- **Explanation.— “deceitful means” shall include inducement for, or false promise of employment or**
+- **Explanation.— “deceitful means” shall include inducement for, or false promise of employment or promotion, or marrying by suppressing identity.**

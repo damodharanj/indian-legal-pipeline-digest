@@ -1,8 +1,7 @@
 use crate::mcp::tools::LegalMCPTools;
 use serde_json::{json, Value};
-use std::io::{self, BufRead, Write};
 use std::sync::Arc;
-use tracing::{debug, error};
+use tracing::debug;
 
 pub struct MCPServer {
     tools: Arc<LegalMCPTools>,
@@ -15,39 +14,8 @@ impl MCPServer {
         }
     }
 
-    pub fn run_stdio(&self) -> io::Result<()> {
-        let stdin = io::stdin();
-        let mut stdout = io::stdout();
-
-        for line in stdin.lock().lines() {
-            let line = line?;
-            if line.trim().is_empty() {
-                continue;
-            }
-
-            let request: Value = match serde_json::from_str(&line) {
-                Ok(val) => val,
-                Err(e) => {
-                    error!("JSON parse error on stdin: {}", e);
-                    let err_resp = json!({
-                        "jsonrpc": "2.0",
-                        "id": null,
-                        "error": { "code": -32700, "message": "Parse error" }
-                    });
-                    writeln!(stdout, "{}", serde_json::to_string(&err_resp)?)?;
-                    stdout.flush()?;
-                    continue;
-                }
-            };
-
-            let response = self.handle_message(&request);
-            if let Some(resp) = response {
-                writeln!(stdout, "{}", serde_json::to_string(&resp)?)?;
-                stdout.flush()?;
-            }
-        }
-
-        Ok(())
+    pub fn from_arc(tools: Arc<LegalMCPTools>) -> Self {
+        Self { tools }
     }
 
     pub fn handle_message(&self, req: &Value) -> Option<Value> {
@@ -92,11 +60,24 @@ impl MCPServer {
                             "inputSchema": {
                                 "type": "object",
                                 "properties": {
-                                    "query": { "type": "string", "description": "Search query or citation (e.g. 'cheating property delivery' or 'Section 420 IPC')" },
-                                    "act_id": { "type": "string", "description": "Optional Act ID filter (e.g. 'IN-ACT-2023-45')" },
+                                    "query": { "type": "string", "description": "Search query or citation (e.g. 'cheating property delivery', 'cheque bounce', or 'Section 420 IPC')" },
+                                    "act_id": { "type": "string", "description": "Optional Act ID or alias filter (e.g. 'bns' or 'IN-ACT-2023-bharatiya-nyaya-sanhita-2023')" },
+                                    "cognizable": { "type": "boolean", "description": "Optional filter for cognizable (true) or non-cognizable (false) offences" },
+                                    "bailable": { "type": "boolean", "description": "Optional filter for bailable (true) or non-bailable (false) offences" },
                                     "limit": { "type": "integer", "description": "Max results to return (default 5)" }
                                 },
                                 "required": ["query"]
+                            }
+                        },
+                        {
+                            "name": "list_acts",
+                            "description": "Search or list indexed Indian Acts with their canonical act_id and section count.",
+                            "inputSchema": {
+                                "type": "object",
+                                "properties": {
+                                    "query": { "type": "string", "description": "Optional Act title or ID substring (e.g. 'Negotiable Instruments', 'Arbitration')" },
+                                    "limit": { "type": "integer", "description": "Maximum number of acts to return (default 25)" }
+                                }
                             }
                         },
                         {
@@ -164,8 +145,15 @@ impl MCPServer {
                     "search_statutes" => {
                         let query = args.get("query").and_then(|q| q.as_str()).unwrap_or("");
                         let act_id = args.get("act_id").and_then(|a| a.as_str());
+                        let cognizable = args.get("cognizable").and_then(|v| v.as_bool());
+                        let bailable = args.get("bailable").and_then(|v| v.as_bool());
                         let limit = args.get("limit").and_then(|l| l.as_u64()).unwrap_or(5) as usize;
-                        self.tools.search_statutes(query, act_id, limit)
+                        self.tools.search_statutes(query, act_id, cognizable, bailable, limit)
+                    }
+                    "list_acts" => {
+                        let query = args.get("query").and_then(|q| q.as_str());
+                        let limit = args.get("limit").and_then(|l| l.as_u64()).unwrap_or(25) as usize;
+                        self.tools.list_acts(query, limit)
                     }
                     "get_section" => {
                         let act_id = args.get("act_id").and_then(|a| a.as_str()).unwrap_or("");
@@ -188,10 +176,12 @@ impl MCPServer {
                     _ => json!({ "error": format!("Unknown tool '{}'", name) }),
                 };
 
+                let is_error = result_value.get("error").is_some();
                 Some(json!({
                     "jsonrpc": "2.0",
                     "id": id,
                     "result": {
+                        "isError": is_error,
                         "content": [
                             {
                                 "type": "text",

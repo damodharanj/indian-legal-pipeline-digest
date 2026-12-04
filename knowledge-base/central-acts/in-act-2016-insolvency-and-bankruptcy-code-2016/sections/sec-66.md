@@ -12,6 +12,8 @@ temporal:
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
+cross_references:
+- Section 10A
 last_verified: 2026-11-28
 ---
 
@@ -25,3 +27,14 @@ knowingly parties to the carrying on of the business in such manner shall be lia
 contributions to the assets of the corporate debtor as it may deem fit.
 (2) On an application made by a resolution professional during the corporate insolvency resolution
 process, the Adjudicating Authority may by an order direct that a director or partner of the corporate
+1. Ins. by Act 26 of 2021, s. 10 (w.e.f. 4-4-2021).
+debtor, as the case may be, shall be liable to make such contribution to the assets of the corporate debtor
+as it may deem fit, if—
+(a) before the insolvency commencement date, such director or partner knew or ought to have
+known that there was no reasonable prospect of avoiding the commencement of a corporate
+insolvency resolution process in respect of such corporate debtor; and
+(b) such director or partner did not exercise due diligence in minimising the potential loss to the
+creditors of the corporate debtor.
+
+## Explanations
+- **Explanation.—For the purposes of this section a director or partner of the corporate debtor, as the case may be, shall be deemed to have exercised due diligence if such diligence was reasonably expected of a person carrying out the same functions as are carried out by such director or partner, as the case may be, in relation to the corporate debtor. 1[(3) Notwithstanding anything contained in this section, no application shall be filed by a resolution professional under sub-section (2), in respect of such default against which initiation of corporate insolvency resolution process is suspended as per section 10A.]**

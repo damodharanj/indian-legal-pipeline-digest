@@ -23,3 +23,6 @@ amount thereof at maturity according to the apparent tenor of the note or accept
 acceptor of a bill of exchange at or after maturity is bound to pay the amount thereof to the holder on demand.
 In default of such payment as aforesaid, such maker or acceptor is bound to compensate any party to
 the note or bill for any loss or damage sustained by him and caused by such default.
+1. The words “New Year's day, Christmas day:  if either of such days falls on a Sunday, the next following Monday: Good-
+Friday:” omitted by Act 37 of 1955, s. 3 (w.e.f. 1-4-1956).
+2. Subs by the A.O. 1937, for “L.G”.

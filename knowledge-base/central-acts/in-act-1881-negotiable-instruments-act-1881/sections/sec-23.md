@@ -26,12 +26,7 @@ event happens, or, where the instrument is a bill of exchange made payable a sta
 sight and has been accepted for honour, with the day on which it was so accepted. If the month in which
 the period would terminate has no corresponding day, the period shall be held to terminate on the last
 day of such month.
-maturity on the third day after the 28th February, 1878.
-(b) A negotiable instrument, dated 30th August, 1878, it made payable three months after date. The instrument is at maturity
-on the 3rd December, 1878.
-(c) A promissory note or bill of exchange, dated 31st August, 1878, is made payable three months after date. The instrument
-is at maturity on the 3rd December, 1878.
 
 ## Illustrations
 - *Illustrations*
-- *(a) A negotiable instrument, dated 29th January, 1878, it made payable at one month after date. The instrument is at*
+- *(a) A negotiable instrument, dated 29th January, 1878, it made payable at one month after date. The instrument is at maturity on the third day after the 28th February, 1878. (b) A negotiable instrument, dated 30th August, 1878, it made payable three months after date. The instrument is at maturity on the 3rd December, 1878. (c) A promissory note or bill of exchange, dated 31st August, 1878, is made payable three months after date. The instrument is at maturity on the 3rd December, 1878. 1. Ins. by Act 5 of 1914, s. 3. 2. Subs. by Act 3 of 1951, s. 3 and the Sch., for “the States”.*

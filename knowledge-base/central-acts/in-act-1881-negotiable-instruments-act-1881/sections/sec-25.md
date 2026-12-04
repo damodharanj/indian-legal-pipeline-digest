@@ -20,8 +20,6 @@ last_verified: 2026-11-28
 —When the day on which a promissory note or bill of
 exchange is at maturity is a public holiday, the instrument shall be deemed to be due on the next
 preceding, business day.
-the 2[Central Government], by notification in the Official Gazette, to be a public holiday.
-PARTIES TO NOTES, BILLS AND CHEQUES.
 
 ## Explanations
-- **Explanation.—The expression “public holiday” includes Sundays: 1*** and any other day declared by**
+- **Explanation.—The expression “public holiday” includes Sundays: 1*** and any other day declared by the 2[Central Government], by notification in the Official Gazette, to be a public holiday. PARTIES TO NOTES, BILLS AND CHEQUES.**

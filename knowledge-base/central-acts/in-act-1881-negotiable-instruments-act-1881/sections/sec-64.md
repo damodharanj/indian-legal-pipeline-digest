@@ -33,8 +33,7 @@ the truncated cheque from the bank holding the truncated cheque in case of any r
 about the genuineness of the apparent tenor of instrument, and if the suspicion is that of any fraud,
 forgery, tampering or destruction of the instrument, it is entitled to further demand the presentment of the
 truncated cheque itself for verification:
-payment is made accordingly.]
 
 ## Provisos
-> Provided that the truncated cheque so demanded by the drawee bank shall be retained by it, if the
+> Provided that the truncated cheque so demanded by the drawee bank shall be retained by it, if the payment is made accordingly.]
 

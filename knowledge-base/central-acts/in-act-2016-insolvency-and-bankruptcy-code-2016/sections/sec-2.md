@@ -3,23 +3,29 @@ type: section
 id: in-act-2016-insolvency-and-bankruptcy-code-2016-sec-2
 act_id: IN-ACT-2016-insolvency-and-bankruptcy-code-2016
 act_title: The Insolvency and Bankruptcy Code, 2016.
-chapter: CHAPTER VII
+chapter: General Provisions
 section_number: '2'
-title: In section 8, in sub
+title: Application
 temporal:
   enacted_date: 2016-01-01
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
-cross_references:
-- Section 269
-- Section 224
 last_verified: 2026-11-28
 ---
 
-# Section 2: In section 8, in sub
+# Section 2: Application
 
-section (9), for the words and figures “the Rehabilitation and Insolvency Fund
-formed under section 269”, the words and figures “Insolvency and Bankruptcy Fund formed under
-section 224 of the Insolvency and Bankruptcy Code, 2016” shall be substituted.
+—The provisions of this Code shall apply to—
+(a) any company incorporated under the Companies Act, 2013 (18 of 2013) or under any previous
+company law;
+(b) any other company governed by any special Act for the time being in force, except in so far as
+the said provisions are inconsistent with the provisions of such special Act;
+(c) any Limited Liability Partnership incorporated under the Limited Liability Partnership
+Act, 2008 (6 of 2009);
+(d) such other body incorporated under any law for the time being in force, as the Central
+Government may, by notification, specify in this behalf; 1***
+2[(e) personal guarantors to corporate debtors;
+(f) partnership firms and proprietorship firms; and
+(g) individuals, other than persons referred to in clause (e),]

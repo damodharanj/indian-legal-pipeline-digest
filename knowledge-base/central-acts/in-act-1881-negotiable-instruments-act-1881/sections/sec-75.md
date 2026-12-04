@@ -10,7 +10,7 @@ temporal:
   enacted_date: 1881-01-01
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Permission
 classification: {}
 last_verified: 2026-11-28
 ---
@@ -21,7 +21,3 @@ last_verified: 2026-11-28
 Presentment for acceptance or payment may be made to the duly authorized agent of the drawee, maker
 or accept or, as the case may be, or, where the drawee, maker or acceptor has died, to his legal
 representative, or, where he has been declared an insolvent, to his assignee.
-2[75A. Excuse for delay in presentment for acceptance or payment—Delay in presentment 3[for
-acceptance or payment] is excused if the delay is caused by circumstances beyond the control of the
-holder, and not imputable to his default, misconduct or negligence. When the cause of delay ceases to
-operate, presentment must be made within a reasonable time.]

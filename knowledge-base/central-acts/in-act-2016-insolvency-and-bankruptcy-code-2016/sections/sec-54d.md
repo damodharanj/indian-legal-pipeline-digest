@@ -99,12 +99,11 @@ purposes, the provisions of sub-sections (2) and (3) of section 19 shall, mutati
 to the proceedings under this Chapter.
 (6) The fees of the resolution professional and any expenses incurred by him for conducting the pre-
 packaged insolvency resolution process shall be determined in such manner as may be specified:
-creditors shall be subject to ratification by it.
 (7) The fees and expenses referred to in sub-section (6) shall be borne in such manner as may be
 specified.
 
 ## Provisos
 > Provided that the committee of creditors may impose limits and conditions on such fees and expenses:
 
-> Provided further that the fees and expenses for the period prior to the constitution of the committee of
+> Provided further that the fees and expenses for the period prior to the constitution of the committee of creditors shall be subject to ratification by it.
 

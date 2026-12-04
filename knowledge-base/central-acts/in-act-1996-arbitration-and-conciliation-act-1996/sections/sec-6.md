@@ -5,17 +5,19 @@ act_id: IN-ACT-1996-arbitration-and-conciliation-act-1996
 act_title: The Arbitration and Conciliation Act, 1996
 chapter: CHAPTER II
 section_number: '6'
-title: The present Protocol will come into force as soon as two ratifications have been deposited
+title: Administrative assistance
 temporal:
   enacted_date: 1996-01-01
   status: in_force
 jurisdiction: IN
-normative_type: Procedural
+normative_type: Permission
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 6: The present Protocol will come into force as soon as two ratifications have been deposited
+# Section 6: Administrative assistance
 
-Thereafter it will take effect, in the case of each Contracting State, one month after the notification by the
-Secretary-General of the deposit of its ratification.
+—In order to facilitate the conduct of the arbitral proceedings, the
+parties, or the arbitral tribunal with the consent of the parties, may arrange for administrative assistance
+by a suitable institution or person.
+Arbitration agreement

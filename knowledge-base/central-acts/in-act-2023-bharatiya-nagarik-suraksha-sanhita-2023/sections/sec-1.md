@@ -26,11 +26,8 @@ not apply—
 but the concerned State Government may, by notification, apply such provisions or any of them
 to the whole or part of the State of Nagaland or such tribal areas, as the case may be, with such
 supplemental, incidental or consequential modifications, as may be specified in the notification.
-the 21st day of January, 1972, were included in the tribal areas of Assam, as referred to in paragraph 20 of
-the Sixth Schedule to the  Constitution, other than those within the local limits of the municipality of
-Shillong.
 (3) It shall come into force on such date1 as the Central Government may, by notification in the Official
 Gazette, appoint.
 
 ## Explanations
-- **Explanation.—In this section, “tribal areas” means the territories which immediately before**
+- **Explanation.—In this section, “tribal areas” means the territories which immediately before the 21st day of January, 1972, were included in the tribal areas of Assam, as referred to in paragraph 20 of the Sixth Schedule to the  Constitution, other than those within the local limits of the municipality of Shillong.**

@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -23,7 +25,6 @@ be punished with imprisonment of either description for a term which may extend 
 also be liable to fine.
 (2) Where the act referred to in sub-section (1) is done without the consent of the woman, shall be
 punishable either with imprisonment for life, or with the punishment specified in said sub-section.
-cause death.
 
 ## Explanations
-- **Explanation.—It is not essential to this offence that the offender should know that the act is likely to**
+- **Explanation.—It is not essential to this offence that the offender should know that the act is likely to cause death.**

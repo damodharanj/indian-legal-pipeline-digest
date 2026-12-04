@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: true
+  compoundable: true
+  triable_by: Any Magistrate
 last_verified: 2026-11-28
 ---
 

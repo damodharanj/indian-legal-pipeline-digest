@@ -2,18 +2,26 @@ use crate::api::economy_routes::{economy_router, meter_middleware, EconomyState}
 use crate::api::feed::handle_rss_feed;
 use crate::crawler::client::IndiaCodeClient;
 use crate::mcp::tools::LegalMCPTools;
+use crate::mcp::MCPServer;
 use axum::{
+    body::Bytes,
     extract::{Path as AxumPath, Query, State},
-    http::{header, StatusCode},
-    response::{Html, IntoResponse, Response},
+    http::{header, HeaderMap, StatusCode},
+    response::{
+        sse::{Event, KeepAlive, Sse},
+        Html, IntoResponse, Response,
+    },
     routing::{get, post},
     Json, Router,
 };
+use futures_util::stream;
 use rusqlite::params;
 use serde::Deserialize;
-use serde_json::json;
+use serde_json::{json, Value};
+use std::convert::Infallible;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use std::time::Duration;
 use tokio::sync::Mutex;
 use tower_http::cors::CorsLayer;
 
@@ -30,6 +38,8 @@ const PORTAL_HTML: &str = include_str!("portal.html");
 pub struct SearchQueryParams {
     pub q: String,
     pub act_id: Option<String>,
+    pub cognizable: Option<bool>,
+    pub bailable: Option<bool>,
     pub limit: Option<usize>,
 }
 
@@ -76,6 +86,18 @@ pub fn create_router_with_economy(economy_state: EconomyState) -> Router {
         .route("/api/v1/okf/sections/:act_slug", get(handle_list_okf_sections))
         .route("/api/v1/okf/graph/:act_slug", get(handle_get_okf_graph))
         .route("/api/v1/okf/corpus-graph", get(handle_get_corpus_graph))
+        .route(
+            "/mcp",
+            post(handle_mcp_post)
+                .get(handle_mcp_get)
+                .delete(handle_mcp_delete),
+        )
+        .route(
+            "/api/v1/mcp",
+            post(handle_mcp_post)
+                .get(handle_mcp_get)
+                .delete(handle_mcp_delete),
+        )
         .layer(axum::middleware::from_fn_with_state(
             economy_state.clone(),
             meter_middleware,
@@ -95,12 +117,28 @@ pub fn create_router_with_economy(economy_state: EconomyState) -> Router {
         // Public Developer API Portal (End Product)
         .route("/", get(handle_api_portal))
         .route("/portal", get(handle_api_portal))
+        .route("/portal/keys", get(handle_api_portal))
+        .route("/portal/usage", get(handle_api_portal))
+        .route("/portal/plans", get(handle_api_portal))
+        .route("/portal/playground", get(handle_api_portal))
+        .route("/keys", get(handle_api_portal))
+        .route("/usage", get(handle_api_portal))
+        .route("/plans", get(handle_api_portal))
+        .route("/billing", get(handle_api_portal))
         .route("/playground", get(handle_api_portal))
         .route("/dashboard", get(handle_api_portal))
+        .route("/dashboard/keys", get(handle_api_portal))
+        .route("/dashboard/usage", get(handle_api_portal))
+        .route("/dashboard/plans", get(handle_api_portal))
+        .route("/dashboard/playground", get(handle_api_portal))
 
         // Internal Legislative Sync & Ingestion Board
         .route("/admin", get(handle_sync_board))
+        .route("/admin/dashboard", get(handle_sync_board))
+        .route("/admin/playground", get(handle_sync_board))
         .route("/sync", get(handle_sync_board))
+        .route("/sync/dashboard", get(handle_sync_board))
+        .route("/sync/playground", get(handle_sync_board))
 
         // Health & verification
         .route("/api/v1/health", get(handle_health))
@@ -418,7 +456,13 @@ async fn handle_search(
     Query(params): Query<SearchQueryParams>,
 ) -> impl IntoResponse {
     let limit = params.limit.unwrap_or(10);
-    let res = tools.search_statutes(&params.q, params.act_id.as_deref(), limit);
+    let res = tools.search_statutes(
+        &params.q,
+        params.act_id.as_deref(),
+        params.cognizable,
+        params.bailable,
+        limit,
+    );
     Json(res)
 }
 
@@ -1066,4 +1110,119 @@ async fn handle_get_corpus_graph(
         "links": links,
         "total_acts": nodes.iter().filter(|n| n["type"] == "act").count(),
     }))
+}
+
+/// Streamable HTTP MCP JSON-RPC 2.0 POST handler (`/mcp` and `/api/v1/mcp`).
+/// Accepts a single JSON-RPC request/notification or a JSON-RPC batch array.
+async fn handle_mcp_post(
+    State(tools): State<Arc<LegalMCPTools>>,
+    body: Bytes,
+) -> Response {
+    let payload: Value = match serde_json::from_slice(&body) {
+        Ok(val) => val,
+        Err(e) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(json!({
+                    "jsonrpc": "2.0",
+                    "id": null,
+                    "error": { "code": -32700, "message": format!("Parse error: {}", e) }
+                })),
+            )
+                .into_response();
+        }
+    };
+
+    let server = MCPServer::from_arc(tools);
+
+    match payload {
+        Value::Object(_) => match server.handle_message(&payload) {
+            Some(resp) => (StatusCode::OK, Json(resp)).into_response(),
+            None => StatusCode::ACCEPTED.into_response(),
+        },
+        Value::Array(items) => {
+            if items.is_empty() {
+                return (
+                    StatusCode::BAD_REQUEST,
+                    Json(json!({
+                        "jsonrpc": "2.0",
+                        "id": null,
+                        "error": { "code": -32600, "message": "Invalid Request: empty batch" }
+                    })),
+                )
+                    .into_response();
+            }
+
+            let responses: Vec<Value> = items
+                .iter()
+                .filter_map(|item| server.handle_message(item))
+                .collect();
+
+            if responses.is_empty() {
+                StatusCode::ACCEPTED.into_response()
+            } else {
+                (StatusCode::OK, Json(Value::Array(responses))).into_response()
+            }
+        }
+        _ => (
+            StatusCode::BAD_REQUEST,
+            Json(json!({
+                "jsonrpc": "2.0",
+                "id": null,
+                "error": { "code": -32600, "message": "Invalid Request" }
+            })),
+        )
+            .into_response(),
+    }
+}
+
+/// Streamable HTTP MCP GET handler: opens an SSE stream when `Accept: text/event-stream`
+/// is requested, or returns server discovery & tool catalog JSON otherwise.
+async fn handle_mcp_get(
+    State(tools): State<Arc<LegalMCPTools>>,
+    headers: HeaderMap,
+) -> Response {
+    let wants_sse = headers
+        .get(header::ACCEPT)
+        .and_then(|v| v.to_str().ok())
+        .map(|s| s.contains("text/event-stream"))
+        .unwrap_or(false);
+
+    if wants_sse {
+        let initial = stream::once(async {
+            Ok::<Event, Infallible>(Event::default().comment("mcp-indian-law stream ready"))
+        });
+        return Sse::new(initial)
+            .keep_alive(KeepAlive::new().interval(Duration::from_secs(15)).text("keep-alive"))
+            .into_response();
+    }
+
+    let server = MCPServer::from_arc(tools);
+    let tools_resp = server
+        .handle_message(&json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "tools/list",
+            "params": {}
+        }))
+        .unwrap_or_else(|| json!({}));
+
+    (
+        StatusCode::OK,
+        Json(json!({
+            "name": "mcp-indian-law",
+            "version": "0.1.0",
+            "protocolVersion": "2024-11-05",
+            "transport": "streamable-http",
+            "endpoints": ["/mcp", "/api/v1/mcp"],
+            "auth": "Authorization: Bearer <API_KEY> or X-API-Key: <API_KEY>",
+            "tools": tools_resp.get("result").and_then(|r| r.get("tools")).cloned().unwrap_or_else(|| json!([]))
+        })),
+    )
+        .into_response()
+}
+
+/// Streamable HTTP MCP DELETE handler for stateless session termination.
+async fn handle_mcp_delete() -> StatusCode {
+    StatusCode::NO_CONTENT
 }

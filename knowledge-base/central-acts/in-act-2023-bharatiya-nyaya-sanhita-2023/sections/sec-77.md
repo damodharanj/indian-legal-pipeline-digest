@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: true
+  compoundable: false
+  triable_by: Any Magistrate
 last_verified: 2026-11-28
 ---
 
@@ -24,12 +28,7 @@ punished on first conviction with imprisonment of either description for a term 
 than one year, but which may extend to three years, and shall also be liable to fine, and be punished on a
 second or subsequent conviction, with imprisonment of either description for a term which shall not be
 less than three years, but which may extend to seven years, and shall also be liable to fine.
-in a place which, in the circumstances, would reasonably be expected to provide privacy and where the
-victim’s genitals, posterior or breasts are exposed or covered only in underwear; or the victim is using a
-lavatory; or the victim is doing a sexual act that is not of a kind ordinarily done in public.
-dissemination to third persons and where such image or act is disseminated, such dissemination shall be
-considered an offence under this section.
 
 ## Explanations
-- **Explanation 1.—For the purposes of this section, “private act” includes an act of watching carried out**
-- **Explanation 2.—Where the victim consents to the capture of the images or any act, but not to their**
+- **Explanation 1.—For the purposes of this section, “private act” includes an act of watching carried out in a place which, in the circumstances, would reasonably be expected to provide privacy and where the victim’s genitals, posterior or breasts are exposed or covered only in underwear; or the victim is using a lavatory; or the victim is doing a sexual act that is not of a kind ordinarily done in public.**
+- **Explanation 2.—Where the victim consents to the capture of the images or any act, but not to their dissemination to third persons and where such image or act is disseminated, such dissemination shall be considered an offence under this section.**

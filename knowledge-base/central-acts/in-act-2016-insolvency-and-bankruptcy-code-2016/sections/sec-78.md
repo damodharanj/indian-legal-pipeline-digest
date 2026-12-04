@@ -19,8 +19,7 @@ last_verified: 2026-11-28
 
 —This Part shall apply to matters relating to fresh start, insolvency and bankruptcy
 of individuals and partnership firms where the amount of the default is not less than one thousand rupees:
-of higher value which shall not be more than one lakh rupees.
 
 ## Provisos
-> Provided that the Central Government may, by notification, specify the minimum amount of default
+> Provided that the Central Government may, by notification, specify the minimum amount of default of higher value which shall not be more than one lakh rupees.
 

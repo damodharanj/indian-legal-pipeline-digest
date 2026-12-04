@@ -24,5 +24,3 @@ its functions on such terms and conditions as may be specified by the regulation
 arbitral institutions on the basis of criteria relating to infrastructure, quality and calibre of arbitrators,
 performance and compliance of time limits for disposal of domestic or international commercial
 arbitrations, in such manner as may be specified by the regulations.
-1[43J. Norms for accreditation of arbitrators.—The qualifications, experience and norms for
-accreditation of arbitrators shall be such as may be specified by the regulations.]

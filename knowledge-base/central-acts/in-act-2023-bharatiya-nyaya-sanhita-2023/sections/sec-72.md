@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: false
+  bailable: true
 cross_references:
 - Section 64
 - Section 65
@@ -40,13 +42,10 @@ investigation; or
 (b) by, or with the authorisation in writing of, the victim; or
 (c) where the victim is dead or a child or of unsound mind, by, or with the authorisation in
 writing of, the next of kin of the victim:
-chairman or the secretary, by whatever name called, of any recognised welfare institution or organisation.
-means a social welfare institution or organisation recognised in this behalf by the Central Government or
-the State Government.
 
 ## Provisos
-> Provided that no such authorisation shall be given by the next of kin to anybody other than the
+> Provided that no such authorisation shall be given by the next of kin to anybody other than the chairman or the secretary, by whatever name called, of any recognised welfare institution or organisation.
 
 
 ## Explanations
-- **Explanation.—For the purposes of this sub-section, “recognised welfare institution or organisation”**
+- **Explanation.—For the purposes of this sub-section, “recognised welfare institution or organisation” means a social welfare institution or organisation recognised in this behalf by the Central Government or the State Government.**

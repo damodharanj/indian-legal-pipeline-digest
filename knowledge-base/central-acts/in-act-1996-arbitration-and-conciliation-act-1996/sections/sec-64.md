@@ -29,10 +29,7 @@ appointment of conciliators, and in particular,—
 individuals to act as conciliator; or
 (b) the parties may agree that the appointment of one or more conciliators be made directly by
 such an institution or person:
-person shall have regard to such considerations as are likely to secure the appointment of an independent
-and impartial conciliator and, with respect to a sole or third conciliator, shall take into account the
-advisability of appointing a conciliator of a nationality other than the nationalities of the parties.
 
 ## Provisos
-> Provided that in recommending or appointing individuals to act as conciliator, the institution or
+> Provided that in recommending or appointing individuals to act as conciliator, the institution or person shall have regard to such considerations as are likely to secure the appointment of an independent and impartial conciliator and, with respect to a sole or third conciliator, shall take into account the advisability of appointing a conciliator of a nationality other than the nationalities of the parties.
 

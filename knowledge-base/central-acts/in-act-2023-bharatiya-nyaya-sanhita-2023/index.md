@@ -1503,6 +1503,3 @@ BE it enacted by Parliament in the Seventy-fourth Year of the Republic of India 
 - [Section 356: Defamation](./sections/sec-356.md)
 - [Section 357: Breach of contract to attend on and supply wants of helpless person](./sections/sec-357.md)
 - [Section 358: Repeal and savings](./sections/sec-358.md)
-- [Section 2: The Commission suggested various enactments to the Government](./sections/sec-2.md)
-- [Section 6: The Notes on Clauses explains the various provisions of the Bill](./sections/sec-6.md)
-- [Section 7: The Bill seeks to achieve the above objectives](./sections/sec-7.md)

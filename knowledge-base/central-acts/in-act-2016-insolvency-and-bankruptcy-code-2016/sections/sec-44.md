@@ -43,24 +43,11 @@ corporate debtor, or on whom financial debts or operational debts are imposed by
 proved in the liquidation or the corporate insolvency resolution process for financial debts or
 operational debts which arose from, or were released or discharged wholly or in part by the giving of
 the preference:
-(a) affect any interest in property which was acquired from a person other than the corporate
-debtor or any interest derived from such interest and was acquired in good faith and for value;
-(b) require a person, who received a benefit from the preferential transaction in good faith and for
-value to pay a sum to the liquidator or the resolution professional.
-an interest in property from another person other than the corporate debtor, or who has received a benefit
-from the preference or such another person to whom the corporate debtor gave the preference,—
-(i) had sufficient information of the initiation or commencement of insolvency resolution process
-of the corporate debtor;
-(ii) is a related party,
-it shall be presumed that the interest was acquired or the benefit was received otherwise than in good faith
-unless the contrary is shown.
-information if a public announcement regarding the corporate insolvency resolution process has been
-made under section 13.
 
 ## Provisos
-> Provided that an order under this section shall not—
+> Provided that an order under this section shall not— (a) affect any interest in property which was acquired from a person other than the corporate debtor or any interest derived from such interest and was acquired in good faith and for value; (b) require a person, who received a benefit from the preferential transaction in good faith and for value to pay a sum to the liquidator or the resolution professional.
 
 
 ## Explanations
-- **Explanation I.—For the purpose of this section, it is clarified that where a person, who has acquired**
-- **Explanation II.—A person shall be deemed to have sufficient information or opportunity to avail such**
+- **Explanation I.—For the purpose of this section, it is clarified that where a person, who has acquired an interest in property from another person other than the corporate debtor, or who has received a benefit from the preference or such another person to whom the corporate debtor gave the preference,— (i) had sufficient information of the initiation or commencement of insolvency resolution process of the corporate debtor; (ii) is a related party, it shall be presumed that the interest was acquired or the benefit was received otherwise than in good faith unless the contrary is shown.**
+- **Explanation II.—A person shall be deemed to have sufficient information or opportunity to avail such information if a public announcement regarding the corporate insolvency resolution process has been made under section 13.**

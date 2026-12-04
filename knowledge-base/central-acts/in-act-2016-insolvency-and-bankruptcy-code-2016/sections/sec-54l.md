@@ -29,8 +29,6 @@ plan as approved by the committee of creditors under sub-section (4) or sub-sect
 be of section 54K, subject to the conditions provided therein, meets the requirements as referred to in
 sub-section (2) of section 30, it shall, within thirty days of the receipt of such resolution plan, by order,
 approve the resolution plan:
-plan under this sub-section, satisfy itself that the resolution plan has provisions for its effective
-implementation.
 (2) The order of approval under sub-section (1) shall have such effect as provided under sub-sections
 (1), (3) and (4) of section 31, which shall, mutatis mutandis apply, to the proceedings under this Chapter.
 (3) Where the Adjudicating Authority is satisfied that the resolution plan does not conform to the
@@ -50,5 +48,5 @@ sub-section (1) of section 33; and
 as part of the liquidation costs for the purposes of liquidation of the corporate debtor.
 
 ## Provisos
-> Provided that the Adjudicating Authority shall, before passing an order for approval of a resolution
+> Provided that the Adjudicating Authority shall, before passing an order for approval of a resolution plan under this sub-section, satisfy itself that the resolution plan has provisions for its effective implementation.
 

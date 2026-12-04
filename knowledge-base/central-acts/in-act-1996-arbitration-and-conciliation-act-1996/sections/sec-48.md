@@ -10,7 +10,7 @@ temporal:
   enacted_date: 1996-01-01
   status: in_force
 jurisdiction: IN
-normative_type: Permission
+normative_type: Prohibition
 classification: {}
 cross_references:
 - Section 44
@@ -33,13 +33,6 @@ of the arbitrator or of the arbitral proceedings or was otherwise unable to pres
 (c) the award deals with a difference not contemplated by or not falling within the terms of the
 submission to arbitration, or it contains decisions on matters beyond the scope of the submission to
 arbitration:
-so submitted, that part of the award which contains decisions on matters submitted to arbitration may
-be enforced; or
-(d) the composition of the arbitral authority or the arbitral procedure was not in accordance with
-the agreement of the parties, or, failing such agreement, was not in accordance with the law of the
-country where the arbitration took place; or
-(e) the award has not yet become binding on the parties, or has been set aside or suspended by a
-competent authority of the country in which, or under the law of which, that award was made.
 (2) Enforcement of an arbitral award may also be refused if the Court finds that—
 (a) the subject-matter of the difference is not capable of settlement by arbitration under the
 law of India; or
@@ -50,7 +43,16 @@ public policy of India, only if,—
 section 75 or section 81; or
 (ii) it is in contravention with the fundamental policy of Indian law; or
 (iii) it is in conflict with the most basic notions of morality or justice.
+1. Subs. by Act 3 of 2016, s. 21, for the Explanation (w.e.f. 23-10-2015).
+2. Subs. by s. 22, ibid., for the Explanation (w.e.f. 23-10-2015).
+(3) If an application for the setting aside or suspension of the award has been made to a competent
+authority referred to in clause (e) of sub-section (1) the Court may, if it considers it proper, adjourn the
+decision on the enforcement of the award and may also, on the application of the party claiming
+enforcement of the award, order the other party to give suitable security.
 
 ## Provisos
-> Provided that, if the decisions on matters submitted to arbitration can be separated from those not
+> Provided that, if the decisions on matters submitted to arbitration can be separated from those not so submitted, that part of the award which contains decisions on matters submitted to arbitration may be enforced; or (d) the composition of the arbitral authority or the arbitral procedure was not in accordance with the agreement of the parties, or, failing such agreement, was not in accordance with the law of the country where the arbitration took place; or (e) the award has not yet become binding on the parties, or has been set aside or suspended by a competent authority of the country in which, or under the law of which, that award was made.
 
+
+## Explanations
+- **Explanation 2.—For the avoidance of doubt, the test as to whether there is a contravention with the fundamental policy of Indian law shall not entail a review on the merits of the dispute.]**

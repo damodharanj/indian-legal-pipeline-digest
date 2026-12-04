@@ -31,15 +31,12 @@ committed beyond India in the same manner as if such act had been committed with
 (b) any person on any ship or aircraft registered in India wherever it may be;
 (c) any person in any place without and beyond India committing offence targeting a computer
 resource located in India.
-if committed in India, would be punishable under this Sanhita.
-A, who is a citizen of India, commits a murder in any place without and beyond India.
-He can be tried and convicted of murder in any place in India in which he may be found.
 (6) Nothing in this Sanhita shall affect the provisions of any Act for punishing mutiny and desertion
 of officers, soldiers, sailors or airmen in the service of the Government of India or the provisions of any
 special or local law.
 
 ## Explanations
-- **Explanation.—In this section, the word “offence” includes every act committed outside India which,**
+- **Explanation.—In this section, the word “offence” includes every act committed outside India which, if committed in India, would be punishable under this Sanhita.**
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A, who is a citizen of India, commits a murder in any place without and beyond India. He can be tried and convicted of murder in any place in India in which he may be found.*

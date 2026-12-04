@@ -28,8 +28,6 @@ under the Companies Act 2013 (18 of 2013), any person aggrieved by the order of 
 Authority under this part may prefer an appeal to the National Company Law Appellate Tribunal.
 (2) Every appeal under sub-section (1) shall be filed within thirty days before the National Company
 Law Appellate Tribunal:
-expiry of the said period of thirty days if it is satisfied that there was sufficient cause for not filing the
-appeal but such period shall not exceed fifteen days.
 (3) An appeal against an order approving a resolution plan under section 31 may be filed on the
 following grounds, namely:—
 (i) the approved resolution plan is in contravention of the provisions of any law for the time being
@@ -47,7 +45,8 @@ relation to such a liquidation order.
 (5) An appeal against an order for initiation of corporate insolvency resolution process passed under
 sub-section (2) of section 54-O, may be filed on grounds of material irregularity or fraud committed in
 relation to such an order.]
+1. Subs. by Act 26 of 2021, s. 9, for sub-section (4) (w.e.f. 4-4-2021).
 
 ## Provisos
-> Provided that the National Company Law Appellate Tribunal may allow an appeal to be filed after the
+> Provided that the National Company Law Appellate Tribunal may allow an appeal to be filed after the expiry of the said period of thirty days if it is satisfied that there was sufficient cause for not filing the appeal but such period shall not exceed fifteen days.
 

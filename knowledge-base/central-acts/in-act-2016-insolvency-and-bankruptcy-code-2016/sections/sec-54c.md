@@ -41,11 +41,9 @@ relating to such period as may be specified.
 application, by an order,—
 (a) admit the application, if it is complete; or
 (b) reject the application, if it is incomplete:
-applicant to rectify the defect in the application within seven days from the date of receipt of such notice
-from the Adjudicating Authority.
 (5) The pre-packaged insolvency resolution process shall commence from the date of admission of
 the application under clause (a) of sub-section (4).
 
 ## Provisos
-> Provided that the Adjudicating Authority shall, before rejecting an application, give notice to the
+> Provided that the Adjudicating Authority shall, before rejecting an application, give notice to the applicant to rectify the defect in the application within seven days from the date of receipt of such notice from the Adjudicating Authority.
 

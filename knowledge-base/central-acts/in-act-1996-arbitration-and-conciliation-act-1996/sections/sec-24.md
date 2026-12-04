@@ -20,11 +20,6 @@ last_verified: 2026-11-28
 —(1) Unless otherwise agreed by the parties, the arbitral
 tribunal shall decide whether to hold oral hearings for the presentation of evidence or for oral argument,
 or whether the proceedings shall be conducted on the basis of documents and other materials:
-on a request by a party, unless the parties have agreed that no oral hearing shall be held:
-2[Provided further that the arbitral tribunal shall, as far as possible, hold oral hearings for the
-presentation of evidence or for oral argument on day-to-day basis, and not grant any adjournments unless
-sufficient cause is made out, and may impose costs including exemplary costs on the party seeking
-adjournment without any sufficient cause.]
 (2) The parties shall be given sufficient advance notice of any hearing and of any meeting of the
 arbitral tribunal for the purposes of inspection of documents, goods or other property.
 (3) All statements, documents or other information supplied to, or applications made to the arbitral
@@ -33,5 +28,5 @@ document on which the arbitral tribunal may rely in making its decision shall be
 parties.
 
 ## Provisos
-> Provided that the arbitral tribunal shall hold oral hearings, at an appropriate stage of the proceedings,
+> Provided that the arbitral tribunal shall hold oral hearings, at an appropriate stage of the proceedings, on a request by a party, unless the parties have agreed that no oral hearing shall be held: 2[Provided further that the arbitral tribunal shall, as far as possible, hold oral hearings for the presentation of evidence or for oral argument on day-to-day basis, and not grant any adjournments unless sufficient cause is made out, and may impose costs including exemplary costs on the party seeking adjournment without any sufficient cause.]
 

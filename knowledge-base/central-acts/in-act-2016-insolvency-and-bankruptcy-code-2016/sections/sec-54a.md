@@ -17,6 +17,7 @@ cross_references:
 - Section 4
 - Section 33
 - Section 29A
+- Section 54K
 last_verified: 2026-11-28
 ---
 
@@ -41,17 +42,20 @@ professional to be appointed as resolution professional for conducting the pre-p
 resolution process of the corporate debtor, and the financial creditors of the corporate debtor, not
 being its related parties, representing not less than sixty-six per cent. in value of the financial debt due
 to such creditors, have approved such proposal in such form as may be specified:
-parties, the proposal and approval under this clause shall be provided by such persons as may be
-specified;
-(f) the majority of the directors or partners of the corporate debtor, as the case may be, have made
-a declaration, in such form as may be specified, stating, inter alia, that—
-(i) the corporate debtor shall file an application for initiating pre-packaged insolvency
-resolution process within a definite time period not exceeding ninety days;
-(ii) the pre-packaged insolvency resolution process is not being initiated to defraud any
-person; and
-(iii) the name of the insolvency professional proposed and approved to be appointed as
-resolution professional under clause (e);
+(3) The corporate debtor shall obtain an approval from its financial creditors, not being its related
+parties, representing not less than sixty-six per cent. in value of the financial debt due to such creditors,
+for the filing of an application for initiating pre-packaged insolvency resolution process, in such form as
+may be specified:
+(4) Prior to seeking approval from financial creditors under sub-section (3), the corporate debtor shall
+provide such financial creditors with—
+(a) the declaration referred to in clause (f) of sub-section (2);
+(b) the special resolution or resolution referred to in clause (g) of sub-section (2);
+(c) a base resolution plan which conforms to the requirements referred to in section 54K, and
+such other conditions as may be specified; and
+(d) such other information and documents as may be specified.
 
 ## Provisos
-> Provided that where a corporate debtor does not have any financial creditors, not being its related
+> Provided that where a corporate debtor does not have any financial creditors, not being its related parties, the proposal and approval under this clause shall be provided by such persons as may be specified; (f) the majority of the directors or partners of the corporate debtor, as the case may be, have made a declaration, in such form as may be specified, stating, inter alia, that— (i) the corporate debtor shall file an application for initiating pre-packaged insolvency resolution process within a definite time period not exceeding ninety days; (ii) the pre-packaged insolvency resolution process is not being initiated to defraud any person; and (iii) the name of the insolvency professional proposed and approved to be appointed as resolution professional under clause (e); 1. Ins. by Act 26 of 2021, s. 8 (w.e.f. 4-4-2021). (g) the members of the corporate debtor have passed a special resolution, or at least three-fourth of the total number of partners, as the case may be, of the corporate debtor have passed a resolution, approving the filing of an application for initiating pre-packaged insolvency resolution process.
+
+> Provided that where a corporate debtor does not have any financial creditors, not being its related parties, the approval under this sub-section shall be provided by such persons as may be specified.
 

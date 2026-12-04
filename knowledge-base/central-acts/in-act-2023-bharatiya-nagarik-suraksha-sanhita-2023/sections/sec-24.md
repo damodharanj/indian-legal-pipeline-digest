@@ -21,13 +21,9 @@ last_verified: 2026-11-28
 
 —(1) The Court of a Magistrate may award such
 term of imprisonment in default of payment of fine as is authorised by law:
-(a) is not in excess of the powers of the Magistrate under section 23;
-(b) shall not, where imprisonment has been awarded as part of the substantive sentence, exceed
-one-fourth of the term of imprisonment which the Magistrate is competent to inflict as punishment for
-the offence otherwise than as imprisonment in default of payment of the fine.
 (2) The imprisonment awarded under this section may be in addition to a substantive sentence of
 imprisonment for the maximum term awardable by the Magistrate under section 23.
 
 ## Provisos
-> Provided that the term—
+> Provided that the term— (a) is not in excess of the powers of the Magistrate under section 23; (b) shall not, where imprisonment has been awarded as part of the substantive sentence, exceed one-fourth of the term of imprisonment which the Magistrate is competent to inflict as punishment for the offence otherwise than as imprisonment in default of payment of the fine.
 

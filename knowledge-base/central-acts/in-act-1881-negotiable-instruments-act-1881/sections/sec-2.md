@@ -3,27 +3,20 @@ type: section
 id: in-act-1881-negotiable-instruments-act-1881-sec-2
 act_id: IN-ACT-1881-negotiable-instruments-act-1881
 act_title: The Negotiable Instruments Act, 1881
-chapter: CHAPTER XVI
+chapter: CHAPTER II
 section_number: '2'
-title: Ins
+title: The words “except the State of Jammu and Kashmir”, which were subs
 temporal:
   enacted_date: 1881-01-01
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Procedural
 classification: {}
-cross_references:
-- Section 421
-- Section 138
-- Section 357
 last_verified: 2026-11-28
 ---
 
-# Section 2: Ins
+# Section 2: The words “except the State of Jammu and Kashmir”, which were subs
 
-by Act 20 of 2018, s. 2 (w.e.f. 1-9-2018).
-(5) The interim compensation payable under this section may be recovered as if it were a fine under
-section 421 of the Code of Criminal Procedure, 1973 (2 of 1974).
-(6) The amount of fine imposed under section 138 or the amount of compensation awarded under
-section 357 of the Code of Criminal Procedure, 1973 (2 of 1974), shall be reduced by the amount paid or
-recovered as interim compensation under this section.]
+by Act 3 of 1951, for “except Part B States”, omitted
+by Act 62 of 1956, s. 2 and the Sch.
+3. Rep. by the Indian Paper Currency Act, 1923 (10 of 1923). See now the Reserve Bank of India Act, 1934 (2 of 1934), s. 31.

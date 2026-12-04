@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -22,20 +24,9 @@ does any act under such circumstances, that if he thereby caused death he would 
 homicide, and does by such act cause the death of a quick unborn child, shall be punished with
 imprisonment of either description for a term which may extend to ten years, and shall also be liable to
 fine.
-A, knowing that he is likely to cause the death of a pregnant woman, does an act which, if it caused
-the death of the woman, would amount to culpable homicide. The woman is injured, but does not die; but
-the death of an unborn quick child with which she is pregnant is thereby caused. A is guilty of the offence
-defined in this section.
-Of offences against child
-93. Exposure and abandonment of child under twelve years of age, by parent or person having
-care of it.—Whoever being the father or mother of a child under the age of twelve years, or having the
-care of such child, shall expose or leave such child in any place with the intention of wholly abandoning
-such child, shall be punished with imprisonment of either description for a term which may extend to
-seven years, or with fine, or with both.
-homicide, as the case may be, if the child die in consequence of the exposure.
 
 ## Explanations
-- **Explanation.—This section is not intended to prevent the trial of the offender for murder or culpable**
+- **Explanation.—This section is not intended to prevent the trial of the offender for murder or culpable homicide, as the case may be, if the child die in consequence of the exposure.**
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A, knowing that he is likely to cause the death of a pregnant woman, does an act which, if it caused the death of the woman, would amount to culpable homicide. The woman is injured, but does not die; but the death of an unborn quick child with which she is pregnant is thereby caused. A is guilty of the offence defined in this section. Of offences against child 93. Exposure and abandonment of child under twelve years of age, by parent or person having care of it.—Whoever being the father or mother of a child under the age of twelve years, or having the care of such child, shall expose or leave such child in any place with the intention of wholly abandoning such child, shall be punished with imprisonment of either description for a term which may extend to seven years, or with fine, or with both.*

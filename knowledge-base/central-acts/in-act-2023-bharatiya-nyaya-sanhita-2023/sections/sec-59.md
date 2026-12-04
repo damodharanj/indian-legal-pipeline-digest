@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -31,11 +33,6 @@ description for a term which may extend to ten years; or
 (c) if the offence be not committed, shall be punished with imprisonment of any description
 provided for the offence for a term which may extend to one-fourth part of the longest term of such
 imprisonment or with such fine as is provided for the offence, or with both.
-A, an officer of police, being legally bound to give information of all designs to commit robbery
-which may come to his knowledge, and knowing that B designs to commit robbery, omits to give such
-information, with intent to so facilitate the commission of that offence.
-Here A has by an illegal omission concealed the existence of B’s design, and is liable to punishment
-according to the provision of this section.
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A, an officer of police, being legally bound to give information of all designs to commit robbery which may come to his knowledge, and knowing that B designs to commit robbery, omits to give such information, with intent to so facilitate the commission of that offence. Here A has by an illegal omission concealed the existence of B’s design, and is liable to punishment according to the provision of this section.*

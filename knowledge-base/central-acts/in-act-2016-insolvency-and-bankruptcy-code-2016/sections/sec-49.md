@@ -29,13 +29,7 @@ the Adjudicating Authority shall make an order—
 (i) restoring the position as it existed before such transaction as if the transaction had not been
 entered into; and
 (ii) protecting the interests of persons who are victims of such transactions:
-(a) shall not affect any interest in property which was acquired from a person other than the
-corporate debtor and was acquired in good faith, for value and without notice of the relevant
-circumstances, or affect any interest deriving from such an interest, and
-(b) shall not require a person who received a benefit from the transaction in good faith, for value
-and without notice of the relevant circumstances to pay any sum unless he was a party to the
-transaction.
 
 ## Provisos
-> Provided that an order under this section—
+> Provided that an order under this section— (a) shall not affect any interest in property which was acquired from a person other than the corporate debtor and was acquired in good faith, for value and without notice of the relevant circumstances, or affect any interest deriving from such an interest, and (b) shall not require a person who received a benefit from the transaction in good faith, for value and without notice of the relevant circumstances to pay any sum unless he was a party to the transaction.
 

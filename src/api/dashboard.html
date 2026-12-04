@@ -824,6 +824,7 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
+      text-decoration: none;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -1131,17 +1132,17 @@
         </div>
       </div>
       <div class="view-switcher">
-        <button class="view-tab-btn active" id="tab-btn-dashboard" onclick="switchMainView('dashboard')">
+        <a href="/admin" class="view-tab-btn active" id="tab-btn-dashboard" onclick="return navigateMainView(event, 'dashboard')">
           <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
           Sync Ledger
-        </button>
-        <button class="view-tab-btn" id="tab-btn-playground" onclick="switchMainView('playground')">
+        </a>
+        <a href="/admin/playground" class="view-tab-btn" id="tab-btn-playground" onclick="return navigateMainView(event, 'playground')">
           <span style="color:#38bdf8;">⚡</span> OKF API Playground
           <span class="badge" style="background:rgba(56,189,248,0.2);color:#38bdf8;border:1px solid rgba(56,189,248,0.3);font-size:0.65rem;padding:0.1rem 0.35rem;">29,844 Secs</span>
-        </button>
-        <button class="view-tab-btn" id="tab-btn-economy" onclick="switchMainView('economy')">
+        </a>
+        <a href="/" class="view-tab-btn" id="tab-btn-economy" onclick="return navigateMainView(event, 'economy')">
           <span style="color:#10b981;">🔑</span> API Economy &amp; Billing
-        </button>
+        </a>
       </div>
       <div class="header-actions">
         <div id="clerk-auth-box" style="display:flex;align-items:center;gap:0.5rem;"></div>
@@ -1603,6 +1604,12 @@
               <td style="padding: 0.5rem 0.6rem;">Streams official English bare act PDF directly with byte-range support</td>
               <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">filename / act_uuid</td>
               <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">stream_pdf</td>
+            </tr>
+            <tr style="border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <td style="padding: 0.5rem 0.6rem; color: #34d399;">POST /mcp (or /api/v1/mcp)</td>
+              <td style="padding: 0.5rem 0.6rem;">Streamable HTTP MCP JSON-RPC 2.0 endpoint for AI agents</td>
+              <td style="padding: 0.5rem 0.6rem; color: #93c5fd;">jsonrpc, method, params</td>
+              <td style="padding: 0.5rem 0.6rem; color: #a5b4fc;">initialize, tools/list, tools/call</td>
             </tr>
           </tbody>
         </table>
@@ -3098,7 +3105,38 @@
     }
 
     // ─── Main View Switcher ────────────────────────────────────────────────
-    function switchMainView(view) {
+    function getAppMode() {
+      return window.__APP_MODE__ || (window.location.pathname.startsWith('/admin') || window.location.pathname.startsWith('/sync') ? 'sync' : 'api');
+    }
+
+    function resolveMainViewFromLocation() {
+      const path = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (path.endsWith('/playground') || hash === 'playground') return 'playground';
+      if (getAppMode() === 'sync') return 'dashboard';
+      if (path.endsWith('/economy') || hash === 'economy') return 'economy';
+      return 'economy';
+    }
+
+    function routeForMainView(view) {
+      const mode = getAppMode();
+      if (mode === 'sync') {
+        const base = window.location.pathname.startsWith('/sync') ? '/sync' : '/admin';
+        return view === 'playground' ? `${base}/playground` : base;
+      }
+      return view === 'playground' ? '/playground' : '/';
+    }
+
+    function navigateMainView(event, view) {
+      if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) {
+        return true;
+      }
+      if (event) event.preventDefault();
+      switchMainView(view);
+      return false;
+    }
+
+    function switchMainView(view, updateHistory = true) {
       const viewDash = document.getElementById('view-dashboard');
       const viewPlay = document.getElementById('view-playground');
       const viewEco = document.getElementById('view-economy');
@@ -3113,10 +3151,16 @@
       btnPlay.classList.remove('active');
       if (btnEco) btnEco.classList.remove('active');
 
+      if (updateHistory) {
+        const nextPath = routeForMainView(view);
+        if (window.location.pathname !== nextPath || window.location.hash) {
+          history.pushState({ view }, '', nextPath);
+        }
+      }
+
       if (view === 'playground') {
         viewPlay.style.display = 'block';
         btnPlay.classList.add('active');
-        history.replaceState(null, '', '#playground');
         if (!window.playgroundInitialized) {
           initPlayground();
           window.playgroundInitialized = true;
@@ -3124,12 +3168,10 @@
       } else if (view === 'economy' && viewEco) {
         viewEco.style.display = 'block';
         btnEco.classList.add('active');
-        history.replaceState(null, '', '#economy');
         loadEconomyKeys();
       } else {
         viewDash.style.display = 'block';
         btnDash.classList.add('active');
-        history.replaceState(null, '', '#dashboard');
       }
     }
 
@@ -3523,11 +3565,6 @@
       }
     });
 
-    // Check URL hash/path on initial load
-    if (window.location.hash === '#playground' || window.location.pathname.includes('/playground')) {
-      switchMainView('playground');
-    }
-
     // ─── Live Verification Modal Controller ────────────────────────────────
     function openVerificationModal() {
       document.getElementById('verification-modal').classList.add('open');
@@ -3803,20 +3840,23 @@
 
     // Initial Load — Separate Public API Portal ('api') vs Internal Sync Board ('sync')
     (function bootstrapAppMode() {
-      const mode = window.__APP_MODE__ || (window.location.pathname.startsWith('/admin') || window.location.pathname.startsWith('/sync') ? 'sync' : 'api');
+      const mode = getAppMode();
       const btnDash = document.getElementById('tab-btn-dashboard');
       const btnPlay = document.getElementById('tab-btn-playground');
       const btnEco = document.getElementById('tab-btn-economy');
       const syncBtns = ['btn-sync', 'btn-batch', 'btn-compile-okf', 'btn-corpus-graph'];
 
       if (mode === 'sync') {
+        const base = window.location.pathname.startsWith('/sync') ? '/sync' : '/admin';
+        if (btnDash) btnDash.setAttribute('href', base);
+        if (btnPlay) btnPlay.setAttribute('href', `${base}/playground`);
         document.title = 'Internal Sync Board · India Code Ingestion';
         document.getElementById('app-brand-title').textContent = 'India Code Legislative Sync Board';
         document.getElementById('app-brand-sub').textContent = 'Internal Ingestion & Compilation Console';
         if (btnEco) btnEco.style.display = 'none';
         const authBox = document.getElementById('clerk-auth-box');
         if (authBox) authBox.innerHTML = '<a href="/" class="btn btn-sm" style="border-color:rgba(16,185,129,0.4);color:#6ee7b7;">API Portal ↗</a>';
-        switchMainView('dashboard');
+        switchMainView(resolveMainViewFromLocation(), false);
         loadSummary();
         loadActs();
       } else {
@@ -3827,12 +3867,15 @@
           if (el) el.style.display = 'none';
         });
         initEconomyAndClerk();
-        if (window.location.pathname === '/playground' || window.location.hash === '#playground') {
-          switchMainView('playground');
-        } else {
-          switchMainView('economy');
-        }
+        switchMainView(resolveMainViewFromLocation(), false);
       }
+
+      window.addEventListener('popstate', () => {
+        switchMainView(resolveMainViewFromLocation(), false);
+      });
+      window.addEventListener('hashchange', () => {
+        switchMainView(resolveMainViewFromLocation(), false);
+      });
     })();
   </script>
 </body>

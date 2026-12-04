@@ -25,15 +25,9 @@ to,—
 evidence of a witness who says he perceived it by that sense or in that manner;
 (iv) an opinion or to the grounds on which that opinion is held, it must be the evidence of the
 person who holds that opinion on those grounds:
-grounds on which such opinions are held, may be proved by the production of such treatises if the author
-is dead or cannot be found, or has become incapable of giving evidence, or cannot be called as a witness
-without an amount of delay or expense which the Court regards as unreasonable:
-than a document, the Court may, if it thinks fit, require the production of such material thing for its
-inspection.
-OF DOCUMENTARY EVIDENCE
 
 ## Provisos
-> Provided that the opinions of experts expressed in any treatise commonly offered for sale, and the
+> Provided that the opinions of experts expressed in any treatise commonly offered for sale, and the grounds on which such opinions are held, may be proved by the production of such treatises if the author is dead or cannot be found, or has become incapable of giving evidence, or cannot be called as a witness without an amount of delay or expense which the Court regards as unreasonable:
 
-> Provided further that, if oral evidence refers to the existence or condition of any material thing other
+> Provided further that, if oral evidence refers to the existence or condition of any material thing other than a document, the Court may, if it thinks fit, require the production of such material thing for its inspection. OF DOCUMENTARY EVIDENCE
 

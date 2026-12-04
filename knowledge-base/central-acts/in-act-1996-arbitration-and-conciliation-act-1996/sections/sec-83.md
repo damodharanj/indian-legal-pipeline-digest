@@ -21,10 +21,9 @@ last_verified: 2026-11-28
 the Central Government may, by order published in the Official Gazette, make such provisions, not
 inconsistent with the provisions of this Act as appear to it to be necessary or expedient for removing the
 difficulty:
-commencement of this Act.
 (2) Every order made under this section shall, as soon as may be after it is made, be laid before each
 Houses of Parliament.
 
 ## Provisos
-> Provided that no such order shall made be after the expiry of a period of two years from the date of
+> Provided that no such order shall made be after the expiry of a period of two years from the date of commencement of this Act.
 

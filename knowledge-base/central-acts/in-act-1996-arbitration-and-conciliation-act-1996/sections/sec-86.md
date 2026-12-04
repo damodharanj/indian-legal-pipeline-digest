@@ -34,3 +34,4 @@ Arbitration and Conciliation (Amendment) Act, 2015 (3 of 2016);
 (b) apply only to arbitral proceedings commenced on or after the commencement of the Arbitration
 and Conciliation (Amendment) Act, 2015 (3 of 2016) and to court proceedings arising out of or in
 relation to such arbitral proceedings.]
+1. Ins. by Act 33 of 2019, s. 13 (r.w.e.f. 30-8-2019).

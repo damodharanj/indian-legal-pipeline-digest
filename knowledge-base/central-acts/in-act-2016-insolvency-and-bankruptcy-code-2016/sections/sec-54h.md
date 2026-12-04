@@ -35,17 +35,13 @@ as may be prescribed.
 54-I. Committee of creditors.—(1) The resolution professional shall, within seven days of the
 pre-packaged insolvency commencement date, constitute a committee of creditors, based on the list of
 claims confirmed under clause (a) of sub-section (2) of section 54F:
-updated list of claims, in such manner as may be specified, and any such alteration shall not affect the
-validity of any past decision of the committee of creditors.
 (2) The first meeting of the committee of creditors shall be held within seven days of the constitution
 of the committee of creditors.
 (3) The provisions of section 21, except sub-section (1) thereof, shall, mutatis mutandis apply, in
 relation to the committee of creditors under this Chapter:
-sub-sections (9) and (10) of section 21, shall be construed as references to “corporate debtor or the
-resolution professional”.
 
 ## Provisos
-> Provided that the composition of the committee of creditors shall be altered on the basis of the
+> Provided that the composition of the committee of creditors shall be altered on the basis of the updated list of claims, in such manner as may be specified, and any such alteration shall not affect the validity of any past decision of the committee of creditors.
 
-> Provided that for the purposes of this sub-section, references to “resolution professional” under
+> Provided that for the purposes of this sub-section, references to “resolution professional” under sub-sections (9) and (10) of section 21, shall be construed as references to “corporate debtor or the resolution professional”.
 

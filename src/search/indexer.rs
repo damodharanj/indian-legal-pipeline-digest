@@ -14,12 +14,19 @@ pub struct SearchResult {
     pub section_number: String,
     pub title: String,
     pub normative_type: String,
-    pub cognizable: bool,
-    pub bailable: bool,
+    pub cognizable: Option<bool>,
+    pub bailable: Option<bool>,
     pub file_path: String,
     pub snippet: String,
     pub score: f64,
     pub match_type: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ActSummary {
+    pub act_id: String,
+    pub act_title: String,
+    pub section_count: usize,
 }
 
 pub struct LegalSearchEngine {
@@ -68,8 +75,8 @@ impl LegalSearchEngine {
                 section_number TEXT NOT NULL,
                 title TEXT NOT NULL,
                 normative_type TEXT NOT NULL,
-                cognizable INTEGER NOT NULL DEFAULT 0,
-                bailable INTEGER NOT NULL DEFAULT 0,
+                cognizable INTEGER,
+                bailable INTEGER,
                 file_path TEXT NOT NULL
             );
 
@@ -93,8 +100,18 @@ impl LegalSearchEngine {
         let mut conn = self.get_connection()?;
         let tx = conn.transaction()?;
 
-        let cognizable = doc.metadata.classification.as_ref().and_then(|c| c.cognizable).unwrap_or(false);
-        let bailable = doc.metadata.classification.as_ref().and_then(|c| c.bailable).unwrap_or(false);
+        let cognizable: Option<i32> = doc
+            .metadata
+            .classification
+            .as_ref()
+            .and_then(|c| c.cognizable)
+            .map(|b| if b { 1 } else { 0 });
+        let bailable: Option<i32> = doc
+            .metadata
+            .classification
+            .as_ref()
+            .and_then(|c| c.bailable)
+            .map(|b| if b { 1 } else { 0 });
         let normative_type = format!("{:?}", doc.metadata.normative_type);
 
         tx.execute(
@@ -112,8 +129,8 @@ impl LegalSearchEngine {
                 doc.metadata.section_number,
                 doc.metadata.title,
                 normative_type,
-                if cognizable { 1 } else { 0 },
-                if bailable { 1 } else { 0 },
+                cognizable,
+                bailable,
                 file_path,
             ],
         )?;
@@ -151,19 +168,40 @@ impl LegalSearchEngine {
         bailable_filter: Option<bool>,
         limit: usize,
     ) -> rusqlite::Result<Vec<SearchResult>> {
-        // 1. Direct Citation Routing (Exact O(1) match)
+        // 1. Direct Citation Routing (Exact O(1) match + concordance fallback)
         if let Some(citation) = self.resolver.resolve(query) {
+            let mut direct_hits = Vec::new();
             if let Ok(Some(res)) = self.get_by_id(&citation.canonical_id) {
-                return Ok(vec![res]);
+                direct_hits.push(res);
+            } else {
+                let corpus_act_id = self.resolver.resolve_corpus_act_id(&citation.act_id);
+                if let Ok(Some(res)) = self.get_by_act_and_section(&corpus_act_id, &citation.section_number) {
+                    direct_hits.push(res);
+                }
+            }
+            for succ in &citation.successor_citations {
+                let succ_corpus_act = self.resolver.resolve_corpus_act_id(&succ.act_id);
+                if let Ok(Some(res)) = self.get_by_act_and_section(&succ_corpus_act, &succ.section_number) {
+                    if !direct_hits.iter().any(|h| h.id == res.id) {
+                        direct_hits.push(res);
+                    }
+                }
+            }
+            if !direct_hits.is_empty() {
+                return Ok(direct_hits);
             }
         }
 
-        // 2. Legal Synonym Expansion
-        let expanded = self.expander.expand_query(query);
-        let sanitized = sanitize_fts5_query(&expanded);
+        // 2. Legal Synonym Expansion + Safe FTS5 Sanitization
+        let base_fts = sanitize_fts5_query(query);
+        let extra_terms = self.expander.expand_terms(query);
+        let fts_query = if extra_terms.is_empty() {
+            base_fts
+        } else {
+            format!("({}) OR ({})", base_fts, extra_terms.join(" OR "))
+        };
 
         let conn = self.get_connection()?;
-        
         let mut sql = String::from(
             r#"
             SELECT 
@@ -177,27 +215,30 @@ impl LegalSearchEngine {
             "#,
         );
 
-        if act_id_filter.is_some() {
-            sql.push_str(" AND s.act_id = ?2");
+        let mut bind_params: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(fts_query)];
+        let mut idx = 2;
+
+        if let Some(act) = act_id_filter {
+            sql.push_str(&format!(" AND s.act_id = ?{}", idx));
+            bind_params.push(Box::new(act.to_string()));
+            idx += 1;
         }
-        if cognizable_filter.is_some() {
-            sql.push_str(" AND s.cognizable = ?3");
+        if let Some(cog) = cognizable_filter {
+            sql.push_str(&format!(" AND s.cognizable = ?{}", idx));
+            bind_params.push(Box::new(if cog { 1i32 } else { 0i32 }));
+            idx += 1;
         }
-        if bailable_filter.is_some() {
-            sql.push_str(" AND s.bailable = ?4");
+        if let Some(bail) = bailable_filter {
+            sql.push_str(&format!(" AND s.bailable = ?{}", idx));
+            bind_params.push(Box::new(if bail { 1i32 } else { 0i32 }));
         }
 
         sql.push_str(" ORDER BY rank LIMIT ");
         sql.push_str(&limit.to_string());
 
         let mut stmt = conn.prepare(&sql)?;
-
-        // Execute dynamic statement
-        let mut rows = if let Some(act) = act_id_filter {
-            stmt.query(params![sanitized, act])?
-        } else {
-            stmt.query(params![sanitized])?
-        };
+        let param_refs: Vec<&dyn rusqlite::ToSql> = bind_params.iter().map(|b| b.as_ref()).collect();
+        let mut rows = stmt.query(param_refs.as_slice())?;
 
         let mut results = Vec::new();
         while let Some(row) = rows.next()? {
@@ -210,8 +251,8 @@ impl LegalSearchEngine {
                 section_number: row.get(4)?,
                 title: row.get(5)?,
                 normative_type: row.get(6)?,
-                cognizable: row.get::<_, i32>(7)? == 1,
-                bailable: row.get::<_, i32>(8)? == 1,
+                cognizable: row.get::<_, Option<i32>>(7)?.map(|v| v == 1),
+                bailable: row.get::<_, Option<i32>>(8)?.map(|v| v == 1),
                 file_path: row.get(9)?,
                 snippet: row.get::<_, Option<String>>(10)?.unwrap_or_default(),
                 score: (-(rank * 100.0).round()) / 100.0,
@@ -244,8 +285,8 @@ impl LegalSearchEngine {
                 section_number: row.get(4)?,
                 title: row.get(5)?,
                 normative_type: row.get(6)?,
-                cognizable: row.get::<_, i32>(7)? == 1,
-                bailable: row.get::<_, i32>(8)? == 1,
+                cognizable: row.get::<_, Option<i32>>(7)?.map(|v| v == 1),
+                bailable: row.get::<_, Option<i32>>(8)?.map(|v| v == 1),
                 file_path: row.get(9)?,
                 snippet: String::new(),
                 score: 100.0,
@@ -256,44 +297,158 @@ impl LegalSearchEngine {
         }
     }
 
+    pub fn get_by_act_and_section(
+        &self,
+        act_id: &str,
+        section_number: &str,
+    ) -> rusqlite::Result<Option<SearchResult>> {
+        let conn = self.get_connection()?;
+        let mut stmt = conn.prepare(
+            r#"
+            SELECT 
+                id, act_id, act_title, chapter, section_number, title,
+                normative_type, cognizable, bailable, file_path
+            FROM statutes
+            WHERE LOWER(act_id) = LOWER(?1) AND LOWER(section_number) = LOWER(?2)
+            LIMIT 1
+            "#,
+        )?;
+
+        let mut rows = stmt.query(params![act_id, section_number])?;
+        if let Some(row) = rows.next()? {
+            Ok(Some(SearchResult {
+                id: row.get(0)?,
+                act_id: row.get(1)?,
+                act_title: row.get(2)?,
+                chapter: row.get(3)?,
+                section_number: row.get(4)?,
+                title: row.get(5)?,
+                normative_type: row.get(6)?,
+                cognizable: row.get::<_, Option<i32>>(7)?.map(|v| v == 1),
+                bailable: row.get::<_, Option<i32>>(8)?.map(|v| v == 1),
+                file_path: row.get(9)?,
+                snippet: String::new(),
+                score: 100.0,
+                match_type: "exact_citation".to_string(),
+            }))
+        } else {
+            Ok(None)
+        }
+    }
+
+    pub fn list_acts(&self, query: Option<&str>, limit: usize) -> rusqlite::Result<Vec<ActSummary>> {
+        let conn = self.get_connection()?;
+        let mut acts = Vec::new();
+        if let Some(q) = query.map(str::trim).filter(|s| !s.is_empty()) {
+            let pattern = format!("%{}%", q);
+            let mut stmt = conn.prepare(
+                "SELECT act_id, act_title, COUNT(*) as cnt FROM statutes WHERE act_title LIKE ?1 OR act_id LIKE ?1 GROUP BY act_id, act_title ORDER BY cnt DESC LIMIT ?2"
+            )?;
+            let mut rows = stmt.query(params![pattern, limit as i64])?;
+            while let Some(row) = rows.next()? {
+                acts.push(ActSummary {
+                    act_id: row.get(0)?,
+                    act_title: row.get(1)?,
+                    section_count: row.get::<_, i64>(2)? as usize,
+                });
+            }
+        } else {
+            let mut stmt = conn.prepare(
+                "SELECT act_id, act_title, COUNT(*) as cnt FROM statutes GROUP BY act_id, act_title ORDER BY act_title ASC LIMIT ?1"
+            )?;
+            let mut rows = stmt.query(params![limit as i64])?;
+            while let Some(row) = rows.next()? {
+                acts.push(ActSummary {
+                    act_id: row.get(0)?,
+                    act_title: row.get(1)?,
+                    section_count: row.get::<_, i64>(2)? as usize,
+                });
+            }
+        }
+        Ok(acts)
+    }
+
     pub fn total_count(&self) -> rusqlite::Result<i64> {
         let conn = self.get_connection()?;
         conn.query_row("SELECT count(*) FROM statutes", [], |r| r.get(0))
     }
 }
 
-fn sanitize_fts5_query(raw: &str) -> String {
-    let clean: String = raw
-        .chars()
-        .map(|c| if c.is_alphanumeric() || c == '"' || c == ' ' { c } else { ' ' })
-        .collect();
+pub fn sanitize_fts5_query(raw: &str) -> String {
+    let mut tokens: Vec<String> = Vec::new();
+    let mut chars = raw.chars().peekable();
 
-    let tokens: Vec<&str> = clean.split_whitespace().collect();
-    if tokens.is_empty() {
-        return "\"\"".to_string();
-    }
-
-    let mut processed = Vec::new();
-    let mut in_or = false;
-
-    for t in tokens {
-        if t.eq_ignore_ascii_case("OR") {
-            processed.push("OR".to_string());
-            in_or = true;
-        } else if t.starts_with('"') && t.ends_with('"') {
-            processed.push(t.to_string());
-            in_or = false;
+    while let Some(&c) = chars.peek() {
+        if c.is_whitespace() {
+            chars.next();
+        } else if c == '"' {
+            // Consume quoted phrase intact
+            chars.next();
+            let mut phrase = String::new();
+            while let Some(&ch) = chars.peek() {
+                chars.next();
+                if ch == '"' {
+                    break;
+                }
+                if ch.is_alphanumeric() || ch == ' ' {
+                    phrase.push(ch);
+                }
+            }
+            let trimmed = phrase.split_whitespace().collect::<Vec<_>>().join(" ");
+            if !trimmed.is_empty() {
+                tokens.push(format!("\"{}\"", trimmed));
+            }
+        } else if c == '(' || c == ')' {
+            tokens.push(c.to_string());
+            chars.next();
+        } else if c.is_alphanumeric() {
+            let mut word = String::new();
+            while let Some(&ch) = chars.peek() {
+                if ch.is_alphanumeric() {
+                    word.push(ch);
+                    chars.next();
+                } else {
+                    break;
+                }
+            }
+            if word.eq_ignore_ascii_case("OR") || word.eq_ignore_ascii_case("AND") {
+                tokens.push(word.to_uppercase());
+            } else if word.len() >= 2 {
+                tokens.push(format!("{}*", word));
+            } else {
+                tokens.push(word);
+            }
         } else {
-            // Append wildcard for prefix completion
-            processed.push(format!("{}*", t));
-            in_or = false;
+            chars.next();
         }
     }
 
-    // Clean up trailing OR if any
-    if in_or {
-        processed.pop();
+    // Strip leading/trailing boolean operators
+    while tokens.first().map_or(false, |t| t == "OR" || t == "AND") {
+        tokens.remove(0);
+    }
+    while tokens.last().map_or(false, |t| t == "OR" || t == "AND") {
+        tokens.pop();
     }
 
-    processed.join(" ")
+    if tokens.is_empty() {
+        "\"\"".to_string()
+    } else {
+        tokens.join(" ")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_sanitize_fts5_preserves_phrases_and_parens() {
+        let q = "(\"dishonour of cheque\" OR \"insufficiency of funds\")";
+        let sanitized = sanitize_fts5_query(q);
+        assert_eq!(sanitized, "( \"dishonour of cheque\" OR \"insufficiency of funds\" )");
+
+        let q2 = "cheque bounce";
+        assert_eq!(sanitize_fts5_query(q2), "cheque* bounce*");
+    }
 }

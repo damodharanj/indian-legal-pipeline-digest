@@ -45,8 +45,6 @@ to be liquidated voluntarily as a result of expiry of the period of its duration
 articles or on the occurrence of any event in respect of which the articles provide that the
 company shall be dissolved, as the case may be and appointing an insolvency professional to act
 as the liquidator:
-the debt of the company shall approve the resolution passed under sub-clause (c) within seven days of
-such resolution.
 (4) The company shall notify the Registrar of Companies and the Board about the resolution under
 sub-section (3) to liquidate the company within seven days of such resolution or the subsequent approval
 by the creditors, as the case may be.
@@ -66,5 +64,5 @@ forwarded to the authority with which the corporate person is registered.
 ADJUDICATING AUTHORITY FOR CORPORATE PERSONS
 
 ## Provisos
-> Provided that the company owes any debt to any person, creditors representing two-thirds in value of
+> Provided that the company owes any debt to any person, creditors representing two-thirds in value of the debt of the company shall approve the resolution passed under sub-clause (c) within seven days of such resolution.
 

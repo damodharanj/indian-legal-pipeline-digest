@@ -26,7 +26,6 @@ such party deems appropriate. The party shall send a copy of such statement, doc
 evidence to the other party.
 (3) At any stage of the conciliation proceedings, the conciliator may request a party to submit to him
 such additional information as he deems appropriate.
-to a sole conciliator, two or three conciliators, as the case may be.
 
 ## Explanations
-- **Explanation.—In this section and all the following sections of this Part, the term "conciliator" applies**
+- **Explanation.—In this section and all the following sections of this Part, the term "conciliator" applies to a sole conciliator, two or three conciliators, as the case may be.**

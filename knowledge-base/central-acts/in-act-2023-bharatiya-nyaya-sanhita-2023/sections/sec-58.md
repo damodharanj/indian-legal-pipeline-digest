@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -27,10 +29,6 @@ which may extend to seven years; or
 (b) if the offence be not committed, with imprisonment of either description, for a term which
 may extend to three years,
 and shall also be liable to fine.
-A, knowing that dacoity is about to be committed at B, falsely informs the Magistrate that a dacoity is
-about to be committed at C, a place in an opposite direction, and thereby misleads the Magistrate with
-intent to facilitate the commission of the offence. The dacoity is committed at B in pursuance of the
-design. A is punishable under this section.
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A, knowing that dacoity is about to be committed at B, falsely informs the Magistrate that a dacoity is about to be committed at C, a place in an opposite direction, and thereby misleads the Magistrate with intent to facilitate the commission of the offence. The dacoity is committed at B in pursuance of the design. A is punishable under this section.*

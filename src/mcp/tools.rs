@@ -23,8 +23,19 @@ impl LegalMCPTools {
         })
     }
 
-    pub fn search_statutes(&self, query: &str, act_id: Option<&str>, limit: usize) -> Value {
-        match self.search_engine.search(query, act_id, None, None, limit) {
+    pub fn search_statutes(
+        &self,
+        query: &str,
+        act_id: Option<&str>,
+        cognizable: Option<bool>,
+        bailable: Option<bool>,
+        limit: usize,
+    ) -> Value {
+        let normalized_act = act_id.map(|a| self.resolver.resolve_corpus_act_id(a));
+        match self
+            .search_engine
+            .search(query, normalized_act.as_deref(), cognizable, bailable, limit)
+        {
             Ok(results) => json!({
                 "query": query,
                 "count": results.len(),
@@ -35,7 +46,7 @@ impl LegalMCPTools {
     }
 
     pub fn get_section(&self, act_id: &str, section_number: &str) -> Value {
-        let act_slug = act_id.to_lowercase().replace('_', "-");
+        let act_slug = self.resolver.resolve_act_slug(act_id);
         let sec_slug = section_number.to_lowercase();
         let file_path = self
             .base_dir
@@ -43,6 +54,18 @@ impl LegalMCPTools {
             .join(&act_slug)
             .join("sections")
             .join(format!("sec-{}.md", sec_slug));
+
+        // Fallback to raw slug if alias mapping didn't match an existing directory
+        let file_path = if file_path.exists() {
+            file_path
+        } else {
+            let raw_slug = act_id.to_lowercase().replace('_', "-");
+            self.base_dir
+                .join("central-acts")
+                .join(&raw_slug)
+                .join("sections")
+                .join(format!("sec-{}.md", sec_slug))
+        };
 
         if !file_path.exists() {
             return json!({
@@ -54,6 +77,7 @@ impl LegalMCPTools {
         match std::fs::read_to_string(&file_path) {
             Ok(content) => json!({
                 "act_id": act_id,
+                "resolved_act_slug": act_slug,
                 "section_number": section_number,
                 "file_path": file_path.to_string_lossy(),
                 "content": content
@@ -67,14 +91,20 @@ impl LegalMCPTools {
             json!(mat)
         } else {
             json!({
-                "error": format!("Could not resolve citation '{}'. Try formats like 'S. 420 IPC', 'BNS 318(4)', 'Section 43A IT Act'.", citation)
+                "error": format!("Could not resolve citation '{}'. Try formats like 'S. 420 IPC', 'BNS 318(4)', 'u/s 138 NI Act', 'Art. 21 Constitution'.", citation)
             })
         }
     }
 
     pub fn get_act_outline(&self, act_id: &str) -> Value {
-        let act_slug = act_id.to_lowercase().replace('_', "-");
+        let act_slug = self.resolver.resolve_act_slug(act_id);
         let index_path = self.base_dir.join("central-acts").join(&act_slug).join("index.md");
+        let index_path = if index_path.exists() {
+            index_path
+        } else {
+            let raw_slug = act_id.to_lowercase().replace('_', "-");
+            self.base_dir.join("central-acts").join(&raw_slug).join("index.md")
+        };
 
         if !index_path.exists() {
             return json!({
@@ -86,9 +116,20 @@ impl LegalMCPTools {
         match std::fs::read_to_string(&index_path) {
             Ok(content) => json!({
                 "act_id": act_id,
+                "resolved_act_slug": act_slug,
                 "outline": content
             }),
             Err(e) => json!({ "error": format!("Failed to read act index: {}", e) }),
+        }
+    }
+
+    pub fn list_acts(&self, query: Option<&str>, limit: usize) -> Value {
+        match self.search_engine.list_acts(query, limit) {
+            Ok(acts) => json!({
+                "count": acts.len(),
+                "acts": acts
+            }),
+            Err(e) => json!({ "error": format!("Failed to list acts: {}", e) }),
         }
     }
 

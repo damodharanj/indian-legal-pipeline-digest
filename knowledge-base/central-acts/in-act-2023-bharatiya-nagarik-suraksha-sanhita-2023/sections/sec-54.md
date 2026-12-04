@@ -22,10 +22,7 @@ offence and his identification by any other person or persons is considered nece
 investigation of such offence, the Court, having jurisdiction may, on the request of the officer in charge of
 a police station, direct the person so arrested to subject himself to identification by any person or persons
 in such manner as the Court may deem fit:
-process of identification shall take place under the supervision of a Magistrate who shall take appropriate
-steps to ensure that such person identifies the person arrested using methods that person is comfortable with
-and the identification process shall be recorded by any audio-video electronic means.
 
 ## Provisos
-> Provided that if the person identifying the person arrested is mentally or physically disabled, such
+> Provided that if the person identifying the person arrested is mentally or physically disabled, such process of identification shall take place under the supervision of a Magistrate who shall take appropriate steps to ensure that such person identifies the person arrested using methods that person is comfortable with and the identification process shall be recorded by any audio-video electronic means.
 

@@ -41,17 +41,11 @@ unwholesome substance, she is unable to understand the nature and consequences o
 she gives consent;
 (vi) with or without her consent, when she is under eighteen years of age;
 (vii) when she is unable to communicate consent.
-gestures or any form of verbal or non-verbal communication, communicates willingness to participate in
-the specific sexual act:
-only of that fact, be regarded as consenting to the sexual activity.
-Exception 1.—A medical procedure or intervention shall not constitute rape.
-Exception 2.—Sexual intercourse or sexual acts by a man with his own wife, the wife not being under
-eighteen years of age, is not rape.
 
 ## Provisos
-> Provided that a woman who does not physically resist to the act of penetration shall not by the reason
+> Provided that a woman who does not physically resist to the act of penetration shall not by the reason only of that fact, be regarded as consenting to the sexual activity. Exception 1.—A medical procedure or intervention shall not constitute rape. Exception 2.—Sexual intercourse or sexual acts by a man with his own wife, the wife not being under eighteen years of age, is not rape.
 
 
 ## Explanations
 - **Explanation 1.—For the purposes of this section, “vagina” shall also include labia majora.**
-- **Explanation 2.—Consent means an unequivocal voluntary agreement when the woman by words,**
+- **Explanation 2.—Consent means an unequivocal voluntary agreement when the woman by words, gestures or any form of verbal or non-verbal communication, communicates willingness to participate in the specific sexual act:**

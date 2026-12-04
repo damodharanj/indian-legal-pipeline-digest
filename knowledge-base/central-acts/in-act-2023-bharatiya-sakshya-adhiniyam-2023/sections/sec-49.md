@@ -20,8 +20,7 @@ last_verified: 2026-11-28
 —In criminal proceedings, the fact that
 the accused has a bad character, is irrelevant, unless evidence has been given that he has a good character,
 in which case it becomes relevant.
-itself a fact in issue.
 
 ## Explanations
-- **Explanation 1.—This section does not apply to cases in which the bad character of any person is**
+- **Explanation 1.—This section does not apply to cases in which the bad character of any person is itself a fact in issue.**
 - **Explanation 2.—A previous conviction is relevant as evidence of bad character.**

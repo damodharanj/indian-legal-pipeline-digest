@@ -29,16 +29,7 @@ accuracy of the copy, and copies compared with such copies;
 (viii) evidence of a person who has examined a document, the original of which consists of
 numerous accounts or other documents which cannot conveniently be examined in Court, and who is
 skilled in the examination of such documents.
-compared, if it is proved that the thing photographed was the original.
-(b) A copy compared with a copy of a letter made by a copying machine is secondary evidence of the
-contents of the letter, if it is shown that the copy made by the copying machine was made from the
-original.
-(c) A copy transcribed from a copy, but afterwards compared with the original, is secondary
-evidence; but the copy not so compared is not secondary evidence of the original, although the copy from
-which it was transcribed was compared with the original.
-(d) Neither an oral account of a copy compared with the original, nor an oral account of a photograph
-or machine-copy of the original, is secondary evidence of the original.
 
 ## Illustrations
 - *Illustrations.*
-- *(a) A photograph of an original is secondary evidence of its contents, though the two have not been*
+- *(a) A photograph of an original is secondary evidence of its contents, though the two have not been compared, if it is proved that the thing photographed was the original. (b) A copy compared with a copy of a letter made by a copying machine is secondary evidence of the contents of the letter, if it is shown that the copy made by the copying machine was made from the original. (c) A copy transcribed from a copy, but afterwards compared with the original, is secondary evidence; but the copy not so compared is not secondary evidence of the original, although the copy from which it was transcribed was compared with the original. (d) Neither an oral account of a copy compared with the original, nor an oral account of a photograph or machine-copy of the original, is secondary evidence of the original.*

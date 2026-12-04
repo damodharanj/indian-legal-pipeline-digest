@@ -22,13 +22,6 @@ reason of any harm which it may cause to a person for whose benefit it is done i
 without that person’s consent, if the circumstances are such that it is impossible for that person to signify
 consent, or if that person is incapable of giving consent, and has no guardian or other person in lawful
 charge of him from whom it is possible to obtain consent in time for the thing to be done with benefit:
-(a) the intentional causing of death, or the attempting to cause death;
-(b) the doing of anything which the person doing it knows to be likely to cause death, for any
-purpose other than the preventing of death or grievous hurt, or the curing of any grievous disease or
-infirmity;
-(c) the voluntary causing of hurt, or to the attempting to cause hurt, for any purpose other than
-the preventing of death or hurt;
-(d) the abetment of any offence, to the committing of which offence it would not extend.
 (1) Z is thrown from his horse, and is insensible. A, a surgeon, finds that Z requires to be trepanned.
 A, not intending Z’s death, but in good faith, for Z’s benefit, performs the trepan before Z recovers his
 power of judging for himself. A has committed no offence.
@@ -43,14 +36,13 @@ offence.
 child from the house top, knowing it to be likely that the fall may kill the child, but not intending to kill
 the child, and intending, in good faith, the child’s benefit. Here, even if the child is killed by the fall, A
 has committed no offence.
-section.
 
 ## Provisos
-> Provided that this exception shall not extend to—
+> Provided that this exception shall not extend to— (a) the intentional causing of death, or the attempting to cause death; (b) the doing of anything which the person doing it knows to be likely to cause death, for any purpose other than the preventing of death or grievous hurt, or the curing of any grievous disease or infirmity; (c) the voluntary causing of hurt, or to the attempting to cause hurt, for any purpose other than the preventing of death or hurt; (d) the abetment of any offence, to the committing of which offence it would not extend.
 
 
 ## Explanations
-- **Explanation.—Mere pecuniary benefit is not benefit within the meaning of sections 26, 27 and this**
+- **Explanation.—Mere pecuniary benefit is not benefit within the meaning of sections 26, 27 and this section.**
 
 ## Illustrations
 - *Illustrations.*

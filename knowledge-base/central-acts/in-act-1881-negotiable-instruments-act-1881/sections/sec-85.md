@@ -23,7 +23,3 @@ on behalf of the payee, the drawee is discharged by payment in due course.
 by payment in due course to the bearer thereof, notwithstanding any endorsement whether in full or
 in blank appearing thereon, and notwithstanding that any such endorsement purports to restrict or
 exclude further negotiation.]
-5[85A. Drafts drawn by one branch of a bank on another payable to order.—where any draft, that
-is an order to pay money, drawn by one office of a bank upon another office of the same bank for a sum
-of money payable to order on demand, purports to be endorsed by or on behalf of the payee, the bank is
-discharged by payment in due course.]

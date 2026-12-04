@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -22,7 +24,6 @@ engages any child to commit an offence shall be punished with imprisonment of ei
 shall not be less than three years but which may extend to ten years, and with fine; and if the offence be
 committed shall also be punished with the punishment provided for that offence as if the offence has been
 committed by such person himself.
-covered within the meaning of this section.
 
 ## Explanations
-- **Explanation.—Hiring, employing, engaging or using a child for sexual exploitation or pornography is**
+- **Explanation.—Hiring, employing, engaging or using a child for sexual exploitation or pornography is covered within the meaning of this section.**

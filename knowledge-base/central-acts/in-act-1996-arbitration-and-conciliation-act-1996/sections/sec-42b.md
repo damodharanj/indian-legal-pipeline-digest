@@ -20,3 +20,4 @@ last_verified: 2026-11-28
 —No suit or other legal proceedings shall lie against
 the arbitrator for anything which is in good faith done or intended to be done under this Act or the rules or
 regulations made thereunder.]
+1. Ins. by Act 33 of 2019, s. 9 (w.e.f. 30-8-2019).

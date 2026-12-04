@@ -11,7 +11,11 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
+  compoundable: false
+  triable_by: Court of Session
 cross_references:
 - Section 63
 last_verified: 2026-11-28
@@ -24,7 +28,6 @@ intercourse with his own wife, who is living separately, whether under a decree 
 otherwise, without her consent, shall be punished with imprisonment of either description for a term
 which shall not be less than two years but which may extend to seven years, and shall also be liable to
 fine.
-clauses (a) to (d) of section 63.
 
 ## Explanations
-- **Explanation.—In this section, “sexual intercourse” shall mean any of the acts mentioned in**
+- **Explanation.—In this section, “sexual intercourse” shall mean any of the acts mentioned in clauses (a) to (d) of section 63.**

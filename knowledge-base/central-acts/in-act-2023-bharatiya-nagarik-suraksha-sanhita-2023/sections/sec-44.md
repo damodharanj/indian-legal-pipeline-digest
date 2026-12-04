@@ -29,13 +29,10 @@ and search therein, and in order to effect an entrance into such place, to break
 or window of any house or place, whether that of the person to be arrested or of any other person, if after
 notification of his authority and purpose, and demand of admittance duly made, he cannot otherwise obtain
 admittance:
-to be arrested) who, according to custom, does not appear in public, such person or police officer shall,
-before entering such apartment, give notice to such female that she is at liberty to withdraw and shall afford
-her every reasonable facility for withdrawing, and may then break open the apartment and enter it.
 (3) Any police officer or other person authorised to make an arrest may break open any outer or inner
 door or window of any house or place in order to liberate himself or any other person who, having lawfully
 entered for the purpose of making an arrest, is detained therein.
 
 ## Provisos
-> Provided that if any such place is an apartment in the actual occupancy of a female (not being the person
+> Provided that if any such place is an apartment in the actual occupancy of a female (not being the person to be arrested) who, according to custom, does not appear in public, such person or police officer shall, before entering such apartment, give notice to such female that she is at liberty to withdraw and shall afford her every reasonable facility for withdrawing, and may then break open the apartment and enter it.
 

@@ -3,50 +3,34 @@ type: section
 id: in-act-2016-insolvency-and-bankruptcy-code-2016-sec-12
 act_id: IN-ACT-2016-insolvency-and-bankruptcy-code-2016
 act_title: The Insolvency and Bankruptcy Code, 2016.
-chapter: CHAPTER VII
+chapter: Chapter III-A, twelve months preceding the date of making of the application; or]
 section_number: '12'
-title: 'For section 272, the following section shall be substituted, namely:'
+title: Time
 temporal:
   enacted_date: 2016-01-01
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
 classification: {}
-cross_references:
-- Section 271
 last_verified: 2026-11-28
 ---
 
-# Section 12: For section 272, the following section shall be substituted, namely:
+# Section 12: Time
 
-“272. Petition for winding up.—(1) Subject to the provisions of this section, a petition to the
-Tribunal for the winding up of a company shall be presented by—
-(a) the company;
-(b) any contributory or contributories;
-(c) all or any of the persons specified in clauses (a) and (b);
-(d) the Registrar;
-(e) any person authorised by the Central Government in that behalf; or
-(f) in a case falling under clause (b) of section 271, by the Central Government or a State
-Government.
-(2) A contributory shall be entitled to present a petition for the winding up of a company,
-notwithstanding that he may be the holder of fully paid-up shares, or that the company may have no
-assets at all or may have no surplus assets left for distribution among the shareholders after the
-satisfaction of its liabilities, and shares in respect of which he is a contributory or some of them were
-either originally allotted to him or have been held by him, and registered in his name, for at least six
-months during the eighteen months immediately before the commencement of the winding up or have
-devolved on him through the death of a former holder.
-(3) The Registrar shall be entitled to present a petition for winding up under section 271, except
-on the grounds specified in clause (a) or clause (e) of that sub-section:
-presentation of a petition:
-has been given a reasonable opportunity of making representations.
-(4) A petition presented by the company for winding up before the Tribunal shall be admitted
-only if accompanied by a statement of affairs in such form and in such manner as may be prescribed.
-(5) A copy of the petition made under this section shall also be filed with the Registrar and the
-Registrar shall, without prejudice to any other provisions, submit his views to the Tribunal within
-sixty days of receipt of such petition.”.
+limit for completion of insolvency resolution process.—(1) Subject to sub-section (2),
+the corporate insolvency resolution process shall be completed within a period of one hundred and eighty
+days from the date of admission of the application to initiate such process.
+(2) The resolution professional shall file an application to the Adjudicating Authority to extend the
+period of the corporate insolvency resolution process beyond one hundred and eighty days, if instructed to
+do so by a resolution passed at a meeting of the committee of creditors by a vote of 1[sixty-six] per cent.
+of the voting shares.
+(3) On receipt of an application under sub-section (2), if the Adjudicating Authority is satisfied that
+the subject matter of the case is such that corporate insolvency resolution process cannot be completed
+within one hundred and eighty days, it may by order extend the duration of such process beyond one
+hundred and eighty days by such further period as it thinks fit, but not exceeding ninety days:
 
 ## Provisos
-> Provided that the Registrar shall obtain the previous sanction of the Central Government to the
+> Provided that any extension of the period of corporate insolvency resolution process under this section shall not be granted more than once. 2[Provided further that the corporate insolvency resolution process shall mandatorily be completed within a period of three hundred and thirty days from the insolvency commencement date, including any extension of the period of corporate insolvency resolution process granted under this section and the time taken in legal proceedings in relation to such resolution process of the corporate debtor:
 
-> Provided further that the Central Government shall not accord its sanction unless the company
+> Provided also that where the insolvency resolution process of a corporate debtor is pending and has not been completed within the period referred to in the second proviso, such resolution process shall be completed within a period of ninety days from the date of commencement of the Insolvency and Bankruptcy Code (Amendment) Act, 2019.]
 

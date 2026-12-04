@@ -22,3 +22,5 @@ shall be treated as binding for all purposes on the persons as between whom it w
 accordingly be relied on by any of those persons by way of defence, set off or otherwise in any legal
 proceedings in India and any references in this Chapter to enforcing a foreign award shall be construed as
 including references to relying on an award.
+1. Subs. by Act 3 of 2021, s. 3, for s. 43J (w.e.f. 4-11-2020).
+2. Subs. by Act 33 of 2019, s. 11, for “unless it finds” (w.e.f. 30-8-2019).

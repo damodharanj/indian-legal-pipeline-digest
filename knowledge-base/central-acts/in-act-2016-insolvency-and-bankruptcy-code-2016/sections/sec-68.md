@@ -43,8 +43,7 @@ received the property knowing it to be so secured, transferred or disposed,
 such officer shall be punishable with imprisonment for a term which shall not be less than three years but
 which may extend to five years, or with fine, which shall not be less than one lakh rupees, but may extend
 to one crore rupees, or with both:
-if he proves that he had no intent to defraud or to conceal the state of affairs of the corporate debtor.
 
 ## Provisos
-> Provided that nothing in this section shall render a person liable to any punishment under this section
+> Provided that nothing in this section shall render a person liable to any punishment under this section if he proves that he had no intent to defraud or to conceal the state of affairs of the corporate debtor.
 

@@ -11,7 +11,9 @@ temporal:
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
-classification: {}
+classification:
+  cognizable: true
+  bailable: false
 last_verified: 2026-11-28
 ---
 
@@ -21,9 +23,6 @@ last_verified: 2026-11-28
 commission of an offence by the public generally or by any number or class of persons exceeding ten,
 shall be punished with imprisonment of either description for a term which may extend to seven years
 and with fine.
-A affixes in a public place a placard instigating a sect consisting of more than ten members to meet at
-a certain time and place, for the purpose of attacking the members of an adverse sect, while engaged in a
-procession. A has committed the offence defined in this section.
 
 ## Illustrations
-- *Illustration.*
+- *Illustration. A affixes in a public place a placard instigating a sect consisting of more than ten members to meet at a certain time and place, for the purpose of attacking the members of an adverse sect, while engaged in a procession. A has committed the offence defined in this section.*

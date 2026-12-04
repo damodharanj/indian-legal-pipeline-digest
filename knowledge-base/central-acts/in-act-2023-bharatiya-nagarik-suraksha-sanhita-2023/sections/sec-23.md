@@ -24,8 +24,6 @@ for a term exceeding seven years.
 exceeding three years, or of fine not exceeding fifty thousand rupees, or of both, or of community service.
 (3) The Court of Magistrate of the second class may pass a sentence of imprisonment for a term not
 exceeding one year, or of fine not exceeding ten thousand rupees, or of both, or of community service.
-perform as a form of punishment that benefits the community, for which he shall not be entitled to any
-remuneration.
 
 ## Explanations
-- **Explanation.—“Community service” shall mean the work which the Court may order a convict to**
+- **Explanation.—“Community service” shall mean the work which the Court may order a convict to perform as a form of punishment that benefits the community, for which he shall not be entitled to any remuneration.**

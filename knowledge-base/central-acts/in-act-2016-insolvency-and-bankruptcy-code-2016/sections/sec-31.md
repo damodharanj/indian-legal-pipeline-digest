@@ -42,10 +42,7 @@ insolvency resolution process and the resolution plan to the Board to be recorde
 obtain the necessary approval required under any law for the time being in force within a period of one
 year from the date of approval of the resolution plan by the Adjudicating Authority under sub-section (1)
 or within such period as provided for in such law, whichever is later:
-5 of the Competition Act, 2002 (12 of 2003), the resolution applicant shall obtain the approval of the
-Competition Commission of India under that Act prior to the approval of such resolution plan by the
-committee of creditors.]
 
 ## Provisos
-> Provided that where the resolution plan contains a provision for combination, as referred to in section
+> Provided that where the resolution plan contains a provision for combination, as referred to in section 5 of the Competition Act, 2002 (12 of 2003), the resolution applicant shall obtain the approval of the Competition Commission of India under that Act prior to the approval of such resolution plan by the committee of creditors.]
 

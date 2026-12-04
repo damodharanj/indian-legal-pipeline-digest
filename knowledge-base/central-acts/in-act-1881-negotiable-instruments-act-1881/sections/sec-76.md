@@ -33,3 +33,9 @@ non-presentment;
 presented—
 he makes a part payment on account of the amount due on the instrument,
 or promises to pay the amount due thereon in whole or in part,
+1. Ins. by Act 6 of 1897, s. 2.
+2. Ins. by Act 25 of 1920, s. 2.
+3. Subs. by Act 12 of 1921, s. 3, for “for payment”.
+or otherwise waives his right to take advantage of any default in presentment for payment;
+(d) as against the drawer, if the drawer could not suffer damage from the want of such
+presentment.
