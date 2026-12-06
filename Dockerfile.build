@@ -28,4 +28,5 @@ RUN mkdir src && echo "fn main() {}" > src/main.rs && \
 
 # Copy real source and compile
 COPY src ./src
+COPY knowledge-base/synonyms ./knowledge-base/synonyms
 RUN touch src/main.rs && cargo build --target x86_64-unknown-linux-gnu --release
