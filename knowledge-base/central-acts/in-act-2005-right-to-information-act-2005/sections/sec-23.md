@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '23'
 title: Bar of jurisdiction of courts
 temporal:
-  enacted_date: 2005-01-01
+  enacted_date: 2005-06-15
+  commenced_date: 2005-10-12
   status: in_force
 jurisdiction: IN
 normative_type: Obligation

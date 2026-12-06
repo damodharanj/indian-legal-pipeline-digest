@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '79'
 title: Deposits
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -21,7 +22,7 @@ last_verified: 2026-11-28
 
 —(1) The conciliator may direct each party to deposit an equal amount as an advance
 for the costs referred to in sub-section (2) of section 78 which he expects will be incurred.
-(2) During the course of the conciliation proceedings, the conciliator may direct supplementary
+(2)  During  the  course  of  the  conciliation  proceedings,  the  conciliator  may  direct  supplementary
 deposits in an equal amount from each party.
 (3) If the required deposits under sub-sections (1) and (2) are not paid in full by both parties within
 thirty days, the conciliator may suspend the proceedings or may make a written declaration of termination

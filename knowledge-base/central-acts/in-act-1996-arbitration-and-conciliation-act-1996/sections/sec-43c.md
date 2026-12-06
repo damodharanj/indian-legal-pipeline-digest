@@ -7,7 +7,8 @@ chapter: CHAPTER X
 section_number: 43C
 title: Composition of Council
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -21,13 +22,14 @@ last_verified: 2026-11-28
 (a) a person, who has been, a Judge of the Supreme Court or, Chief Justice of a High Court or, a
 Judge of a High Court or an eminent person, having special knowledge and experience in the conduct
 1. Ins. by Act 33 of 2019, s. 10 (w.e.f. 12-10-2023).
+IndiaCode
 or administration of arbitration, to be appointed by the Central Government in consultation with the
 Chief Justice of India–Chairperson;
-(b) an eminent arbitration practitioner having substantial knowledge and experience in
-institutional arbitration, both domestic and international, to be nominated by the Central
+(b)  an  eminent  arbitration  practitioner  having  substantial  knowledge  and  experience  in
+institutional  arbitration,  both  domestic  and  international,  to  be  nominated  by  the  Central
 Government–Member;
 (c) an eminent academician having experience in research and teaching in the field of arbitration
-and alternative dispute resolution laws, to be appointed by the Central Government in consultation
+and  alternative  dispute  resolution  laws,  to  be  appointed  by  the  Central  Government  in  consultation
 with the Chairperson–Member;
 (d) Secretary to the Government of India in the Department of Legal Affairs, Ministry of Law and
 Justice or his representative not below the rank of Joint Secretary–Member, ex officio;
@@ -40,7 +42,7 @@ by the Central Government Part-time Member; and
 such, for a term of three years from the date on which they enter upon their office:
 (3) The salaries, allowances and other terms and conditions of the Chairperson and Members referred
 to in clauses (b) and (c) of sub-section (1) shall be such as may be prescribed by the Central Government.
-(4) The Part-time Member shall be entitled to such travelling and other allowances as may be
+(4)  The  Part-time  Member  shall  be  entitled  to  such  travelling  and  other  allowances  as  may  be
 prescribed by the Central Government.
 
 ## Provisos

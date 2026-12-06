@@ -56,4 +56,3 @@ reparation of the trans-boundary effects, be transferred to State Fund of such S
 (h) State Authority shall release monies to agencies identified for execution of activities in pre-
 determined instalments as per the annual plan of operation finalised by steering committee of such
 State Authority and executive committee of the National Authority.
-javascript:fnOpenLinkPopUp('823','23924');

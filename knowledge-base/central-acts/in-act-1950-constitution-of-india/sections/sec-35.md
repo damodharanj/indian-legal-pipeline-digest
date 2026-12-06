@@ -7,7 +7,8 @@ chapter: General Provisions
 section_number: '35'
 title: Notwithstanding anything in this Constitution,
 temporal:
-  enacted_date: 1950-01-01
+  enacted_date: 1949-11-26
+  commenced_date: 1950-01-26
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition

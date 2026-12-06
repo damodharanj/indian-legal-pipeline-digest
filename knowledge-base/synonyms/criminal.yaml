@@ -1,0 +1,121 @@
+# Criminal Law Concept Clusters (IPC/BNS, CrPC/BNSS, IEA/BSA, Special Criminal Acts)
+clusters:
+  - id: murder_punishment
+    terms:
+      - murder
+      - punishment for murder
+      - "302"
+      - bns 103
+      - culpable homicide amounting to murder
+  - id: mob_lynching
+    terms:
+      - mob lynching
+      - lynching
+      - five or more persons acting in concert
+      - murder by group
+      - bns 103(2)
+  - id: hit_and_run
+    terms:
+      - hit and run
+      - escapes without reporting
+      - rash or negligent act
+      - causing death by negligence
+      - bns 106(2)
+  - id: attempt_to_murder
+    terms:
+      - attempt to murder
+      - "307"
+  - id: rape_punishment
+    terms:
+      - punishment for rape
+      - rape
+      - "376"
+  - id: penetrative_sexual_assault
+    terms:
+      - penetrative sexual assault
+      - penetrative sexual assault on child
+      - pocso
+  - id: sexual_harassment
+    terms:
+      - sexual harassment
+      - unwelcome physical contact
+      - demand or request for sexual favours
+      - outrage modesty
+  - id: cruelty_498a
+    terms:
+      - 498a
+      - 498-a
+      - cruelty by husband
+      - husband or relative of husband
+      - subjecting her to cruelty
+      - dowry harassment
+  - id: dowry_death
+    terms:
+      - dowry death
+      - soon before her death
+  - id: cheating_420
+    terms:
+      - cheating
+      - cheating and dishonestly inducing delivery of property
+      - dishonestly induces delivery of property
+      - fraudulently deceiving
+  - id: theft
+    terms:
+      - theft
+      - dishonestly taking moveable property
+      - without consent
+  - id: criminal_breach_of_trust
+    terms:
+      - criminal breach of trust
+      - dishonestly misappropriates
+      - entrusted with property
+  - id: extortion
+    terms:
+      - extortion
+      - puts any person in fear of any injury
+  - id: defamation
+    terms:
+      - defamation
+      - imputation concerning any person
+      - harm the reputation
+  - id: forgery
+    terms:
+      - forgery
+      - false document
+  - id: anticipatory_bail
+    terms:
+      - anticipatory bail
+      - apprehending arrest
+      - direction for grant of bail to person apprehending arrest
+  - id: bail
+    terms:
+      - bail
+      - release on bail
+      - bail in non-bailable offence
+      - discharge on bond
+  - id: fir_registration
+    terms:
+      - fir
+      - first information report
+      - information in cognizable cases
+      - registration of fir
+      - zero fir
+  - id: quashing_of_fir
+    terms:
+      - quashing of fir
+      - quash fir
+      - inherent powers of high court
+      - prevent abuse of the process
+      - secure the ends of justice
+  - id: dying_declaration
+    terms:
+      - dying declaration
+      - cause of his death
+      - statement by person who is dead
+      - circumstances of the transaction
+  - id: sedition_sovereignty
+    terms:
+      - sedition
+      - endangering sovereignty unity and integrity
+      - 124a
+      - excites disaffection

@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '73'
 title: Proof as to verification of digital signature
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Permission

@@ -7,7 +7,8 @@ chapter: CHAPTER III.––FACTS WHICH NEED NOT BE PROVED
 section_number: '57'
 title: Facts  of  which  Court  must  take  judicial  notice
 temporal:
-  enacted_date: 1872-01-01
+  enacted_date: 1872-03-15
+  commenced_date: 1872-09-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

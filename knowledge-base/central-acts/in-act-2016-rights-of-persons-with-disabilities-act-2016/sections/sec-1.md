@@ -18,6 +18,3 @@ last_verified: 2026-11-28
 # Section 1: Ins
 
 by Act 4 of 2018, s. 3 and the second Schedule  (w.e.f. 5-1-2018).
-javascript:fnOpenLinkPopUp('782','16002');
-javascript:fnOpenLinkPopUp('782','16041');
-javascript:fnOpenLinkPopUp('783','16623');

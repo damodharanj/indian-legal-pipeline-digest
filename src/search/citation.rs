@@ -245,6 +245,13 @@ impl CitationResolver {
         aliases.insert("rti act", "IN-ACT-2005-22");
         aliases.insert("motor vehicles act", "IN-ACT-1988-59");
         aliases.insert("mv act", "IN-ACT-1988-59");
+        aliases.insert("posh", "IN-ACT-2013-14");
+        aliases.insert("posh act", "IN-ACT-2013-14");
+        aliases.insert("sexual harassment of women at workplace", "IN-ACT-2013-14");
+        aliases.insert("pwdv", "IN-ACT-2005-43");
+        aliases.insert("pwdv act", "IN-ACT-2005-43");
+        aliases.insert("domestic violence act", "IN-ACT-2005-43");
+        aliases.insert("arb", "IN-ACT-1996-26");
 
         // Map canonical short IDs to actual knowledge-base/central-acts/ directory slugs
         let mut act_slugs = HashMap::new();
@@ -277,6 +284,8 @@ impl CitationResolver {
         act_slugs.insert("IN-ACT-1985-61", "in-act-1985-narcotic-drugs-and-psychotropic-substances-act-1985");
         act_slugs.insert("IN-ACT-2005-22", "in-act-2005-right-to-information-act-2005");
         act_slugs.insert("IN-ACT-1988-59", "in-act-1988-motor-vehicles-act-1988");
+        act_slugs.insert("IN-ACT-2013-14", "in-act-2013-sexual-harassment-of-women-at-workplace-prevention-prohibition-and-redressal-act-2013");
+        act_slugs.insert("IN-ACT-2005-43", "in-act-2005-protection-of-women-from-domestic-violence-act-2005");
 
         let mut act_names = HashMap::new();
         act_names.insert("IN-ACT-1860-45", "Indian Penal Code, 1860");
@@ -297,14 +306,14 @@ impl CitationResolver {
         act_names.insert("IN-ACT-1963-47", "Specific Relief Act, 1963");
         act_names.insert("IN-ACT-1996-26", "Arbitration and Conciliation Act, 1996");
 
-        // Pattern 1: "Section 420 IPC", "u/s 420 IPC", "S. 318(4) of BNS", "Sec 498-A IPC", "Sec. 138 NI Act, 1881"
+        // Pattern 1: "Section 420 IPC", "u/s 420 IPC", "S. 318(4) of BNS", "Sec 498-A IPC", "Sec. 138 NI Act, 1881", "302 I.P.C."
         let prefix_regex = Regex::new(
-            r"(?i)^(?:u/s|under\s+section|section|sec|s)\.?\s*(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?(?:\s*(?:of|under|,)?\s*(?:the)?\s*([a-zA-Z\s,0-9]+))?$"
+            r"(?i)^(?:(?:u/s|under\s+section|section|sec|s)\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?(?:\s*(?:of|under|,)?\s*(?:the)?\s*([a-zA-Z.\s,0-9]+))$"
         ).expect("Valid prefix citation regex");
 
         // Pattern 2: "BNS 318(4)", "IPC 420", "IPC 498-A", "NI Act 138", "BNS Section 318"
         let statute_first_regex = Regex::new(
-            r"(?i)^([a-zA-Z\s]+?)\s+(?:u/s\s+|Section\s+|Sec\.?\s*|S\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?$"
+            r"(?i)^([a-zA-Z.\s]+?)\s+(?:u/s\s+|Section\s+|Sec\.?\s*|S\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?$"
         ).expect("Valid statute-first citation regex");
 
         // Pattern 3: "Article 21", "Art. 21 Constitution", "Art 14"
@@ -414,12 +423,14 @@ impl CitationResolver {
     }
 
     fn clean_statute_name(raw: &str) -> String {
-        let lower = raw.trim().to_lowercase();
+        let lower = raw.trim().to_lowercase().replace('.', "");
         // Strip trailing ", 1881" or " 2023"
         let stripped = lower.split(',').next().unwrap_or(&lower).trim();
         stripped
             .trim_end_matches(|c: char| c.is_ascii_digit() || c.is_whitespace())
-            .to_string()
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
     }
 
     fn find_act_id(&self, raw: &str) -> Option<&'static str> {

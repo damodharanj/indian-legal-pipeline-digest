@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '32'
 title: Termination of proceedings
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -20,11 +21,11 @@ last_verified: 2026-11-28
 
 # Section 32: Termination of proceedings
 
-—(1) The arbitral proceedings shall be terminated by the final
+—(1)  The  arbitral  proceedings  shall  be  terminated  by  the  final
 arbitral award or by an order of the arbitral tribunal under sub-section (2).
-(2) The arbitral tribunal shall issue an order for the termination of the arbitral proceedings
+(2)  The  arbitral  tribunal  shall  issue  an  order  for  the  termination  of  the  arbitral  proceedings
 where—
-(a) the claimant withdraws his claim, unless the respondent objects to the order and the
+(a)  the  claimant  withdraws  his  claim,  unless  the  respondent  objects  to  the  order  and  the
 arbitral tribunal recognises a legitimate interest on his part in obtaining a final settlement of the
 dispute,
 (b) the parties agree on the termination of the proceedings, or

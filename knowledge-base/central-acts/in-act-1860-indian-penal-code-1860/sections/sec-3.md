@@ -7,7 +7,8 @@ chapter: General Provisions
 section_number: '3'
 title: Punishment of offences committed beyond, but which by law may be tried within, India
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

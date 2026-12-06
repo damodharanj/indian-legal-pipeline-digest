@@ -38,7 +38,6 @@ by an individual or by a group of persons, during the transit of an aircraft or 
 an airport, with an intention to secure any demand or fulfilment of any condition made by such
 individual or such group of persons;
 1. 5th July, 2017, vide notification No. G.S.R. 827(E), dated 5th July, 2017, see Gazette of India, Part II, s. 3.
-javascript:fnOpenLinkPopUp('2768','106922');
 (g) “military aircraft” means an aircraft of the naval, military, air force or any other armed
 forces of any country and includes every aircraft commanded for the time being by a person in
 any such force detailed for the purpose;

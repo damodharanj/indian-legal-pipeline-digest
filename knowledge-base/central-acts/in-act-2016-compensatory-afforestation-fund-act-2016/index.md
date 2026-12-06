@@ -224,11 +224,6 @@ towards compensatory afforestation, net present value and protected areas (natio
 
 sanctuaries) shall continue to be deposited in the ad hoc Authority; 
 
-javascript:fnOpenLinkPopUp('784','17259');
-javascript:fnOpenLinkPopUp('784','17277');
-
-
- 
 4 
 
 AND WHEREAS in compliance of the directions of the Supreme Court including its order dated the 5th 

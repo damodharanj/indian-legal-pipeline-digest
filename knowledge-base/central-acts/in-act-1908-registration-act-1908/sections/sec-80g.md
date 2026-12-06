@@ -57,13 +57,6 @@ be substituted;
 any document" shall be substituted;
 (iii) for the words "or registers such document", the words "registers or files a copy of such
 document" shall be substituted.
-javascript:fnOpenLinkPopUp('32607','726070');
-javascript:fnOpenLinkPopUp('32607','726071');
-javascript:fnOpenLinkPopUp('32607','726072');
-javascript:fnOpenLinkPopUp('32607','726070');
-javascript:fnOpenLinkPopUp('32607','726070');
-javascript:fnOpenLinkPopUp('32607','726071');
-javascript:fnOpenLinkPopUp('32607','726072');
 [Vide Karnataka Act 55 of 1976, s. 17]
 Kerala
 Amendment of section 81.-In section 81 of the principal Act,-

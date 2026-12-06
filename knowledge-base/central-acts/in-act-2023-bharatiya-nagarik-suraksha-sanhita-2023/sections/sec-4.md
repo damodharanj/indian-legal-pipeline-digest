@@ -7,7 +7,8 @@ chapter: CHAPTER I
 section_number: '4'
 title: Trial of offences under Bharatiya Nyaya Sanhita, 2023 and other laws
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Obligation

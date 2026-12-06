@@ -39,8 +39,6 @@ public; or
 (d) enter, for a period of three years from his last day in office, into a contract of service with,
 accept an appointment to a board of directors of, or accept an offer of employment with, an entity
 with which he had direct and significant official dealings during his term of office.
-javascript:fnOpenLinkPopUp('12340','377078');
-
 ## Provisos
 > Provided that nothing contained in this clause shall apply to any employment under the Central
 

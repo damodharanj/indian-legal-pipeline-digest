@@ -31,5 +31,3 @@ taken under the corresponding provisions of this Act.
 (3) The mention of particular matters in sub-section (2) shall not be held to prejudice or affect the
 general application of section 6 of the General Clauses Act, 1897 (10 of 1897), with regard to the effect of
 repeal.
-javascript:fnOpenLinkPopUp('782','15803');
-javascript:fnOpenLinkPopUp('490','28221');

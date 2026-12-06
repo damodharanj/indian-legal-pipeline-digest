@@ -3,28 +3,25 @@ type: section
 id: in-act-2023-bharatiya-nagarik-suraksha-sanhita-2023-sec-9
 act_id: IN-ACT-2023-bharatiya-nagarik-suraksha-sanhita-2023
 act_title: The Bharatiya Nagarik Suraksha Sanhita, 2023
-chapter: CHAPTER II
+chapter: General Provisions
 section_number: '9'
-title: Courts of Judicial Magistrates
+title: (1)
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Procedural
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 9: Courts of Judicial Magistrates
+# Section 9: (1)
 
-—(1) In every district there shall be established as many Courts of
-Judicial Magistrates of the first class and of the second class, and at such places, as the State Government
-may, after consultation with the High Court, by notification, specify:
-(2) The presiding officers of such Courts shall be appointed by the High Court.
-(3) The High Court may, whenever it appears to it to be expedient or necessary, confer the powers of a
-Judicial Magistrate of the first class or of the second class on any member of the Judicial Service of the
-State, functioning as a Judge in a Civil Court.
-
-## Provisos
-> Provided that the State Government may, after consultation with the High Court, establish, for any local area, one or more Special Courts of Judicial Magistrates of the first class or of the second class to try any particular case or particular class of cases, and where any such Special Court is established, no other Court of Magistrate in the local area shall have jurisdiction to try any case or class of cases for the trial of which such Special Court of Judicial Magistrate has been established.
-
+,
+,         :
+,            ,
+,
+,
+(2)
+(3)   ,                  ,

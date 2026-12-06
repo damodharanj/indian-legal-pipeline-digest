@@ -7,10 +7,11 @@ chapter: CHAPTER VI
 section_number: '27'
 title: Power to make rules by appropriate Government
 temporal:
-  enacted_date: 2005-01-01
+  enacted_date: 2005-06-15
+  commenced_date: 2005-10-12
   status: in_force
 jurisdiction: IN
-normative_type: Permission
+normative_type: Obligation
 classification: {}
 cross_references:
 - Section 4
@@ -18,6 +19,7 @@ cross_references:
 - Section 7
 - Section 13
 - Section 16
+- Section 19
 last_verified: 2026-11-28
 ---
 
@@ -25,9 +27,9 @@ last_verified: 2026-11-28
 
 —(1) The appropriate Government may, by
 notification in the Official Gazette, make rules to carry out the provisions of this Act.
-(2) In particular, and without prejudice to the generality of the foregoing power, such rules may
+(2)  In  particular,  and  without  prejudice  to  the  generality  of  the  foregoing  power,  such  rules  may
 provide for all or any of the following matters, namely:—
-(a) the cost of the medium or print cost price of the materials to be disseminated under
+(a)  the  cost  of  the  medium  or  print  cost  price  of  the  materials  to  be  disseminated  under
 sub-section (4) of section 4;
 (b) the fee payable under sub-section (1) of section 6;
 (c) the fee payable under sub-sections (1) and (5) of section 7;
@@ -38,3 +40,10 @@ Information Commissioners under sub-sections (1) and (2) of section 16;
 Commissioner and the Information Commissioners under sub-section (5) of section 13 and the State
 Chief Information Commissioner and the State Information Commissioners under sub-section (5) of
 section 16;]
+1.  Ins. by Act 24 of 2019, s.  4 (w.e.f. 24-10-2019).
+IndiaCode
+(d) the salaries and allowances payable to and the terms and conditions of service of the officers
+and other employees under sub-section (6) of section 13 and sub-section (6) of section 16;
+(e)  the  procedure  to  be  adopted  by  the  Central  Information  Commission  or  State  Information
+Commission, as the case may be, in deciding the appeals under sub-section (10) of section 19; and
+(f) any other matter which is required to be, or may be, prescribed.

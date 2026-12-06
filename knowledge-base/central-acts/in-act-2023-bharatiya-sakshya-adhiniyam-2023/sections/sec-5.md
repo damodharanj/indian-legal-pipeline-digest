@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '5'
 title: Facts which are occasion, cause or effect of facts in issue or relevant facts
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Procedural

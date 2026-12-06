@@ -495,3 +495,217 @@ fn test_lawyer_feedback_regressions() {
     assert_eq!(bns_103["cognizable"], true);
     assert_eq!(bns_103["bailable"], false);
 }
+
+#[test]
+fn test_dec_2026_report_accuracy_regressions() {
+    let db_path = PathBuf::from("data/statutes.db");
+    let kb_dir = PathBuf::from("knowledge-base");
+    let tools = LegalMCPTools::new(&db_path, &kb_dir).expect("MCP tools initialized");
+
+    // Issue #1: Repealed law must not outrank in_force law
+    for query in ["cheating", "sedition", "robbery"] {
+        let res = tools.search_statutes(query, None, None, None, 5);
+        let hits = res["results"].as_array().unwrap();
+        assert!(!hits.is_empty(), "Expected results for '{}'", query);
+        assert_eq!(
+            hits[0]["status"], "in_force",
+            "Top hit for '{}' should be in_force, got {:?}",
+            query, hits[0]
+        );
+    }
+
+    // Issue #2: Fuzzy (SymSpell), legal synonyms, and Hindi matching
+    let murdr = tools.search_statutes("murdr", None, None, None, 5);
+    assert!(!murdr["results"].as_array().unwrap().is_empty(), "murdr should match via SymSpell");
+
+    let lynch = tools.search_statutes("mob lynching", None, None, None, 5);
+    assert!(
+        lynch["results"].as_array().unwrap().iter().any(|r| r["section_number"] == "103"),
+        "mob lynching should surface BNS 103"
+    );
+
+    let quash = tools.search_statutes("quashing of FIR", None, None, None, 5);
+    assert!(
+        quash["results"].as_array().unwrap().iter().any(|r| r["section_number"] == "528"),
+        "quashing of FIR should surface BNSS 528"
+    );
+
+    let dying = tools.search_statutes("dying declaration", None, None, None, 5);
+    assert!(!dying["results"].as_array().unwrap().is_empty(), "dying declaration should return results");
+
+    let hit_run = tools.search_statutes("hit and run", None, None, None, 5);
+    assert!(
+        hit_run["results"].as_array().unwrap().iter().any(|r| r["section_number"] == "106"),
+        "hit and run should surface BNS 106"
+    );
+
+    let hindi = tools.search_statutes("हत्या की सजा", None, None, None, 5);
+    assert!(!hindi["results"].as_array().unwrap().is_empty(), "Hindi murder query should return results");
+
+    // Issue #3: Junk & missing sections fixed
+    let rti_7 = tools.get_section("rti", "7");
+    let rti_7_text = rti_7["content"].as_str().unwrap();
+    assert!(rti_7_text.contains("Disposal of request"));
+    assert!(rti_7_text.contains("thirty days"));
+
+    let rti_8 = tools.get_section("rti", "8");
+    assert!(rti_8["content"].as_str().unwrap().contains("Exemption from disclosure"));
+
+    let bnss_528 = tools.get_section("bnss", "528");
+    assert!(!bnss_528["content"].as_str().unwrap().contains("javascript:fnOpenLinkPopUp"));
+
+    let arb_29a = tools.get_section("arbitration act", "29A");
+    assert!(arb_29a["content"].as_str().unwrap().to_lowercase().contains("twelve months"));
+
+    let it_66a = tools.get_section("it act", "66A");
+    assert!(it_66a["content"].as_str().unwrap().contains("struck_down"));
+
+    // Issue #4: Companies Act, 2013 present (241, 135, search)
+    let comp_241 = tools.get_section("companies act", "241");
+    assert!(comp_241["error"].is_null(), "Companies Act 241 should exist");
+    let comp_135 = tools.get_section("companies act", "135");
+    assert!(comp_135["error"].is_null(), "Companies Act 135 should exist");
+    let opp = tools.search_statutes("oppression and mismanagement", None, None, None, 5);
+    assert!(
+        opp["results"].as_array().unwrap().iter().any(|r| r["section_number"] == "241"),
+        "oppression and mismanagement should return Companies Act 241"
+    );
+
+    // Issue #5: Cognizable / bailable flags (BNS 72, BNS 74, IPC 385)
+    let bns_72 = tools.search_statutes("S. 72 BNS", None, None, None, 1);
+    let bns_72_hit = &bns_72["results"].as_array().unwrap()[0];
+    assert_eq!(bns_72_hit["cognizable"], true);
+    assert_eq!(bns_72_hit["bailable"], true);
+    // Issue #10: Exact-citation result must have non-empty snippet
+    assert!(!bns_72_hit["snippet"].as_str().unwrap().is_empty());
+
+    let bns_74 = tools.search_statutes("BNS 74", None, None, None, 1);
+    let bns_74_hit = &bns_74["results"].as_array().unwrap()[0];
+    assert_eq!(bns_74_hit["cognizable"], true);
+    assert_eq!(bns_74_hit["bailable"], false);
+
+    let ipc_385 = tools.search_statutes("IPC 385", None, None, None, 1);
+    let ipc_385_hit = &ipc_385["results"].as_array().unwrap()[0];
+    assert_eq!(ipc_385_hit["cognizable"], true);
+    assert_eq!(ipc_385_hit["bailable"], true);
+
+    // Issue #6: Converter edge cases
+    let dotted = tools.resolve_citation("302 I.P.C.");
+    assert_eq!(dotted["canonical_id"], "IN-ACT-1860-45-SEC-302");
+    assert_eq!(dotted["successor_citations"][0]["section_number"], "103");
+
+    let missing_ipc = tools.resolve_citation("IPC 9999");
+    assert_eq!(missing_ipc["not_found"], true);
+
+    // Issue #7: Metadata enacted_date & commenced_date (not YYYY-01-01)
+    let bns_103 = tools.get_section("bns", "103");
+    let bns_103_text = bns_103["content"].as_str().unwrap();
+    assert!(bns_103_text.contains("enacted_date: 2023-12-25"));
+    assert!(bns_103_text.contains("commenced_date: 2024-07-01"));
+
+    // Issue #9: Act ID consistency (POSH IN-ACT-2013-14 works on both resolve and sections)
+    let posh_res = tools.resolve_citation("POSH 4");
+    assert_eq!(posh_res["act_id"], "IN-ACT-2013-14");
+    let posh_sec = tools.get_section("IN-ACT-2013-14", "4");
+    assert!(posh_sec["error"].is_null(), "IN-ACT-2013-14 should work on get_section");
+}
+
+#[tokio::test]
+async fn test_dec_2026_report_http_robustness() {
+    use axum::body::Body;
+    use axum::http::{Request, StatusCode};
+    use http_body_util::BodyExt;
+    use indian_legal_engine::api::create_router_with_economy;
+    use indian_legal_engine::api::economy_routes::EconomyState;
+    use indian_legal_engine::economy::{ApiMeterEngine, ClerkAuthVerifier, EconomyLedger, PaymentSlotRegistry};
+    use std::sync::Arc;
+    use tower::ServiceExt;
+
+    let db_path = PathBuf::from("data/statutes.db");
+    let kb_dir = PathBuf::from("knowledge-base");
+    let tools = Arc::new(LegalMCPTools::new(&db_path, &kb_dir).expect("tools init"));
+    if let Ok(conn) = tools.get_connection() {
+        let _ = EconomyLedger::init_schema(&conn);
+    }
+    let state = EconomyState {
+        tools,
+        clerk: Arc::new(ClerkAuthVerifier::from_env()),
+        slots: Arc::new(PaymentSlotRegistry::from_env()),
+        meter: Arc::new(ApiMeterEngine::with_require_api_key(false)),
+    };
+    let app = create_router_with_economy(state);
+
+    // 1. Empty query -> 400 JSON
+    let resp = app
+        .clone()
+        .oneshot(Request::builder().uri("/api/v1/search?q=").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
+    let body: serde_json::Value = serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert_eq!(body["code"], "EMPTY_QUERY");
+
+    // 2. limit=-1 -> 400 JSON (not raw text)
+    let resp = app
+        .clone()
+        .oneshot(Request::builder().uri("/api/v1/search?q=murder&limit=-1").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::BAD_REQUEST);
+    let body: serde_json::Value = serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert_eq!(body["code"], "INVALID_LIMIT");
+
+    // 3. limit=1000 -> capped at <= 50
+    let resp = app
+        .clone()
+        .oneshot(Request::builder().uri("/api/v1/search?q=murder&limit=1000").body(Body::empty()).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let body: serde_json::Value = serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert!(body["count"].as_u64().unwrap() <= 50);
+
+    // 4. Malformed FTS operators -> sanitized 200 (no SQLite engine error) or 400 JSON
+    let resp = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/search?q=theft%20OR%20(bail%20NEAR*")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let status = resp.status();
+    let body: serde_json::Value = serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert!(status == StatusCode::OK || status == StatusCode::BAD_REQUEST);
+    assert!(!body.to_string().contains("fts5: syntax error"));
+
+    // 5. Missing section 404 must NOT expose expected_path
+    let resp = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/statutes/IN-ACT-2023-45/sections/9999")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::NOT_FOUND);
+    let body: serde_json::Value = serde_json::from_slice(&resp.into_body().collect().await.unwrap().to_bytes()).unwrap();
+    assert!(body.get("expected_path").is_none());
+
+    // 6. Non-existent resolve -> 404 JSON
+    let resp = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/api/v1/resolve?citation=IPC%209999")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::NOT_FOUND);
+}

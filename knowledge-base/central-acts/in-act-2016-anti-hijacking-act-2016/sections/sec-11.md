@@ -24,11 +24,6 @@ last_verified: 2026-11-28
 deemed to have been included as extraditable offences and provided for in all the extradition treaties
 made by India with Convention countries and which extend to, and are binding on, India on the date
 of commencement of this Act.
-javascript:fnOpenLinkPopUp('2768','106932');
-javascript:fnOpenLinkPopUp('2768','106932');
-javascript:fnOpenLinkPopUp('783','16399');
-javascript:fnOpenLinkPopUp('783','16593');
-javascript:fnOpenLinkPopUp('783','16593');
 (2) For the purposes of the application of the Extradition Act, 1962 (34 of 1962) to offences under
 this Act, any aircraft registered in a Convention country shall, at any time while that aircraft is in
 service, be deemed to be within the jurisdiction of that country, whether or not it is for the time being

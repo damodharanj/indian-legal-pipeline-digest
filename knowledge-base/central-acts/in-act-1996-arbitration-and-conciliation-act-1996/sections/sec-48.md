@@ -7,7 +7,8 @@ chapter: CHAPTER I
 section_number: '48'
 title: Conditions for enforcement of foreign awards
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -22,11 +23,11 @@ last_verified: 2026-11-28
 # Section 48: Conditions for enforcement of foreign awards
 
 —(1) Enforcement of a foreign award may be
-refused, at the request of the party against whom it is invoked, only if that party furnishes to the court
+refused,  at the  request  of  the  party against  whom  it is  invoked,  only  if that party  furnishes to the  court
 proof that—
 (a) the parties to the agreement referred to in section 44 were, under the law applicable to them,
-under some incapacity, or the said agreement is not valid under the law to which the parties have
-subjected it or, failing any indication thereon, under the law of the country where the award was
+under  some  incapacity,  or  the  said  agreement  is  not  valid  under  the  law  to  which  the  parties  have
+subjected  it  or,  failing  any  indication  thereon,  under  the  law  of  the  country  where  the  award  was
 made; or
 (b) the party against whom the award is invoked was not given proper notice of the appointment
 of the arbitrator or of the arbitral proceedings or was otherwise unable to present his case; or
@@ -45,9 +46,10 @@ section 75 or section 81; or
 (iii) it is in conflict with the most basic notions of morality or justice.
 1. Subs. by Act 3 of 2016, s. 21, for the Explanation (w.e.f. 23-10-2015).
 2. Subs. by s. 22, ibid., for the Explanation (w.e.f. 23-10-2015).
+IndiaCode
 (3) If an application for the setting aside or suspension of the award has been made to a competent
 authority referred to in clause (e) of sub-section (1) the Court may, if it considers it proper, adjourn the
-decision on the enforcement of the award and may also, on the application of the party claiming
+decision  on  the  enforcement  of  the  award  and  may  also,  on  the  application  of  the  party  claiming
 enforcement of the award, order the other party to give suitable security.
 
 ## Provisos

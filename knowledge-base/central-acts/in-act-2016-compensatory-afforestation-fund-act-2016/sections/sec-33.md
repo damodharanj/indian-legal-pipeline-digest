@@ -22,7 +22,3 @@ finds necessary or expedient in the public interest, issue such policy directive
 or any State Authority, in writing and such policy directives shall be binding upon the National Authority
 or the State Authority, as the case may be.
 (2) The decision of the Central Government, whether a question is one of policy or not, shall be final.
-javascript:fnOpenLinkPopUp('784','17259');
-javascript:fnOpenLinkPopUp('','17277');
-javascript:fnOpenLinkPopUp('784','17259');
-javascript:fnOpenLinkPopUp('784','17277');

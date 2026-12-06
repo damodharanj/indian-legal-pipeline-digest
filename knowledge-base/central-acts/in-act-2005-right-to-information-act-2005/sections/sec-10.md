@@ -3,37 +3,40 @@ type: section
 id: in-act-2005-right-to-information-act-2005-sec-10
 act_id: IN-ACT-2005-right-to-information-act-2005
 act_title: The Right to Information Act, 2005
-chapter: CHAPTER VI
+chapter: CHAPTER II
 section_number: '10'
-title: Ins
+title: Severability
 temporal:
-  enacted_date: 2005-01-01
+  enacted_date: 2005-06-15
+  commenced_date: 2005-10-12
   status: in_force
 jurisdiction: IN
-normative_type: Procedural
+normative_type: Obligation
 classification: {}
+cross_references:
+- Section 19
 last_verified: 2026-11-28
 ---
 
-# Section 10: Ins
+# Section 10: Severability
 
-by notification No. G.S.R. 673(E) dated 8-7-2016.
-STATEMENT OF OBJECTS AND REASONS
-In order to ensure greater and more effective access to information, the Government resolved
-that the Freedom of Information Act, 2002 enacted by the Parliament needs to be made more
-progressive, participatory and meaningful. The National Advisory Council deliberated on the
-issue and suggested certain important changes to be incorporated in the existing Act to ensure
-smoother and greater access to information. The Government examined the suggestions made by
-the National Advisory Council and others and decided to make a number of changes in the law.
-The important changes proposed to be incorporated, inter alia, include establishment of an
-appellate machinery with investigating powers to review decisions of the Public Information
-Officers; penal provisions for failure to provide information as per law; provisions to ensure
-maximum disclosure and minimum exemptions, consistent with the constitutional provisions,
-and effective mechanism for access to information and disclosure by authorities, etc. In view of
-significant changes proposed in the existing Act, the Government also decided to repeal the
-Freedom of Information Act, 2002. The proposed legislation will provide an effective framework
-for effectuating the right of information recognized under Article 19 of the Constitution of India.
-The Bill seeks to achieve the above objects.
-SURESH PACHOURI.
-NEW DELHI;
-The 18th December, 2004
+—(1) Where a request for access to information is rejected on the ground that it is in
+relation to information which is exempt from disclosure, then, notwithstanding anything contained in this
+Act, access may be provided to that part of the record which does not contain any information which is
+exempt from disclosure under this Act and which can reasonably be severed from any part that contains
+exempt information.
+(2)  Where  access  is  granted  to  a  part  of  the  record  under  sub-section  (1),  the  Central  Public
+Information  Officer  or  State  Public  Information  Officer,  as  the  case  may  be,  shall  give  a  notice  to  the
+applicant, informing—
+(a)  that  only  part  of  the  record  requested,  after  severance  of  the  record  containing  information
+which is exempt from disclosure, is being provided;
+(b) the reasons for the decision, including any findings on any material question of fact, referring
+to the material on which those findings were based;
+(c) the name and designation of the person giving the decision;
+(d) the details of the fees calculated by him or her and the amount of fee which the applicant is
+required to deposit; and
+(e) his or her rights with respect to review of the decision regarding non-disclosure of part of the
+information, the amount of fee charged or the form of access provided, including the particulars of the
+senior officer specified under sub-section (1) of section 19 or the Central Information Commission or
+the  State  Information  Commission,  as  the  case  may  be,  time  limit,  process  and  any  other  form  of
+access.

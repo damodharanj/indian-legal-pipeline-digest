@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '13'
 title: Facts bearing on question whether act was accidental or intentional
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Obligation

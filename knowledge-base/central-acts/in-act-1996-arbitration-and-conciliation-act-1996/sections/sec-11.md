@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '11'
 title: Appointment of arbitrators
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -20,7 +21,7 @@ last_verified: 2026-11-28
 
 # Section 11: Appointment of arbitrators
 
-—(1) A person of any nationality may be an arbitrator, unless
+—(1)  A  person  of  any  nationality  may  be  an  arbitrator,  unless
 otherwise agreed by the parties.
 (2) Subject to sub-section (6), the parties are free to agree on a procedure for appointing the arbitrator
 or arbitrators.
@@ -34,6 +35,7 @@ from the other party; or
 date of their appointment,
 1. S. 9 shall be renumbered as sub-section (1) thereof by s. 5, Act 3 of 2016 (w.e.f. 23-10-2015).
 2. Ins. by s. 5, ibid. (w.e.f. 23-10-2015).
+IndiaCode
 the appointment shall be made, upon request of a party, by 1[the Supreme Court or, as the case may be,
 the High Court or any person or institution designated by such Court];
 (5) Failing any agreement referred to in sub-section (2), in an arbitration with a sole arbitrator, if the
@@ -46,8 +48,8 @@ as the case may be, the High Court or any person or institution designated by su
 that procedure; or
 (c) a person, including an institution, fails to perform any function entrusted to him or it under
 that procedure,
-a party may request 1[the Supreme Court or, as the case may be, the High Court or any person or
-institution designated by such Court] to take the necessary measure, unless the agreement on the
+a  party  may  request  1[the  Supreme  Court  or,  as  the  case  may  be,  the  High  Court  or  any  person  or
+institution  designated  by  such  Court]  to  take  the  necessary  measure,  unless  the  agreement  on  the
 appointment procedure provides other means for securing the appointment.
 2[(6A) The Supreme Court or, as the case may be, the High Court, while considering any application
 under sub-section (4) or sub-section (5) or sub-section (6), shall, notwithstanding any judgment, decree or
@@ -55,22 +57,23 @@ order of any Court, confine to the examination of the existence of an arbitratio
 (6B) The designation of any person or institution by the Supreme Court or, as the case may be, the
 High Court, for the purposes of this section shall not be regarded as a delegation of judicial power by the
 Supreme Court or the High Court.]
-(7) A decision on a matter entrusted by sub-section (4) or sub-section (5) or sub-section (6) to 3[the
-Supreme Court or, as the case may be, the High Court or the person or institution designated by such
+(7) A decision on a matter entrusted by sub-section (4) or sub-section (5) or sub-section (6) to
+3[the
+Supreme  Court  or,  as  the  case  may  be,  the  High  Court  or  the  person  or  institution  designated  by  such
 Court is final and no appeal including Letters Patent Appeal shall lie against such decision].
 4[(8) The Supreme Court or, as the case may be, the High Court or the person or institution designated
-by such Court, before appointing an arbitrator, shall seek a disclosure in writing from the prospective
+by  such  Court,  before  appointing  an  arbitrator,  shall  seek  a  disclosure  in  writing  from  the  prospective
 arbitrator in terms of sub-section (1) of section 12, and have due regard to—
 (a) any qualifications required for the arbitrator by the agreement of the parties; and
 (b) the contents of the disclosure and other considerations as are likely to secure the appointment
 of an independent and impartial arbitrator.]
-(9) In the case of appointment of sole or third arbitrator in an international commercial arbitration,
+(9)  In the  case of appointment  of  sole  or  third  arbitrator  in  an  international  commercial arbitration,
 5[the Supreme Court or the person or institution designated by that Court] may appoint an arbitrator of a
 nationality other than the nationalities of the parties where the parties belong to different nationalities.
 6[(10) The Supreme Court or, as the case may be, the High Court, may make such scheme as the said
 Court may deem appropriate for dealing with matters entrusted by sub-section (4) or sub-section (5) or
 sub-section (6), to it.]
-(11) Where more than one request has been made under sub-section (4) or sub-section (5) or
+(11)  Where  more  than  one  request  has  been  made  under  sub-section  (4)  or  sub-section  (5)  or
 sub-section (6) to the Chief Justices of different High Courts or their designates, 7[different High Courts
 or their designates, the High Court or its designate to whom the request has been first made] under the
 relevant sub-section shall alone be competent to decide on the request.
@@ -82,6 +85,7 @@ relevant sub-section shall alone be competent to decide on the request.
 6. Subs. by s. 6, ibid., for sub-section (10) (w.e.f. 23-10-2015).
 7. Subs. by s. 6, ibid., for “the Chief Justices of different High Courts or their designates, the Chief Justice or his designate to
 whom the request has been first made” (w.e.f 23-10-2015).
+IndiaCode
 1[(12) (a) Where the matters referred to in sub-sections (4), (5), (6), (7), (8) and sub-section (10) arise
 in an international commercial arbitration, the reference to the “Supreme Court or, as the case may be, the
 High Court” in those sub-sections shall be construed as a reference to the “Supreme Court”; and
@@ -94,7 +98,7 @@ itself is the Court referred to in that clause, to that High Court.]
 disposed of by the Supreme Court or the High Court or the person or institution designated by such Court,
 as the case may be, as expeditiously as possible and an endeavour shall be made to dispose of the matter
 within a period of sixty days from the date of service of notice on the opposite party.
-(14) For the purpose of determination of the fees of the arbitral tribunal and the manner of its
+(14)  For  the  purpose  of  determination  of  the  fees  of  the  arbitral  tribunal  and  the  manner  of  its
 payment to the arbitral tribunal, the High Court may frame such rules as may be necessary, after taking
 into consideration the rates specified in the Fourth Schedule.
 

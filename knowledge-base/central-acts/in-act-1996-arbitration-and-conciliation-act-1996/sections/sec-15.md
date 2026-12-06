@@ -7,7 +7,8 @@ chapter: CHAPTER IV
 section_number: '15'
 title: Termination of mandate and substitution of arbitrator
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -30,6 +31,7 @@ to the rules that were applicable to the appointment of the arbitrator being rep
 hearings previously held may be repeated at the discretion of the arbitral tribunal.
 1. Ins. by Act 3 of 2016, s. 8 (w.e.f. 23-10-2015).
 2. Subs. by s. 9, ibid., for “The mandate of an arbitrator shall terminate if” (w.e.f. 23-10-2015).
+IndiaCode
 (4) Unless otherwise agreed by the parties, an order or ruling of the arbitral tribunal made prior to the
 replacement of an arbitrator under this section shall not be invalid solely because there has been a change
 in the composition of the arbitral tribunal.

@@ -18,5 +18,4 @@ last_verified: 2026-11-28
 # Section 6: Subs
 
 by the A.O. 1937 for s. 17.
-javascript:fnOpenLinkPopUp('2013','77761');
 IV.—PENALTIES AND CRIMINAL PROCEDURE

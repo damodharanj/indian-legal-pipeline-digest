@@ -3,18 +3,20 @@ type: section
 id: in-act-2005-right-to-information-act-2005-sec-3
 act_id: IN-ACT-2005-right-to-information-act-2005
 act_title: The Right to Information Act, 2005
-chapter: CHAPTER VI
+chapter: CHAPTER II
 section_number: '3'
-title: Subs
+title: Right  to  information
 temporal:
-  enacted_date: 2005-01-01
+  enacted_date: 2005-06-15
+  commenced_date: 2005-10-12
   status: in_force
 jurisdiction: IN
-normative_type: Procedural
+normative_type: Obligation
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 3: Subs
+# Section 3: Right  to  information
 
-by notification No. G.S.R. 319(E), dated 4-5-2021.
+—Subject  to the  provisions  of this  Act,  all  citizens  shall  have  the right to
+information.

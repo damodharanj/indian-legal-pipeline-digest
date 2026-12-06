@@ -7,13 +7,16 @@ chapter: CHAPTER V
 section_number: '72'
 title: Disclosure of identity of victim of certain offences, etc
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
 classification:
-  cognizable: false
+  cognizable: true
   bailable: true
+  compoundable: false
+  triable_by: Any Magistrate
 cross_references:
 - Section 64
 - Section 65

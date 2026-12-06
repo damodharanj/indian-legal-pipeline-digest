@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '62'
 title: Special provisions as to evidence relating to electronic record
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Permission

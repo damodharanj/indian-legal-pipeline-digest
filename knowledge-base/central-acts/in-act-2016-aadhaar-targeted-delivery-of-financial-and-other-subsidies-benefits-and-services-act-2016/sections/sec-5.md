@@ -18,5 +18,3 @@ last_verified: 2026-11-28
 # Section 5: Subs
 
 by Act 14 of 2019, s. 19, for “One year” (w.e.f. 25-7-2019).
-javascript:fnOpenLinkPopUp('816','23532');
-javascript:fnOpenLinkPopUp('816','23556');

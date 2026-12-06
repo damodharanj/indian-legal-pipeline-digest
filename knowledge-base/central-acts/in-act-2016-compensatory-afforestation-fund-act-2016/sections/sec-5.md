@@ -27,9 +27,6 @@ hoc Authority and the interest accrued thereon, shall be transferred to the Stat
 such state under sub-section (1) of section 4;
 (b) the balance ten per cent. of all monies collected by the States and Union territory
 Administrations, which has been placed under the ad hoc Authority and the interest accrued thereon,
-javascript:fnOpenLinkPopUp('823','23950');
-javascript:fnOpenLinkPopUp('823','23962');
-javascript:fnOpenLinkPopUp('823','23975');
 and all fresh accrual to the National Fund, as provided in sub-section (4) of section 3, and the interest
 accrued thereon, shall be utilised for meeting—
 (i) the non-recurring and recurring expenditure for the management of the National Authority

@@ -7,7 +7,8 @@ chapter: CHAPTER II.––OF THE RELEVANCY OF FACTS
 section_number: '19'
 title: Admissions by persons whose position must be proved as against party to suit
 temporal:
-  enacted_date: 1872-01-01
+  enacted_date: 1872-03-15
+  commenced_date: 1872-09-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

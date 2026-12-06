@@ -29,4 +29,3 @@ used in the commission of such offence; or
 to the crew or passengers in connection with the commission of such offence,
 the Designated Court shall presume, unless the contrary is proved, that the accused has committed
 such offence.
-javascript:fnOpenLinkPopUp('783','17459');

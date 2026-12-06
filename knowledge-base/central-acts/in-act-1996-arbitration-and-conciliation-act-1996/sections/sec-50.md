@@ -7,7 +7,8 @@ chapter: CHAPTER I
 section_number: '50'
 title: Appealable orders
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -20,7 +21,7 @@ last_verified: 2026-11-28
 
 # Section 50: Appealable orders
 
-—(1) 1[Notwithstanding anything contained in any other law for the time
+—(1) 1[Notwithstanding  anything  contained  in  any  other  law  for  the  time
 being in force, an appeal] shall lie from the order refusing to—
 (a) refer the parties to arbitration under section 45;
 (b) enforce a foreign award under section 48,

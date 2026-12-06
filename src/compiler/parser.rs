@@ -79,11 +79,11 @@ impl StatuteParser {
     /// Extracts chapters and sections from substantive statutory text
     fn extract_sections(act_title: &str, text: &str) -> Vec<ParsedSection> {
         let re_sec_header = Regex::new(
-            r"(?m)^\s*(?:\d*\[)?(\d+[A-Z]?)\.\s+([A-Z][^—\-–\n]+?)(?:[—\-–]+|\.)(?:\s*)(.*)$"
+            r"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s+([A-Z][^—\-–\n]+?)(?:[—\-–]+|\.)(?:\s*)(.*)$"
         ).unwrap();
         let re_chapter = Regex::new(r"(?im)^\s*(CHAPTER\s+[IVXLCDM\d]+[^\n]*)").unwrap();
         let re_schedule = Regex::new(
-            r"(?im)^\s*(?:THE\s+)?(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH)\s+)?SCHEDULE(?:\s+[IVXLCDM\d]+)?\s*$"
+            r"(?m)^\s*(?:THE\s+)?(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH)\s+)?SCHEDULE(?:\s+[IVXLCDM\d]+)?\s*$"
         ).unwrap();
 
         let mut sections = Vec::new();
@@ -117,10 +117,21 @@ impl StatuteParser {
             // Check if this line starts a new section
             if let Some(caps) = re_sec_header.captures(trimmed) {
                 let next_num = caps.get(1).unwrap().as_str().trim().to_string();
+                let next_title = caps
+                    .get(2)
+                    .unwrap()
+                    .as_str()
+                    .split_whitespace()
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                // Reject footnote lines (e.g. "7. Omitted by G.S.R...", "8. Added by notification...")
+                if Self::is_footnote_header(&next_title) {
+                    continue;
+                }
                 // Skip if a Schedule/footnote duplicate tries to reuse an already-parsed section number
                 if seen_sections.contains(&next_num) {
                     if current_sec_num.is_some() && !Self::is_noise_line(trimmed) {
-                        current_body_lines.push(trimmed.to_string());
+                        current_body_lines.push(Self::clean_line_artifacts(trimmed));
                     }
                     continue;
                 }
@@ -140,15 +151,18 @@ impl StatuteParser {
                 }
 
                 current_sec_num = Some(next_num);
-                current_sec_title = Some(caps.get(2).unwrap().as_str().trim().to_string());
+                current_sec_title = Some(next_title);
                 let remaining = caps.get(3).map(|m| m.as_str().trim()).unwrap_or("");
-                if !remaining.is_empty() {
-                    current_body_lines.push(remaining.to_string());
+                if !remaining.is_empty() && !Self::is_noise_line(remaining) {
+                    current_body_lines.push(Self::clean_line_artifacts(remaining));
                 }
             } else if current_sec_num.is_some() {
                 // Ignore standalone footnote markers or page header noise
                 if !Self::is_noise_line(trimmed) {
-                    current_body_lines.push(trimmed.to_string());
+                    let cleaned = Self::clean_line_artifacts(trimmed);
+                    if !cleaned.is_empty() {
+                        current_body_lines.push(cleaned);
+                    }
                 }
             }
         }
@@ -209,12 +223,44 @@ impl StatuteParser {
         sections
     }
 
+    fn is_footnote_header(title: &str) -> bool {
+        let lower = title.trim().to_lowercase();
+        let prefixes = [
+            "omitted by",
+            "subs. by",
+            "substituted by",
+            "ins. by",
+            "inserted by",
+            "added by",
+            "rep. by",
+            "repealed by",
+            "the words",
+            "s.r.",
+            "g.s.r.",
+            "s.o.",
+            "w.e.f.",
+            "prior to",
+            "for \"",
+            "certain words",
+        ];
+        prefixes.iter().any(|p| lower.starts_with(p))
+    }
+
+    fn clean_line_artifacts(line: &str) -> String {
+        let re_js = Regex::new(r"(?i)javascript:fnOpenLinkPopUp\([^)]*\);?").unwrap();
+        re_js.replace_all(line, "").trim().to_string()
+    }
+
     fn is_noise_line(line: &str) -> bool {
         // e.g. standalone numbers "12", "India Code", "[As on..."
         if line.chars().all(|c| c.is_ascii_digit()) {
             return true;
         }
         if line.starts_with("---") || line.starts_with("===") {
+            return true;
+        }
+        let lower = line.to_ascii_lowercase();
+        if lower.starts_with("javascript:fnopenlinkpopup") {
             return true;
         }
         false
@@ -358,12 +404,96 @@ impl StatuteParser {
     }
 }
 
+pub fn act_temporal_dates(act_id: &str, enacted_year: u32, preamble: &str) -> (Option<String>, Option<String>) {
+    let lower = act_id.to_lowercase();
+    let known = if lower.contains("bharatiya-nyaya-sanhita") || lower == "in-act-2023-45" {
+        Some(("2023-12-25", Some("2024-07-01")))
+    } else if lower.contains("bharatiya-nagarik-suraksha-sanhita") || lower == "in-act-2023-46" {
+        Some(("2023-12-25", Some("2024-07-01")))
+    } else if lower.contains("bharatiya-sakshya-adhiniyam") || lower == "in-act-2023-47" {
+        Some(("2023-12-25", Some("2024-07-01")))
+    } else if lower.contains("indian-penal-code") || lower == "in-act-1860-45" {
+        Some(("1860-10-06", Some("1862-01-01")))
+    } else if lower.contains("code-of-criminal-procedure") || lower == "in-act-1974-02" {
+        Some(("1974-01-25", Some("1974-04-01")))
+    } else if lower.contains("indian-evidence-act") || lower == "in-act-1872-01" {
+        Some(("1872-03-15", Some("1872-09-01")))
+    } else if lower.contains("constitution-of-india") || lower == "in-constitution-1950" {
+        Some(("1949-11-26", Some("1950-01-26")))
+    } else if lower.contains("companies-act-2013") || lower == "in-act-2013-18" {
+        Some(("2013-08-29", Some("2013-09-12")))
+    } else if lower.contains("right-to-information") || lower == "in-act-2005-22" {
+        Some(("2005-06-15", Some("2005-10-12")))
+    } else if lower.contains("information-technology") || lower == "in-act-2000-21" {
+        Some(("2000-06-09", Some("2000-10-17")))
+    } else if lower.contains("arbitration-and-conciliation") || lower == "in-act-1996-26" {
+        Some(("1996-08-16", Some("1996-08-22")))
+    } else if lower.contains("negotiable-instruments") || lower == "in-act-1881-26" {
+        Some(("1881-12-09", Some("1882-03-01")))
+    } else if lower.contains("insolvency-and-bankruptcy") || lower == "in-act-2016-31" {
+        Some(("2016-05-28", Some("2016-08-05")))
+    } else if lower.contains("digital-personal-data-protection") || lower == "in-act-2023-22" {
+        Some(("2023-08-11", None))
+    } else if lower.contains("sexual-harassment-of-women") || lower == "in-act-2013-14" {
+        Some(("2013-04-22", Some("2013-12-09")))
+    } else if lower.contains("domestic-violence") || lower == "in-act-2005-43" {
+        Some(("2005-09-13", Some("2006-10-26")))
+    } else if lower.contains("protection-of-children") || lower == "in-act-2012-32" {
+        Some(("2012-06-19", Some("2012-11-14")))
+    } else if lower.contains("consumer-protection") || lower == "in-act-2019-35" {
+        Some(("2019-08-09", Some("2020-07-20")))
+    } else if lower.contains("central-goods-and-services") || lower == "in-act-2017-12" {
+        Some(("2017-04-12", Some("2017-07-01")))
+    } else if lower.contains("specific-relief") || lower == "in-act-1963-47" {
+        Some(("1963-12-13", Some("1964-03-01")))
+    } else {
+        None
+    };
+
+    if let Some((enacted, commenced)) = known {
+        return (Some(enacted.to_string()), commenced.map(|s| s.to_string()));
+    }
+
+    // Try parsing bracketed assent date from Indian bare act preamble: e.g. "[25th December, 2023.]"
+    if let Some(parsed) = parse_preamble_assent_date(preamble) {
+        return (Some(parsed), None);
+    }
+
+    (Some(format!("{}-01-01", enacted_year)), None)
+}
+
+fn parse_preamble_assent_date(preamble: &str) -> Option<String> {
+    let re = Regex::new(
+        r"\[(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December),?\s+(\d{4})\.?\]"
+    ).ok()?;
+    let caps = re.captures(preamble)?;
+    let day: u32 = caps.get(1)?.as_str().parse().ok()?;
+    let month = match caps.get(2)?.as_str() {
+        "January" => 1,
+        "February" => 2,
+        "March" => 3,
+        "April" => 4,
+        "May" => 5,
+        "June" => 6,
+        "July" => 7,
+        "August" => 8,
+        "September" => 9,
+        "October" => 10,
+        "November" => 11,
+        "December" => 12,
+        _ => return None,
+    };
+    let year: u32 = caps.get(3)?.as_str().parse().ok()?;
+    Some(format!("{:04}-{:02}-{:02}", year, month, day))
+}
+
 pub fn convert_parsed_section_to_okf(
     act: &ParsedAct,
     sec: &ParsedSection,
     act_slug: &str,
 ) -> OKFSectionDocument {
     let sec_id = format!("{}-sec-{}", act_slug, sec.section_number.to_lowercase());
+    let (enacted_date, commenced_date) = act_temporal_dates(&act.act_id, act.enacted_year, &act.preamble);
 
     OKFSectionDocument {
         metadata: OKFSectionMetadata {
@@ -375,8 +505,8 @@ pub fn convert_parsed_section_to_okf(
             section_number: sec.section_number.clone(),
             title: sec.title.clone(),
             temporal: TemporalValidity {
-                enacted_date: Some(format!("{}-01-01", act.enacted_year)),
-                commenced_date: None,
+                enacted_date,
+                commenced_date,
                 repealed_date: None,
                 status: "in_force".to_string(),
                 repealed_predecessor: None,

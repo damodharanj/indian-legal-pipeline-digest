@@ -1,0 +1,75 @@
+# Civil, Property, Family & Statutory Concept Clusters
+clusters:
+  - id: landlord_tenant
+    terms:
+      - landlord
+      - lessor
+      - owner of premises
+  - id: tenant_lessee
+    terms:
+      - tenant
+      - lessee
+      - occupant
+  - id: lock_out_eviction
+    terms:
+      - lock out
+      - dispossessed without due process
+      - eviction without decree
+      - wrongful restraint
+      - eviction
+      - dispossession
+      - recovery of possession
+  - id: flat_cancellation
+    terms:
+      - flat cancellation
+      - revocation of allotment
+      - cancellation of agreement for sale
+      - promoter default
+  - id: injunction_stay
+    terms:
+      - stay order
+      - temporary injunction
+      - perpetual injunction
+      - mandatory injunction
+      - stay of proceedings
+  - id: specific_performance
+    terms:
+      - specific performance
+      - specific performance of contract
+      - enforceability of contracts
+  - id: pecuniary_jurisdiction_cpa
+    terms:
+      - pecuniary jurisdiction
+      - pecuniary jurisdiction of district commission
+      - district commission
+      - value of goods or services paid as consideration
+  - id: rti_time_limit
+    terms:
+      - rti time limit
+      - time limit to provide information
+      - thirty days
+      - disposal of request
+      - forty-eight hours
+  - id: rti_exemption
+    terms:
+      - exemption from disclosure
+      - exemption from disclosure of information
+      - obligation to give any citizen
+  - id: domestic_violence_protection
+    terms:
+      - protection order
+      - protection order domestic violence
+      - aggrieved person
+      - committing any act of domestic violence
+  - id: maintenance_alimony
+    terms:
+      - alimony
+      - permanent alimony and maintenance
+      - order for maintenance
+      - maintenance of wives children and parents
+  - id: water_damage_insurance
+    terms:
+      - water damage
+      - consequential loss
+      - hydrostatic lock
+      - peril of flood and storm

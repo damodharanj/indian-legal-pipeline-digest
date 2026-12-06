@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '40'
 title: Commencement and continuance of right of private defence of body
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Permission

@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '57'
 title: Conditions for enforcement of foreign awards
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -20,7 +21,7 @@ last_verified: 2026-11-28
 
 # Section 57: Conditions for enforcement of foreign awards
 
-—(1) In order that a foreign award may be
+—(1)  In  order  that  a  foreign  award  may  be
 enforceable under this Chapter, it shall be necessary that—
 (a) the award has been made in pursuance of a submission to arbitration which is valid under the
 law applicable thereto;
@@ -41,22 +42,23 @@ section 75 or section 81; or
 (2) Even if the conditions laid down in sub-section (1) are fulfilled, enforcement of the award shall be
 refused if the Court is satisfied that—
 (a) the award has been annulled in the country in which it was made;
-(b) the party against whom it is sought to use the award was not given notice of the
+(b)  the  party  against  whom  it  is  sought  to  use  the  award  was  not  given  notice  of  the
 arbitration proceedings in sufficient time to enable him to present his case; or that, being under a
 legal incapacity, he was not properly represented;
 1. Subs. by Act 3 of 2016, s. 23, for the Explanation (w.e.f. 23-10-2015).
 2. Subs. by s. 24, ibid., for the Explanation (w.e.f. 23-10-2015).
+IndiaCode
 (c) the award does not deal with the differences contemplated by or falling within the terms
 of the submission to arbitration or that it contains decisions on matters beyond the scope of the
 submission to arbitration:
-(3) If the party against whom the award has been made proves that under the law governing the
-arbitration procedure there is a ground, other than the grounds referred to in clauses (a) and (c) of
+(3)  If  the  party  against  whom  the  award  has  been  made  proves  that  under  the  law  governing  the
+arbitration  procedure  there  is  a  ground,  other  than  the  grounds  referred  to  in  clauses  (a)  and  (c)  of
 sub-section (1) and clauses (b) and (c) of sub-section (2)entitling him to contest the validity of the award,
 the Court may, if it thinks fit, either refuse enforcement of the award or adjourn the consideration thereof,
 giving such party a reasonable time within which to have the award annulled by the competent tribunal.
 
 ## Provisos
-> Provided that if the award has not covered all the differences submitted to the arbitral tribunal, the Court may, if it thinks fit, postpone such enforcement or grant it subject to such guarantee as the Court may decide.
+> Provided that  if the  award has  not  covered  all  the differences  submitted to the  arbitral  tribunal,  the Court may, if it thinks fit, postpone such enforcement or grant it subject to such guarantee as the Court may decide.
 
 
 ## Explanations

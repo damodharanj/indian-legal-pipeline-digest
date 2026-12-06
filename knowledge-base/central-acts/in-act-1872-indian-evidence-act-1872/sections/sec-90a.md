@@ -7,7 +7,8 @@ chapter: CHAPTER VI.––OF THE EXCLUSION OF ORAL BY DOCUMENTARY EVIDENCE
 section_number: 90A
 title: Presumption  as  to  electronic  records  five  years  old
 temporal:
-  enacted_date: 1872-01-01
+  enacted_date: 1872-03-15
+  commenced_date: 1872-09-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

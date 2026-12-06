@@ -89,8 +89,6 @@ society equally with others;
 (t) “person with disability having high support needs” means a person with benchmark disability
 certified under clause (a) of sub-section (2) of section 58 who needs high support;
 (u) “prescribed” means prescribed by rules made under this Act;
-javascript:fnOpenLinkPopUp('12340','377078');
-javascript:fnOpenLinkPopUp('784','17207');
 (v) “private establishment” means a company, firm, cooperative or other society, associations,
 trust, agency, institution, organisation, union, factory or such other establishment as the appropriate
 Government may, by notification, specify;

@@ -7,7 +7,8 @@ chapter: General Provisions
 section_number: '4'
 title: The  words  “except  the  State  of  Jammu  and  Kashmir”  omitted  by  Act  34  of  2019,  s
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

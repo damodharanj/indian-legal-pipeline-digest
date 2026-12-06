@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '6'
 title: Classes of Criminal Courts
 temporal:
-  enacted_date: 1974-01-01
+  enacted_date: 1974-01-25
+  commenced_date: 1974-04-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

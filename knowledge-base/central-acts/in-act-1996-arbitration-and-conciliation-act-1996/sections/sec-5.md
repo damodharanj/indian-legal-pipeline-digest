@@ -7,7 +7,8 @@ chapter: CHAPTER I
 section_number: '5'
 title: Extent of judicial intervention
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,6 +18,6 @@ last_verified: 2026-11-28
 
 # Section 5: Extent of judicial intervention
 
-—Notwithstanding anything contained in any other law for the
+—Notwithstanding  anything  contained  in  any  other  law  for  the
 time being in force, in matters governed by this Part, no judicial authority shall intervene except where so
 provided in this Part.

@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '8'
 title: Formation of companies with charitable objects, etc
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-08-29
+  commenced_date: 2013-09-12
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -27,7 +28,7 @@ Act as a limited company—
 welfare, religion, charity, protection of environment or any such other object;
 (b) intends to apply its profits, if any, or other income in promoting its objects; and
 (c) intends to prohibit the payment of any dividend to its members,
-the Central Government may, by licence issued in such manner as may be prescribed, and on such
+the  Central  Government  may,  by  licence  issued  in  such  manner  as  may  be  prescribed,  and  on  such
 conditions as it deems fit, allow that person or association of persons to be registered as a limited company
 under this section without the addition to its name of the word “Limited”, or as the case may be, the words
 “Private Limited”, and thereupon the Registrar shall, on application, in the prescribed form, register such
@@ -41,10 +42,10 @@ articles except with the previous approval of the Central Government.
 after complying with such conditions as may be prescribed.
 (5) Where it is proved to the satisfaction of the Central Government that a limited company registered
 under this Act or under any previous company law has been formed with any of the objects specified in
-clause (a) of sub-section (1) and with the restrictions and prohibitions as mentioned respectively in clauses
-(b) and (c) of that sub-section, it may, by licence, allow the company to be registered under this section
-subject to such conditions as the Central Government deems fit and to change its name by omitting the
-word “Limited”, or as the case may be, the words “Private Limited” from its name and thereupon the
+clause  (a)  of  sub-section  (1)  and  with  the  restrictions  and  prohibitions  as  mentioned  respectively  in
+clauses (b) and (c) of that sub-section, it may, by licence, allow the company to be registered under this
+section subject to such conditions as the Central Government deems fit and to change its name by omitting
+the word “Limited”, or as the case may be, the words “Private Limited” from its name and thereupon the
 Registrar shall, on application, in the prescribed form, register such company under this section and all the
 provisions of this section shall apply to that company.
 (6) The Central Government may, by order, revoke the licence granted to a company registered under
@@ -55,39 +56,38 @@ action against the company under this Act, direct the company to convert its sta
 add the word” Limited” or the words “Private Limited”, as the case may be, to its name and thereupon the
 Registrar shall, without prejudice to any action that may be taken under sub-section (7), on application, in
 the prescribed form, register the company accordingly:
-being heard:
 (7) Where a licence is revoked under sub-section (6), the Central Government may, by order, if it is
 satisfied that it is essential in the public interest, direct that the company be wound up under this Act or
 amalgamated with another company registered under this section:
-being heard.
+IndiaCode
 (8) Where a licence is revoked under sub-section (6) and where the Central Government is satisfied
-that it is essential in the public interest that the company registered under this section should be
-amalgamated with another company registered under this section and having similar objects, then,
-notwithstanding anything to the contrary contained in this Act, the Central Government may, by order,
+that  it  is  essential  in  the  public  interest  that  the  company  registered  under  this  section  should  be
+amalgamated  with  another  company  registered  under  this  section  and  having  similar  objects,  then,
+notwithstanding  anything to  the  contrary  contained in  this  Act,  the  Central  Government may,  by  order,
 provide for such amalgamation to form a single company with such constitution, properties, powers, rights,
 interest, authorities and privileges and with such liabilities, duties and obligations as may be specified in
 the order.
 (9) If on the winding up or dissolution of a company registered under this section, there remains, after
 the satisfaction of its debts and liabilities, any asset, they may be transferred to another company registered
 under this section and having similar objects, subject to such conditions as the Tribunal may impose, or
-may be sold and proceeds thereof credited to 1[Insolvency and Bankruptcy Fund formed under section 224
+may be sold and proceeds thereof credited to
+1[Insolvency and Bankruptcy Fund formed under section 224
 of the Insolvency and Bankruptcy Code, 2016 (31 of 2016)].
 (10) A company registered under this section shall amalgamate only with another company registered
 under this section and having similar objects.
-(11) If a company makes any default in complying with any of the requirements laid down in this
+(11)  If  a  company makes  any  default  in  complying with  any  of the  requirements  laid  down  in  this
 section, the company shall, without prejudice to any other action under the provisions of this section, be
 punishable with fine which shall not be less than ten lakh rupees but which may extend to one crore rupees
-and the directors and every officer of the company who is in default shall be punishable 2*** with fine
-which shall not be less than twenty-five thousand rupees but which may extend to 3[twenty-five lakh
+and the directors and every officer of the company who is in default shall be punishable  2*** with fine
+which  shall  not  be  less  than  twenty-five  thousand  rupees  but  which  may  extend  to  3[twenty-five  lakh
 rupees]:
-officer in default shall be liable for action under section 447.
 
 ## Provisos
-> Provided that no such order shall be made unless the company is given a reasonable opportunity of
+> Provided that no such order shall be made unless the company is given a reasonable opportunity of being heard:
 
 > Provided further that a copy of every such order shall be given to the Registrar.
 
-> Provided that no such order shall be made unless the company is given a reasonable opportunity of
+> Provided that no such order shall be made unless the company is given a reasonable opportunity of being heard.
 
-> Provided that when it is proved that the affairs of the company were conducted fraudulently, every
+> Provided that when it is proved that the affairs of the company were conducted fraudulently, every officer in default shall be liable for action under section 447.
 

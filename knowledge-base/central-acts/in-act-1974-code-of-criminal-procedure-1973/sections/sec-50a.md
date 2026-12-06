@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: 50A
 title: Obligation of person making arrest to inform about the arrest, etc
 temporal:
-  enacted_date: 1974-01-01
+  enacted_date: 1974-01-25
+  commenced_date: 1974-04-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

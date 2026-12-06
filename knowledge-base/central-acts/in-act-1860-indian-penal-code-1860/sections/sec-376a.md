@@ -7,7 +7,8 @@ chapter: CHAPTER XVI
 section_number: 376A
 title: Punishment  for  causing  death  or  resulting  in  persistent  vegetative  state  of  victim
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

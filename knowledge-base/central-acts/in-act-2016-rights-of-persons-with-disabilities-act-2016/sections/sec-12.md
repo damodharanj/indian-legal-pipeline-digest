@@ -20,8 +20,6 @@ last_verified: 2026-11-28
 —(1) The appropriate Government shall ensure that persons with disabilities are
 able to exercise the right to access any court, tribunal, authority, commission or any other body having
 judicial or quasi-judicial or investigative powers without discrimination on the basis of disability.
-javascript:fnOpenLinkPopUp('2137','86318');
-javascript:fnOpenLinkPopUp('2137','86344');
 (2) The appropriate Government shall take steps to put in place suitable support measures for persons
 with disabilities specially those living outside family and those disabled requiring high support for
 exercising legal rights.

@@ -7,7 +7,8 @@ chapter: CHAPTER IV
 section_number: '58'
 title: Concealing design to commit offence punishable with death or imprisonment for life
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition

@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '36'
 title: Right of private defence against act of a person of unsound mind, etc
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Permission

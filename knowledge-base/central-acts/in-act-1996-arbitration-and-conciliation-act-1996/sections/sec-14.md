@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '14'
 title: Failure or impossibility to act
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -20,7 +21,8 @@ last_verified: 2026-11-28
 
 # Section 14: Failure or impossibility to act
 
-—(1) 2[The mandate of an arbitrator shall terminate and he shall
+—(1)
+2[The mandate of an arbitrator shall terminate and he shall
 be substituted by another arbitrator, if]—
 (a) he becomes de jure or de facto unable to perform his functions or for other reasons fails to act
 without undue delay; and

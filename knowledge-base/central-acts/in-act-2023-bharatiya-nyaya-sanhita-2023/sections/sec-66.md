@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '66'
 title: Punishment for causing death or resulting in persistent vegetative state of victim
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition

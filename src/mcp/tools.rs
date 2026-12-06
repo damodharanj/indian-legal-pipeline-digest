@@ -46,31 +46,45 @@ impl LegalMCPTools {
     }
 
     pub fn get_section(&self, act_id: &str, section_number: &str) -> Value {
-        let act_slug = self.resolver.resolve_act_slug(act_id);
+        let mut act_slug = self.resolver.resolve_act_slug(act_id);
         let sec_slug = section_number.to_lowercase();
-        let file_path = self
+        let candidate = self
             .base_dir
             .join("central-acts")
             .join(&act_slug)
             .join("sections")
             .join(format!("sec-{}.md", sec_slug));
 
-        // Fallback to raw slug if alias mapping didn't match an existing directory
-        let file_path = if file_path.exists() {
-            file_path
+        // Fallback to raw slug or DB act_id lookup if alias mapping didn't match an existing directory
+        let file_path = if candidate.exists() {
+            candidate
         } else {
             let raw_slug = act_id.to_lowercase().replace('_', "-");
-            self.base_dir
+            let raw_candidate = self
+                .base_dir
                 .join("central-acts")
                 .join(&raw_slug)
                 .join("sections")
-                .join(format!("sec-{}.md", sec_slug))
+                .join(format!("sec-{}.md", sec_slug));
+            if raw_candidate.exists() {
+                act_slug = raw_slug;
+                raw_candidate
+            } else if let Some(db_slug) = self.search_engine.find_act_dir_by_id(act_id) {
+                act_slug = db_slug.clone();
+                self.base_dir
+                    .join("central-acts")
+                    .join(&db_slug)
+                    .join("sections")
+                    .join(format!("sec-{}.md", sec_slug))
+            } else {
+                raw_candidate
+            }
         };
 
         if !file_path.exists() {
             return json!({
                 "error": format!("Section {} of Act {} not found", section_number, act_id),
-                "expected_path": file_path.to_string_lossy()
+                "code": "SECTION_NOT_FOUND"
             });
         }
 
@@ -79,7 +93,6 @@ impl LegalMCPTools {
                 "act_id": act_id,
                 "resolved_act_slug": act_slug,
                 "section_number": section_number,
-                "file_path": file_path.to_string_lossy(),
                 "content": content
             }),
             Err(e) => json!({ "error": format!("Failed to read section file: {}", e) }),
@@ -88,28 +101,63 @@ impl LegalMCPTools {
 
     pub fn resolve_citation(&self, citation: &str) -> Value {
         if let Some(mat) = self.resolver.resolve(citation) {
+            // Verify the section actually exists in the indexed corpus (unless struck down / omitted)
+            let db_populated = self.search_engine.total_count().unwrap_or(0) > 0;
+            if db_populated && !mat.struck_down && mat.status != "omitted" && mat.status != "partially_struck_down" {
+                let corpus_act_id = self.resolver.resolve_corpus_act_id(&mat.act_id);
+                let exists_in_db = self
+                    .search_engine
+                    .get_by_id(&mat.canonical_id)
+                    .ok()
+                    .flatten()
+                    .is_some()
+                    || self
+                        .search_engine
+                        .get_by_act_and_section(&corpus_act_id, &mat.section_number)
+                        .ok()
+                        .flatten()
+                        .is_some();
+                let exists_on_disk = self.base_dir.join(&mat.relative_path).exists();
+                if !exists_in_db && !exists_on_disk {
+                    return json!({
+                        "error": format!("Section {} of {} does not exist in the statutory corpus.", mat.section_number, mat.act_id),
+                        "code": "SECTION_NOT_FOUND",
+                        "not_found": true
+                    });
+                }
+            }
             json!(mat)
         } else {
             json!({
-                "error": format!("Could not resolve citation '{}'. Try formats like 'S. 420 IPC', 'BNS 318(4)', 'u/s 138 NI Act', 'Art. 21 Constitution'.", citation)
+                "error": format!("Could not resolve citation '{}'. Try formats like 'S. 420 IPC', 'BNS 318(4)', 'u/s 138 NI Act', 'Art. 21 Constitution'.", citation),
+                "code": "INVALID_CITATION"
             })
         }
     }
 
     pub fn get_act_outline(&self, act_id: &str) -> Value {
-        let act_slug = self.resolver.resolve_act_slug(act_id);
-        let index_path = self.base_dir.join("central-acts").join(&act_slug).join("index.md");
-        let index_path = if index_path.exists() {
-            index_path
+        let mut act_slug = self.resolver.resolve_act_slug(act_id);
+        let candidate = self.base_dir.join("central-acts").join(&act_slug).join("index.md");
+        let index_path = if candidate.exists() {
+            candidate
         } else {
             let raw_slug = act_id.to_lowercase().replace('_', "-");
-            self.base_dir.join("central-acts").join(&raw_slug).join("index.md")
+            let raw_candidate = self.base_dir.join("central-acts").join(&raw_slug).join("index.md");
+            if raw_candidate.exists() {
+                act_slug = raw_slug;
+                raw_candidate
+            } else if let Some(db_slug) = self.search_engine.find_act_dir_by_id(act_id) {
+                act_slug = db_slug.clone();
+                self.base_dir.join("central-acts").join(&db_slug).join("index.md")
+            } else {
+                raw_candidate
+            }
         };
 
         if !index_path.exists() {
             return json!({
                 "error": format!("Act outline for {} not found", act_id),
-                "expected_path": index_path.to_string_lossy()
+                "code": "ACT_NOT_FOUND"
             });
         }
 

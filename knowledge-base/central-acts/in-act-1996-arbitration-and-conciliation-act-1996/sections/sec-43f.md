@@ -7,7 +7,8 @@ chapter: CHAPTER X
 section_number: 43F
 title: Resignation of Members
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,7 +18,7 @@ last_verified: 2026-11-28
 
 # Section 43F: Resignation of Members
 
-—The Chairperson or the Full-time or Part-time Member may, by
+—The  Chairperson  or  the  Full-time  or  Part-time  Member  may,  by
 notice in writing, under his hand addressed to the Central Government, resign his office:
 
 ## Provisos

@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '19'
 title: Determination of rules of procedure
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -23,5 +24,5 @@ of Civil Procedure, 1908 (5 of 1908) or the Indian Evidence Act, 1872 (1 of 1872
 tribunal in conducting its proceedings.
 (3) Failing any agreement referred to in sub-section (2), the arbitral tribunal may, subject to this Part,
 conduct the proceedings in the manner it considers appropriate.
-(4) The power of the arbitral tribunal under sub-section (3) includes the power to determine the
+(4)  The  power  of  the  arbitral  tribunal  under  sub-section  (3)  includes  the  power  to  determine  the
 admissibility, relevance, materiality and weight of any evidence.

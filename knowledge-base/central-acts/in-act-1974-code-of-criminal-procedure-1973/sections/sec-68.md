@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '68'
 title: Proof of service in such cases and when serving officer not present
 temporal:
-  enacted_date: 1974-01-01
+  enacted_date: 1974-01-25
+  commenced_date: 1974-04-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

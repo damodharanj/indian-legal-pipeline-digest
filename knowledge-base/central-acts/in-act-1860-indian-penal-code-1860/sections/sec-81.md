@@ -7,7 +7,8 @@ chapter: CHAPTER IV
 section_number: '81'
 title: Act  likely  to  cause  harm,  but  done without  criminal intent,  and  to  prevent  other  harm
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

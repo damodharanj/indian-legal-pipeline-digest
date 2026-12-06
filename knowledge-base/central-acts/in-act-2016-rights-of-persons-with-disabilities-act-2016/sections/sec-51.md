@@ -22,7 +22,6 @@ last_verified: 2026-11-28
 —(1) Every application for a certificate of
 registration shall be made to the competent authority in such form and in such manner as may be
 prescribed by the State Government.
-javascript:fnOpenLinkPopUp('1829','70704');
 (2) On receipt of an application under sub-section (1), the competent authority shall make such
 enquiries as it may deem fit and on being satisfied that the applicant has complied with the requirements
 of this Act and the rules made thereunder, it shall grant a certificate of registration to the applicant within

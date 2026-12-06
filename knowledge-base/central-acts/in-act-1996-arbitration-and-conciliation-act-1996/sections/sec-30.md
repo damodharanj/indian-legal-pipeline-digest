@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '30'
 title: Settlement
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,12 +20,12 @@ last_verified: 2026-11-28
 
 # Section 30: Settlement
 
-—(1) It is not incompatible with an arbitration agreement for an arbitral tribunal to
+—(1)  It  is not incompatible  with  an  arbitration agreement for  an  arbitral tribunal  to
 encourage settlement of the dispute and, with the agreement of the parties, the arbitral tribunal may use
-mediation, conciliation or other procedures at any time during the arbitral proceedings to encourage
+mediation,  conciliation  or  other  procedures  at  any  time  during  the  arbitral  proceedings  to  encourage
 settlement.
 (2) If, during arbitral proceedings, the parties settle the dispute, the arbitral tribunal shall terminate the
-proceedings and, if requested by the parties and not objected to by the arbitral tribunal, record the
+proceedings  and,  if  requested  by  the  parties  and  not  objected  to  by  the  arbitral  tribunal,  record  the
 settlement in the form of an arbitral award on agreed terms.
 (3) An arbitral award on agreed terms shall be made in accordance with section 31 and shall state that
 it is an arbitral award.

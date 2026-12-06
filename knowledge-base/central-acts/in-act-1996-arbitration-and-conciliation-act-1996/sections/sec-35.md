@@ -7,7 +7,8 @@ chapter: CHAPTER VIII
 section_number: '35'
 title: Finality of arbitral awards
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation

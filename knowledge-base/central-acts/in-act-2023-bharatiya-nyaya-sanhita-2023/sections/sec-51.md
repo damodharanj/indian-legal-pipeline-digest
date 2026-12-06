@@ -7,7 +7,8 @@ chapter: CHAPTER IV
 section_number: '51'
 title: Liability of abettor when one act abetted and different act done
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Procedural

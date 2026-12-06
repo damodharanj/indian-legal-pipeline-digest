@@ -106,6 +106,13 @@ enum Commands {
         concurrency: usize,
     },
 
+    /// Re-compile acts directly from local PDFs on disk (bypassing remote DSpace text bitstreams)
+    CompileLocal {
+        /// Optional substring filter on act title (e.g. "Companies Act, 2013")
+        #[arg(long)]
+        filter: Option<String>,
+    },
+
     /// Continuous watcher daemon that monitors India Code and downloads updates
     Watch {
         /// Polling interval in seconds (default 86400 / 24 hours)
@@ -227,8 +234,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 &it_sec_refs,
             )?;
 
+            let vocab_count = engine.rebuild_dictionaries()?;
             let count = engine.total_count()?;
-            info!("✅ Successfully seeded and indexed {} sections into SQLite FTS5!", count);
+            info!("✅ Successfully seeded and indexed {} sections ({} dictionary terms) into SQLite FTS5!", count, vocab_count);
             info!("📁 OKF Markdown Knowledge Base: {}", cli.kb_dir.display());
             info!("🗄️  SQLite Search Database: {}", cli.db_path.display());
         }
@@ -236,7 +244,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Index => {
             info!("==> Re-indexing all OKF Markdown files into SQLite FTS5...");
             let engine = LegalSearchEngine::new(&cli.db_path)?;
-            let mut count = 0;
+            let mut batch = Vec::new();
 
             for entry in walkdir::WalkDir::new(&cli.kb_dir)
                 .into_iter()
@@ -265,14 +273,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                                 .to_string_lossy()
                                 .to_string();
 
-                            engine.index_section(&doc, &rel_path)?;
-                            count += 1;
+                            batch.push((doc, rel_path));
                         }
                     }
                 }
             }
 
-            info!("✅ Re-indexed {} OKF documents in sub-second time!", count);
+            let count = engine.index_sections_batch(&batch)?;
+            let vocab_count = engine.rebuild_dictionaries()?;
+            info!("✅ Re-indexed {} OKF documents ({} SymSpell dictionary terms) in sub-second time!", count, vocab_count);
         }
 
         Commands::Search { query, act, limit } => {
@@ -416,6 +425,50 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!(" Total Sections:     {}", report.total_sections);
             println!(" Knowledge Base Dir: {}", cli.kb_dir.display());
             println!("═════════════════════════════════════════════════════════════\n");
+        }
+
+        Commands::CompileLocal { filter } => {
+            let engine = LegalSearchEngine::new(&cli.db_path)?;
+            let conn = engine.get_connection()?;
+            let mut stmt = conn.prepare(
+                "SELECT title, act_year, pdf_local_path FROM crawler_sync_board WHERE pdf_local_path IS NOT NULL AND pdf_local_path != ''"
+            )?;
+            let rows: Vec<(String, Option<i32>, String)> = stmt
+                .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<i32>>(1)?, r.get::<_, String>(2)?)))?
+                .filter_map(|r| r.ok())
+                .filter(|(title, _, _)| {
+                    filter.as_deref().map_or(true, |f| title.to_lowercase().contains(&f.to_lowercase()))
+                })
+                .collect();
+
+            info!("==> Re-compiling {} local PDFs...", rows.len());
+            let writer = compiler::OKFWriter::new(&cli.kb_dir);
+            for (title, year, pdf_path) in rows {
+                if !std::path::Path::new(&pdf_path).exists() {
+                    continue;
+                }
+                info!("Extracting '{}' from {}...", title, pdf_path);
+                match pdf_extract::extract_text(&pdf_path) {
+                    Ok(raw_text) => {
+                        let parsed = compiler::parser::StatuteParser::parse(&title, year, &raw_text);
+                        let act_slug = parsed.act_id.to_lowercase().replace('_', "-");
+                        let mut outline = Vec::new();
+                        for sec in &parsed.sections {
+                            let doc = compiler::parser::convert_parsed_section_to_okf(&parsed, sec, &act_slug);
+                            let rel_path = format!("central-acts/{}/sections/sec-{}.md", act_slug, sec.section_number.to_lowercase());
+                            writer.write_section(&doc)?;
+                            engine.index_section(&doc, &rel_path)?;
+                            outline.push((sec.section_number.as_str(), sec.title.as_str()));
+                        }
+                        writer.write_act_index(&parsed.act_id, &parsed.title, parsed.enacted_year, &parsed.preamble, &outline)?;
+                        info!("  ✅ '{}' -> {} sections compiled", title, parsed.sections.len());
+                    }
+                    Err(e) => {
+                        tracing::error!("  ❌ Failed to extract '{}': {}", title, e);
+                    }
+                }
+            }
+            engine.rebuild_dictionaries()?;
         }
 
         Commands::Watch {

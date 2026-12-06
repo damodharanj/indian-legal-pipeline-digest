@@ -7,11 +7,14 @@ chapter: CHAPTER II
 section_number: '7'
 title: Incorporation of company
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-08-29
+  commenced_date: 2013-09-12
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
+cross_references:
+- Section 447
 last_verified: 2026-11-28
 ---
 
@@ -20,7 +23,8 @@ last_verified: 2026-11-28
 —(1) There shall be filed with the Registrar within whose jurisdiction
 the registered office of a company is proposed to be situated, the following documents and information for
 registration, namely:—
-(a) the memorandum and articles of the company duly signed by all the subscribers to the
+IndiaCode
+(a)  the  memorandum  and  articles  of  the  company  duly  signed  by  all  the  subscribers  to  the
 memorandum in such manner as may be prescribed;
 (b) a declaration in the prescribed form by an advocate, a chartered accountant, cost accountant or
 company secretary in practice, who is engaged in the formation of the company, and by a person named
@@ -42,7 +46,7 @@ prescribed, and in the case of a subscriber being a body corporate, such particu
 names, including surnames or family names, the Director Identification Number, residential address,
 nationality and such other particulars including proof of identity as may be prescribed; and
 (g) the particulars of the interests of the persons mentioned in the articles as the first directors of
-the company in other firms or bodies corporate along with their consent to act as directors of the
+the  company  in  other  firms  or  bodies  corporate  along  with  their  consent  to  act  as  directors  of  the
 company in such form and manner as may be prescribed.
 (2) The Registrar on the basis of documents and information filed under sub-section (1) shall register
 all the documents and information referred to in that sub-section in the register and issue a certificate of
@@ -50,3 +54,32 @@ incorporation in the prescribed form to the effect that the proposed company is 
 (3) On and from the date mentioned in the certificate of incorporation issued under sub-section (2), the
 Registrar shall allot to the company a corporate identity number, which shall be a distinct identity for the
 company and which shall also be included in the certificate.
+(4)  The  company  shall  maintain  and  preserve  at  its  registered  office  copies  of  all  documents  and
+information as originally filed under sub-section (1) till its dissolution under this Act.
+(5)  If  any  person  furnishes  any  false  or  incorrect  particulars  of  any  information  or  suppresses  any
+material information, of which he is aware in any of the documents filed with the Registrar in relation to
+the registration of a company, he shall be liable for action under section 447.
+(6) Without prejudice to the provisions of sub-section (5) where, at any time after the incorporation of
+a company, it is proved that the company has been got incorporated by furnishing any false or incorrect
+information or representation or by suppressing any material fact or information in any of the documents
+or declaration filed or made for incorporating such company, or by any fraudulent action, the promoters,
+the persons named as the first directors of the company and the persons making declaration under clause
+(b) of sub-section(1) shall each be liable for action under section 447.
+(7) Without prejudice to the provisions of sub-section (6), where a company has been got incorporated
+by furnishing any false or incorrect information or representation or by suppressing any material fact or
+information in any of the documents or declaration filed or made for incorporating such company or by any
+fraudulent action, the Tribunal may, on an application made to it, on being satisfied that the situation so
+warrants,—
+(a) pass such orders, as it may think fit, for regulation of the management of the company including
+changes, if any, in its memorandum and articles, in public interest or in the interest of the company and
+its members and creditors; or
+1. Subs. by Act 1 of 2018, s. 5, for “an affidavit” (w.e.f. 27-7-2018).
+IndiaCode
+(b) direct that liability of the members shall be unlimited; or
+(c) direct removal of the name of the company from the register of companies; or
+(d) pass an order for the winding up of the company; or
+(e) pass such other orders as it may deem fit:
+
+## Provisos
+> Provided that before making any order under this sub-section,— (i) the company shall be given a reasonable opportunity of being heard in the matter; and (ii) the  Tribunal  shall  take  into consideration  the transactions  entered  into  by the  company, including the obligations, if any, contracted or payment of any liability.
+

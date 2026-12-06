@@ -25,6 +25,3 @@ Command.
 (2) The Central Government may, by an order published in the Official Gazette, direct that any power
 exercisable by the Commander-in-Chief or, as the case may be, the Officer-in-Command may also be
 exercisable by any other officer specially empowered in this behalf by the said Government.
-javascript:fnOpenLinkPopUp('1236','48930');
-javascript:fnOpenLinkPopUp('913','29797');
-javascript:fnOpenLinkPopUp('1835','71088');

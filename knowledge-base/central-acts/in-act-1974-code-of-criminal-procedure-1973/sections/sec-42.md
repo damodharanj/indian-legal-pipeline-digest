@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '42'
 title: Arrest on refusal to give name and residence
 temporal:
-  enacted_date: 1974-01-01
+  enacted_date: 1974-01-25
+  commenced_date: 1974-04-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

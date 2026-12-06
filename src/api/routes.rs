@@ -40,7 +40,7 @@ pub struct SearchQueryParams {
     pub act_id: Option<String>,
     pub cognizable: Option<bool>,
     pub bailable: Option<bool>,
-    pub limit: Option<usize>,
+    pub limit: Option<i64>,
 }
 
 #[derive(Deserialize)]
@@ -453,9 +453,43 @@ async fn handle_sync_catalog(
 
 async fn handle_search(
     State(tools): State<Arc<LegalMCPTools>>,
-    Query(params): Query<SearchQueryParams>,
+    query_res: Result<Query<SearchQueryParams>, axum::extract::rejection::QueryRejection>,
 ) -> impl IntoResponse {
-    let limit = params.limit.unwrap_or(10);
+    let Query(params) = match query_res {
+        Ok(q) => q,
+        Err(e) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(json!({
+                    "error": format!("Invalid query parameters: {}", e.body_text()),
+                    "code": "INVALID_PARAMETER"
+                })),
+            );
+        }
+    };
+
+    if params.q.trim().is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({
+                "error": "Query parameter 'q' must not be empty",
+                "code": "EMPTY_QUERY"
+            })),
+        );
+    }
+
+    let raw_limit = params.limit.unwrap_or(10);
+    if raw_limit <= 0 {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({
+                "error": "Query parameter 'limit' must be a positive integer",
+                "code": "INVALID_LIMIT"
+            })),
+        );
+    }
+    let limit = (raw_limit as usize).min(50);
+
     let res = tools.search_statutes(
         &params.q,
         params.act_id.as_deref(),
@@ -463,7 +497,11 @@ async fn handle_search(
         params.bailable,
         limit,
     );
-    Json(res)
+    if res.get("error").is_some() {
+        (StatusCode::BAD_REQUEST, Json(res))
+    } else {
+        (StatusCode::OK, Json(res))
+    }
 }
 
 async fn handle_get_section(
@@ -492,10 +530,33 @@ async fn handle_get_outline(
 
 async fn handle_resolve(
     State(tools): State<Arc<LegalMCPTools>>,
-    Query(params): Query<ResolveQueryParams>,
+    query_res: Result<Query<ResolveQueryParams>, axum::extract::rejection::QueryRejection>,
 ) -> impl IntoResponse {
+    let Query(params) = match query_res {
+        Ok(q) => q,
+        Err(e) => {
+            return (
+                StatusCode::BAD_REQUEST,
+                Json(json!({
+                    "error": format!("Invalid query parameters: {}", e.body_text()),
+                    "code": "INVALID_PARAMETER"
+                })),
+            );
+        }
+    };
+    if params.citation.trim().is_empty() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({
+                "error": "Query parameter 'citation' must not be empty",
+                "code": "EMPTY_CITATION"
+            })),
+        );
+    }
     let res = tools.resolve_citation(&params.citation);
-    if res.get("error").is_some() {
+    if res.get("not_found").and_then(|v| v.as_bool()).unwrap_or(false) {
+        (StatusCode::NOT_FOUND, Json(res))
+    } else if res.get("error").is_some() {
         (StatusCode::BAD_REQUEST, Json(res))
     } else {
         (StatusCode::OK, Json(res))

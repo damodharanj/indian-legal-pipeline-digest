@@ -3,20 +3,31 @@ type: section
 id: in-act-2023-bharatiya-nagarik-suraksha-sanhita-2023-sec-38
 act_id: IN-ACT-2023-bharatiya-nagarik-suraksha-sanhita-2023
 act_title: The Bharatiya Nagarik Suraksha Sanhita, 2023
-chapter: CHAPTER IV
+chapter: General Provisions
 section_number: '38'
-title: Right of arrested person to meet an advocate of his choice during interrogation
+title: ','
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Procedural
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 38: Right of arrested person to meet an advocate of his choice during interrogation
+# Section 38: ,
 
-—When any
-person is arrested and interrogated by the police, he shall be entitled to meet an advocate of his choice
-during interrogation, though not throughout interrogation.
+,      ,       ,
+,
+,
+,      ,
+,
+38     38
+3 .  (1)
+,
+,         ,
+(2)
+IndiaCode
+324     [ 2
+3

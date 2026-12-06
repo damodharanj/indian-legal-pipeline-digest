@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '70'
 title: Proof of service in such cases and when serving officer not present
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Obligation

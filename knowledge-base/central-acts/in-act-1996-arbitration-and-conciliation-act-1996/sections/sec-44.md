@@ -7,7 +7,8 @@ chapter: CHAPTER I
 section_number: '44'
 title: Definition
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Definition
@@ -17,8 +18,8 @@ last_verified: 2026-11-28
 
 # Section 44: Definition
 
-—In this Chapter, unless the context otherwise requires, “foreign award” means an
-arbitral award on differences between persons arising out of legal relationships, whether contractual or
+—In  this  Chapter,  unless  the  context  otherwise  requires,  “foreign  award”  means  an
+arbitral  award  on  differences  between  persons  arising  out  of  legal  relationships,  whether  contractual  or
 not, considered as commercial under the law in force in India, made on or after the 11th day of October,
 1960—
 (a) in pursuance of an agreement in writing for arbitration to which the Convention set forth in

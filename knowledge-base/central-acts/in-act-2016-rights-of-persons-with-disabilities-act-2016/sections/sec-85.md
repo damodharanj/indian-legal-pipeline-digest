@@ -23,7 +23,4 @@ for not less than seven years, as a Special Public Prosecutor for the purpose of
 Court.
 (2) The Special Public Prosecutor appointed under sub-section (1) shall be entitled to receive such
 fees or remuneration as may be prescribed by the State Government.
-javascript:fnOpenLinkPopUp('782','16002');
-javascript:fnOpenLinkPopUp('782','16041');
-javascript:fnOpenLinkPopUp('783','16623');
 NATIONAL FUND FOR PERSONS WITH DISABILITIES

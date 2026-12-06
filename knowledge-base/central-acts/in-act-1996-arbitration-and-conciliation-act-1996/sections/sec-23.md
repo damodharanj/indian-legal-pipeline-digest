@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '23'
 title: Statements of claim and defence
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -18,18 +19,19 @@ last_verified: 2026-11-28
 # Section 23: Statements of claim and defence
 
 —(1) Within the period of time agreed upon by the parties or
-determined by the arbitral tribunal, the claimant shall state the facts supporting his claim, the points at
-issue and the relief or remedy sought, and the respondent shall state his defence in respect of these
+determined  by  the  arbitral tribunal,  the  claimant  shall  state  the  facts  supporting his  claim, the  points  at
+issue  and  the  relief  or  remedy  sought,  and  the  respondent  shall  state  his  defence  in  respect  of  these
 particulars, unless the parties have otherwise agreed as to the required elements of those statements.
 (2) The parties may submit with their statements all documents they consider to be relevant or may
 add a reference to the documents or other evidence they will submit.
-1[(2A) The respondent, in support of his case, may also submit a counterclaim or plead a set-off,
+1[(2A)  The  respondent,  in  support  of  his  case,  may  also  submit  a  counterclaim  or  plead  a  set-off,
 which shall be adjudicated upon by the arbitral tribunal, if such counterclaim or set-off falls within the
 scope of the arbitration agreement.]
-(3) Unless otherwise agreed by the parties, either party may amend or supplement his claim or
+(3)  Unless  otherwise  agreed  by  the  parties,  either  party  may  amend  or  supplement  his  claim  or
 defence during the course of the arbitral proceedings, unless the arbitral tribunal considers it inappropriate
 to allow the amendment or supplement having regard to the delay in making it.
 1. Ins. by Act 3 of 2016, s. 11 (w.e.f. 23-10-2015).
+IndiaCode
 1[(4) The statement of claim and defence under this section shall be completed within a period of six
 months from the date the arbitrator or all the arbitrators, as the case may be, received notice, in writing of
 their appointment.]

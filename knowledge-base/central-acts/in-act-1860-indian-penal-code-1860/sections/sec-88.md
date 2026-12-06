@@ -7,7 +7,8 @@ chapter: CHAPTER IV
 section_number: '88'
 title: Act  not  intended  to  cause  death,  done  by  consent  in  good  faith  for  person's  benefit
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

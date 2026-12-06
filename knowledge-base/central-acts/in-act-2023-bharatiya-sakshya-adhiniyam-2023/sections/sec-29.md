@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '29'
 title: Relevancy of entry in public record or an electronic record made in performance of duty
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Obligation

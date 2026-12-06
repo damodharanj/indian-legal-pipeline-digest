@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '74'
 title: Status and effect of settlement agreement
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,6 +20,6 @@ last_verified: 2026-11-28
 
 # Section 74: Status and effect of settlement agreement
 
-—The settlement agreement shall have the same
+—The  settlement  agreement  shall  have  the  same
 status and effect as if it is an arbitral award on agreed terms on the substance of the dispute rendered by
 an arbitral tribunal under section 30.

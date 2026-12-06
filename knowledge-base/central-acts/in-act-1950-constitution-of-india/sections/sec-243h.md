@@ -7,7 +7,8 @@ chapter: CHAPTER VI.—SUBORDINATE COURTS
 section_number: 243H
 title: The Legislature of a State may, by law,
 temporal:
-  enacted_date: 1950-01-01
+  enacted_date: 1949-11-26
+  commenced_date: 1950-01-26
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition

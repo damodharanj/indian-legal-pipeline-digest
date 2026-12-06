@@ -7,13 +7,14 @@ chapter: CHAPTER V
 section_number: '74'
 title: Assault or use of criminal force to woman with intent to outrage her modesty
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
 classification:
   cognizable: true
-  bailable: true
+  bailable: false
   compoundable: false
   triable_by: Any Magistrate
 last_verified: 2026-11-28

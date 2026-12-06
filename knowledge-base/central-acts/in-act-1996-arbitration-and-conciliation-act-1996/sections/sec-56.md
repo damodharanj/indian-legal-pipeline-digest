@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '56'
 title: Evidence
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -27,8 +28,8 @@ the country in which it was made;
 (c) such evidence as may be necessary to prove that the conditions mentioned in clauses (a) and
 (c) of sub-section (1) of section 57 are satisfied.
 (2) Where any document requiring to be produced under sub-section (1) is in a foreign language, the
-party seeking to enforce the award shall produce a translation into English certified as correct by a
-diplomatic or consular agent of the country to which that party belongs or certified as correct in such
+party  seeking  to  enforce  the  award  shall  produce  a  translation  into  English  certified  as  correct  by  a
+diplomatic  or  consular  agent  of  the  country  to  which  that  party  belongs  or  certified  as  correct  in  such
 other manner as may be sufficient according to the law in force in India.
 1[Explanation.—In this section and in the sections following in this Chapter, “Court” means the High
 Court having original jurisdiction to decide the questions forming the subject-matter of the arbitral award

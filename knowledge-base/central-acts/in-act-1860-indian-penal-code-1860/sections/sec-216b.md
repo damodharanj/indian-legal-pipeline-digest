@@ -7,7 +7,8 @@ chapter: CHAPTER XI
 section_number: 216B
 title: Definition  of  “harbour”  in  sections  212,  216  and  216A
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

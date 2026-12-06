@@ -30,7 +30,6 @@ appointment or up to the age of seventy years, whichever is earlier and shall be
 appointment:
 appointed to or be associated with any Major Port Authority in any other capacity, either directly or
 indirectly.
-javascript:fnOpenLinkPopUp('825','24109');
 (4) The Member appointed under clause (f) of sub-section (1) of section 3 shall hold office for a
 term of three years from the date of his appointment or until he attains the age of superannuation,
 whichever is earlier and shall be eligible for re-appointment:

@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '38'
 title: Persons  concerned  in  criminal  act  may  be  guilty  of  different  offences
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

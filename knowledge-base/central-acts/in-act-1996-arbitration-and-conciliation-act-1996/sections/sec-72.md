@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '72'
 title: Suggestions by parties for settlement of dispute
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Permission

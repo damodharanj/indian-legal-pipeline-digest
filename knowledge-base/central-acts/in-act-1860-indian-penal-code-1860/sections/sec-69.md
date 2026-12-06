@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '69'
 title: Termination  of  imprisonment  on  payment  of  proportional  part  of  fine
 temporal:
-  enacted_date: 1860-01-01
+  enacted_date: 1860-10-06
+  commenced_date: 1862-01-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

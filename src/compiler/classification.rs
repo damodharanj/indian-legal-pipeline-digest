@@ -54,7 +54,9 @@ fn classify_bns(sec: &str) -> Option<SectionClassification> {
 
         // Offences against Women & Children
         "64" | "65" | "66" | "67" | "68" | "69" | "70" | "71" => Some(entry(true, false, false, "Court of Session")),
-        "74" | "75" | "76" | "77" | "78" => Some(entry(true, true, false, "Any Magistrate")),
+        "72" => Some(entry(true, true, false, "Any Magistrate")),
+        "74" => Some(entry(true, false, false, "Any Magistrate")),
+        "75" | "76" | "77" | "78" => Some(entry(true, true, false, "Any Magistrate")),
         "79" => Some(entry(true, true, true, "Any Magistrate")),
         "80" => Some(entry(true, false, false, "Court of Session")),
         "82" => Some(entry(false, true, true, "Magistrate of the first class")),
@@ -101,6 +103,7 @@ fn classify_ipc(sec: &str) -> Option<SectionClassification> {
         "364A" | "376" | "376D" => Some(entry(true, false, false, "Court of Session")),
         "379" | "380" => Some(entry(true, false, false, "Any Magistrate")),
         "384" => Some(entry(true, false, false, "Magistrate of the first class")),
+        "385" => Some(entry(true, true, false, "Any Magistrate")),
         "392" | "395" => Some(entry(true, false, false, "Court of Session")),
         "406" | "409" | "420" | "467" | "468" | "471" => Some(entry(true, false, false, "Magistrate of the first class")),
         "417" => Some(entry(false, true, true, "Any Magistrate")),

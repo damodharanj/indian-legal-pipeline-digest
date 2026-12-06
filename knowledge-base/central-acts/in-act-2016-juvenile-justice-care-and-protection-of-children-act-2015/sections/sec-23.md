@@ -25,4 +25,3 @@ or in any other law for the time being in force, there shall be no joint proceed
 in conflict with law, with a person who is not a child.
 (2) If during the inquiry by the Board or by the Children’s Court, the person alleged to be in conflict
 with law is found that he is not a child, such person shall not be tried along with a child.
-javascript:fnOpenLinkPopUp('783','16657');

@@ -3,22 +3,97 @@ type: section
 id: in-act-2023-bharatiya-nagarik-suraksha-sanhita-2023-sec-26
 act_id: IN-ACT-2023-bharatiya-nagarik-suraksha-sanhita-2023
 act_title: The Bharatiya Nagarik Suraksha Sanhita, 2023
-chapter: CHAPTER III
+chapter: General Provisions
 section_number: '26'
-title: Mode of conferring powers
+title: (1)
 temporal:
-  enacted_date: 2023-01-01
+  enacted_date: 2023-12-25
+  commenced_date: 2024-07-01
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Procedural
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 26: Mode of conferring powers
+# Section 26: (1)
 
-—(1) In conferring powers under this Sanhita, the High Court or the
-State Government, as the case may be, may, by order, empower persons specially by name or in virtue of
-their offices or classes of officials generally be their official titles.
-(2) Every such order shall take effect from the date on which it is communicated to the person so
-empowered.
+;
+(2)
+,
+IndiaCode
+274     [ 2
+,
+,                 :
+:
+-
+(3)      (2)
+26.(1)                   -
+(2)  ,        ,
+26.(1)    2                 ,
+,       ,
+(2)
+,       ,
+,
+2 .(1)
+(2)
+IndiaCode
+]     275
+(3)
+,  ,
+(4)
+(3)
+, ,          ,       ,
+,                      ,
+,              ,
+(5)
+(     )
+(6)
+(     )
+,
+,
+,
+27.
+26
+27.(1)               ,
+,
+(2)
+3       4
+(3)                         (7)
+:
+(2)
+IndiaCode
+276     [ 2
+,
+,                ,
+,
+27.
+,
+,                        ,
+,
+27.(1)
+,
+,
+,
+(2)        ,
+,
+,          ,        ,
+,      ,       ,
+(3)     (2)
+,
+,
+(4)           (3)
+,       8    ,        ,
+(5)
+,
+:
+IndiaCode
+]     277
+(6)           ,
+(2)                            ,
+(7)               ,     (6)
+,                        ,
+,         ,
+(8)         -     -
+2
+-

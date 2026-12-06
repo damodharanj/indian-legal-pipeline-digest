@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '82'
 title: Power of High Court to make rules
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Permission
@@ -18,4 +19,4 @@ last_verified: 2026-11-28
 # Section 82: Power of High Court to make rules
 
 —The High Court may make rules consistent with this Act
-as to all proceedings before the Court under this Act.
+as to all proceedings before the  Court under this Act.

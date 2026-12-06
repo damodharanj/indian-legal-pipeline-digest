@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '33'
 title: Powers of officers appointed
 temporal:
-  enacted_date: 1974-01-01
+  enacted_date: 1974-01-25
+  commenced_date: 1974-04-01
   repealed_date: 2024-07-01
   status: repealed
 jurisdiction: IN

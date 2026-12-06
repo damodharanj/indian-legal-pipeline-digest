@@ -1,0 +1,58 @@
+# Corporate, Banking, Insolvency & Technology Concept Clusters
+clusters:
+  - id: cheque_dishonour
+    terms:
+      - cheque bounce
+      - bounced cheque
+      - dishonoured cheque
+      - dishonour of cheque
+      - insufficiency of funds
+      - dishonour of cheque for insufficiency
+  - id: oppression_and_mismanagement
+    terms:
+      - oppression and mismanagement
+      - affairs of the company
+      - prejudicial to public interest
+      - application to tribunal for relief
+  - id: corporate_social_responsibility
+    terms:
+      - corporate social responsibility
+      - csr
+      - two per cent of the average net profits
+  - id: intermediary_safe_harbour
+    terms:
+      - intermediary safe harbour
+      - exemption from liability of intermediary
+      - third party information
+      - due diligence
+  - id: data_breach
+    terms:
+      - data breach
+      - personal data breach
+      - personal data breach intimation
+      - unauthorised access to data
+  - id: consent_data_principal
+    terms:
+      - consent of data principal
+      - free specific informed unconditional
+      - withdraw consent
+  - id: time_limit_arbitral_award
+    terms:
+      - time limit for arbitral award
+      - twelve months from the date of completion of pleadings
+      - 29a
+  - id: appointment_of_arbitrators
+    terms:
+      - appointment of arbitrators
+      - fails to appoint an arbitrator
+  - id: insolvency_operational_creditor
+    terms:
+      - insolvency application by operational creditor
+      - demand notice
+      - operational debt
+  - id: stamp_duty
+    terms:
+      - stamp duty
+      - stamp duty chargeable
+      - instrument duly stamped
+      - impounding of documents

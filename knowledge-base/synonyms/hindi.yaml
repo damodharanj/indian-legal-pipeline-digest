@@ -1,0 +1,71 @@
+# Hindi (Devanagari) & Hinglish Legal Concept Clusters
+clusters:
+  - id: hi_murder
+    terms:
+      - हत्या
+      - हत्या की सजा
+      - हत्या के लिए दंड
+      - कत्ल
+      - hatya
+      - katl
+      - murder
+      - punishment for murder
+  - id: hi_theft
+    terms:
+      - चोरी
+      - chori
+      - theft
+      - dishonestly taking moveable property
+  - id: hi_cheating
+    terms:
+      - धोखाधड़ी
+      - ठगी
+      - dhokhadhadi
+      - thagi
+      - cheating
+  - id: hi_bail
+    terms:
+      - जमानत
+      - अग्रिम जमानत
+      - zamanat
+      - agrim zamanat
+      - bail
+      - anticipatory bail
+  - id: hi_dowry
+    terms:
+      - दहेज
+      - दहेज हत्या
+      - dahej
+      - dowry death
+      - cruelty by husband
+  - id: hi_rape
+    terms:
+      - बलात्कार
+      - balatkar
+      - rape
+      - punishment for rape
+  - id: hi_robbery
+    terms:
+      - लूट
+      - डकैती
+      - loot
+      - dacoity
+      - robbery
+  - id: hi_fir
+    terms:
+      - प्रथम सूचना रिपोर्ट
+      - एफआईआर
+      - first information report
+      - information in cognizable cases
+  - id: hi_defamation
+    terms:
+      - मानहानि
+      - maanhani
+      - defamation
+  - id: hi_maintenance
+    terms:
+      - भरण पोषण
+      - गुजारा भत्ता
+      - bharan poshan
+      - guzara bhatta
+      - order for maintenance

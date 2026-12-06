@@ -25,7 +25,6 @@ Act, 1982 (49 of 1982);
 (b) the National Waterway (Sadiya-Dhubri Stretch of Brahmaputra River) Act, 1988
 (40 of 1988);
 1. 12th April, 2016, vide notification No. S.O. 1384 (E), dated 11th April, 2016, see Gazette of India, Part II, sec. 3(ii).
-javascript:fnOpenLinkPopUp('1998','77371');
 (c) the National Waterway (Kollam-Kottapuram Stretch of West Coast Canal and Champakara
 and Udyogmandal Canals) Act, 1992 (25 of 1992);
 (d) the National Waterway (Talcher-Dhamra Stretch of Rivers, Geonkhali-Charbatia Stretch of

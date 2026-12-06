@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '83'
 title: Removal of difficulties
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -18,7 +19,7 @@ last_verified: 2026-11-28
 # Section 83: Removal of difficulties
 
 —(1) If any difficulty arises in giving effect to the provisions of this Act,
-the Central Government may, by order published in the Official Gazette, make such provisions, not
+the  Central  Government  may,  by  order  published  in  the  Official  Gazette,  make  such  provisions,  not
 inconsistent with the provisions of this Act as appear to it to be necessary or expedient for removing the
 difficulty:
 (2) Every order made under this section shall, as soon as may be after it is made, be laid before each

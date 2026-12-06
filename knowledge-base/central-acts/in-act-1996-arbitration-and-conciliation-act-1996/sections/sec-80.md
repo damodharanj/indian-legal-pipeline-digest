@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '80'
 title: Role of conciliator in other proceedings
 temporal:
-  enacted_date: 1996-01-01
+  enacted_date: 1996-08-16
+  commenced_date: 1996-08-22
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -19,7 +20,7 @@ last_verified: 2026-11-28
 
 —Unless otherwise agreed by the parties,—
 (a) the conciliator shall not act as an arbitrator or as a representative or counsel of a party in any
-arbitral or judicial proceeding in respect of a dispute that is the subject of the conciliation
+arbitral  or  judicial  proceeding  in  respect  of  a  dispute  that  is  the  subject  of  the  conciliation
 proceedings;
-(b) the conciliator shall not be presented by the parties as a witness in any arbitral or judicial
+(b)  the  conciliator  shall  not  be  presented  by  the  parties  as  a  witness  in  any  arbitral  or  judicial
 proceedings.

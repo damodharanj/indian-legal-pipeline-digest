@@ -1,7 +1,27 @@
-use std::collections::HashMap;
+use rusqlite::Connection;
+use serde::Deserialize;
+use std::collections::{HashMap, HashSet};
+use std::path::Path;
+
+const DEFAULT_CRIMINAL_YAML: &str = include_str!("../../knowledge-base/synonyms/criminal.yaml");
+const DEFAULT_CORPORATE_YAML: &str = include_str!("../../knowledge-base/synonyms/corporate.yaml");
+const DEFAULT_CIVIL_YAML: &str = include_str!("../../knowledge-base/synonyms/civil.yaml");
+const DEFAULT_HINDI_YAML: &str = include_str!("../../knowledge-base/synonyms/hindi.yaml");
+
+#[derive(Debug, Deserialize)]
+struct SynonymPack {
+    clusters: Vec<SynonymCluster>,
+}
+
+#[derive(Debug, Deserialize)]
+struct SynonymCluster {
+    #[allow(dead_code)]
+    id: String,
+    terms: Vec<String>,
+}
 
 pub struct LegalSynonymExpander {
-    synonym_map: HashMap<&'static str, Vec<&'static str>>,
+    synonym_map: HashMap<String, Vec<String>>,
 }
 
 impl Default for LegalSynonymExpander {
@@ -12,66 +32,152 @@ impl Default for LegalSynonymExpander {
 
 impl LegalSynonymExpander {
     pub fn new() -> Self {
-        let mut synonym_map = HashMap::new();
-        // Property & Tenancy
-        synonym_map.insert("landlord", vec!["lessor", "landlord", "owner of premises"]);
-        synonym_map.insert("tenant", vec!["lessee", "tenant", "occupant"]);
-        synonym_map.insert("lock out", vec!["dispossessed without due process", "eviction without decree", "wrongful restraint"]);
-        synonym_map.insert("eviction", vec!["dispossession", "recovery of possession", "eviction"]);
-        synonym_map.insert("flat cancellation", vec!["revocation of allotment", "cancellation of agreement for sale", "promoter default"]);
-
-        // Banking, Commercial & Cyber
-        synonym_map.insert("cheque bounce", vec!["dishonour of cheque", "insufficiency of funds", "dishonour of cheque for insufficiency"]);
-        synonym_map.insert("bounced cheque", vec!["dishonour of cheque", "insufficiency of funds"]);
-        synonym_map.insert("dishonoured cheque", vec!["dishonour of cheque", "insufficiency of funds"]);
-        synonym_map.insert("data breach", vec!["personal data breach intimation", "unauthorised access to data", "security safeguard compromise"]);
-        synonym_map.insert("stamp duty", vec!["stamp duty chargeable", "instrument duly stamped", "impounding of documents"]);
-        synonym_map.insert("stay order", vec!["temporary injunction", "perpetual injunction", "stay of proceedings"]);
-        synonym_map.insert("injunction", vec!["temporary injunction", "perpetual injunction", "mandatory injunction"]);
-        synonym_map.insert("specific performance", vec!["specific performance of contract", "enforceability of contracts"]);
-
-        // Criminal Law (IPC/BNS & CrPC/BNSS)
-        synonym_map.insert("498a", vec!["cruelty by husband", "husband or relative of husband", "subjecting her to cruelty"]);
-        synonym_map.insert("498-a", vec!["cruelty by husband", "husband or relative of husband", "subjecting her to cruelty"]);
-        synonym_map.insert("dowry harassment", vec!["husband or relative of husband", "dowry death", "cruelty"]);
-        synonym_map.insert("anticipatory bail", vec!["apprehending arrest", "direction for grant of bail to person apprehending arrest", "bail in non-bailable offence"]);
-        synonym_map.insert("bail", vec!["release on bail", "apprehending arrest", "discharge on bond"]);
-        synonym_map.insert("fir", vec!["first information report", "information in cognizable cases"]);
-        synonym_map.insert("302", vec!["punishment for murder", "murder"]);
-        synonym_map.insert("307", vec!["attempt to murder"]);
-        synonym_map.insert("376", vec!["punishment for rape", "rape"]);
-        synonym_map.insert("420", vec!["cheating and dishonestly inducing delivery of property", "cheating"]);
-        synonym_map.insert("cheating", vec!["dishonestly induces delivery of property", "fraudulently deceiving", "cheating"]);
-        synonym_map.insert("theft", vec!["dishonestly taking moveable property", "theft", "without consent"]);
-        synonym_map.insert("criminal breach of trust", vec!["dishonestly misappropriates", "entrusted with property"]);
-        synonym_map.insert("extortion", vec!["puts any person in fear of any injury", "extortion"]);
-        synonym_map.insert("defamation", vec!["imputation concerning any person", "harm the reputation", "defamation"]);
-        synonym_map.insert("forgery", vec!["false document", "forgery"]);
-
-        // Family & Insurance
-        synonym_map.insert("alimony", vec!["permanent alimony and maintenance", "order for maintenance"]);
-        synonym_map.insert("maintenance", vec!["order for maintenance of wives children and parents", "permanent alimony"]);
-        synonym_map.insert("water damage", vec!["consequential loss", "hydrostatic lock", "peril of flood and storm"]);
-
-        Self { synonym_map }
+        let kb_syn_dir = Path::new("knowledge-base/synonyms");
+        if kb_syn_dir.is_dir() {
+            Self::from_dir(kb_syn_dir)
+        } else {
+            Self::from_embedded_defaults()
+        }
     }
 
-    /// Returns `(has_synonyms, expanded_terms)` where `expanded_terms` are quoted FTS5 phrases
-    pub fn expand_terms(&self, query: &str) -> Vec<String> {
-        let q_lower = query.to_lowercase();
-        let mut added_terms = Vec::new();
+    pub fn from_embedded_defaults() -> Self {
+        let mut map: HashMap<String, Vec<String>> = HashMap::new();
+        for yaml in [
+            DEFAULT_CRIMINAL_YAML,
+            DEFAULT_CORPORATE_YAML,
+            DEFAULT_CIVIL_YAML,
+            DEFAULT_HINDI_YAML,
+        ] {
+            Self::ingest_yaml_str(yaml, &mut map);
+        }
+        Self { synonym_map: map }
+    }
 
-        for (colloquial, formal_terms) in &self.synonym_map {
-            if q_lower.contains(colloquial) {
-                for term in formal_terms {
+    pub fn from_dir(dir: &Path) -> Self {
+        let mut map: HashMap<String, Vec<String>> = HashMap::new();
+        let mut loaded_any = false;
+        if let Ok(entries) = std::fs::read_dir(dir) {
+            let mut paths: Vec<_> = entries
+                .filter_map(|e| e.ok().map(|x| x.path()))
+                .filter(|p| {
+                    p.extension()
+                        .and_then(|e| e.to_str())
+                        .map_or(false, |ext| ext == "yaml" || ext == "yml")
+                })
+                .collect();
+            paths.sort();
+            for path in paths {
+                if let Ok(content) = std::fs::read_to_string(&path) {
+                    Self::ingest_yaml_str(&content, &mut map);
+                    loaded_any = true;
+                }
+            }
+        }
+        if !loaded_any {
+            return Self::from_embedded_defaults();
+        }
+        Self { synonym_map: map }
+    }
+
+    fn ingest_yaml_str(yaml: &str, map: &mut HashMap<String, Vec<String>>) {
+        let Ok(pack) = serde_yaml::from_str::<SynonymPack>(yaml) else {
+            return;
+        };
+        for cluster in pack.clusters {
+            let normalized: Vec<String> = cluster
+                .terms
+                .into_iter()
+                .map(|t| normalize_phrase(&t))
+                .filter(|t| !t.is_empty())
+                .collect();
+            for (i, term) in normalized.iter().enumerate() {
+                let entry = map.entry(term.clone()).or_default();
+                for (j, other) in normalized.iter().enumerate() {
+                    if i != j && is_ascii_fts_target(other) && !entry.contains(other) {
+                        entry.push(other.clone());
+                    }
+                }
+            }
+        }
+    }
+
+    /// Persist all concept-cluster mappings into `legal_synonyms` for O(1) SQLite lookups.
+    pub fn sync_to_db(&self, conn: &Connection) -> rusqlite::Result<()> {
+        conn.execute_batch(
+            r#"
+            CREATE TABLE IF NOT EXISTS legal_synonyms (
+                term TEXT PRIMARY KEY,
+                expansions TEXT NOT NULL
+            );
+            DELETE FROM legal_synonyms;
+            "#,
+        )?;
+        let mut stmt = conn.prepare(
+            "INSERT OR REPLACE INTO legal_synonyms (term, expansions) VALUES (?1, ?2)",
+        )?;
+        for (term, expansions) in &self.synonym_map {
+            if !expansions.is_empty() {
+                if let Ok(json_str) = serde_json::to_string(expansions) {
+                    stmt.execute(rusqlite::params![term, json_str])?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// Returns all dictionary keys (used to seed SymSpell vocabulary).
+    pub fn all_terms(&self) -> impl Iterator<Item = &str> {
+        self.synonym_map.keys().map(|s| s.as_str())
+    }
+
+    /// Expand using O(1) n-gram lookups against SQLite `legal_synonyms` (fallback to in-memory map).
+    pub fn expand_terms_with_db(&self, conn: Option<&Connection>, query: &str) -> Vec<String> {
+        let ngrams = extract_ngrams(query, 4);
+        if ngrams.is_empty() {
+            return Vec::new();
+        }
+
+        let mut added_terms = Vec::new();
+        let mut seen = HashSet::new();
+
+        if let Some(c) = conn {
+            if let Ok(mut stmt) = c.prepare("SELECT expansions FROM legal_synonyms WHERE term = ?1")
+            {
+                for ng in &ngrams {
+                    if let Ok(json_str) = stmt.query_row(rusqlite::params![ng], |r| r.get::<_, String>(0)) {
+                        if let Ok(list) = serde_json::from_str::<Vec<String>>(&json_str) {
+                            for term in list {
+                                let quoted = format!("\"{}\"", term);
+                                if seen.insert(quoted.clone()) {
+                                    added_terms.push(quoted);
+                                }
+                            }
+                        }
+                    }
+                }
+                if !added_terms.is_empty() {
+                    return added_terms;
+                }
+            }
+        }
+
+        // In-memory fallback (e.g. before `index` or in unit tests without DB table populated)
+        for ng in &ngrams {
+            if let Some(list) = self.synonym_map.get(ng) {
+                for term in list {
                     let quoted = format!("\"{}\"", term);
-                    if !added_terms.contains(&quoted) {
+                    if seen.insert(quoted.clone()) {
                         added_terms.push(quoted);
                     }
                 }
             }
         }
         added_terms
+    }
+
+    /// Returns quoted FTS5 phrases for matching 1–4 word n-grams in `query`.
+    pub fn expand_terms(&self, query: &str) -> Vec<String> {
+        self.expand_terms_with_db(None, query)
     }
 
     pub fn expand_query(&self, query: &str) -> String {
@@ -84,20 +190,75 @@ impl LegalSynonymExpander {
     }
 }
 
+/// Normalizes a phrase by lowercasing and collapsing whitespace while preserving Unicode letters/digits and `-`.
+pub fn normalize_phrase(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    let mut prev_space = true;
+    for ch in raw.chars() {
+        if ch.is_alphanumeric() || ch == '-' || is_devanagari_combining(ch) {
+            for lc in ch.to_lowercase() {
+                out.push(lc);
+            }
+            prev_space = false;
+        } else if !prev_space {
+            out.push(' ');
+            prev_space = true;
+        }
+    }
+    out.trim().to_string()
+}
+
+fn is_devanagari_combining(ch: char) -> bool {
+    ('\u{0900}'..='\u{097F}').contains(&ch)
+}
+
+/// Only expand into English/ASCII corpus terms (Hindi terms map *to* English corpus terms).
+fn is_ascii_fts_target(term: &str) -> bool {
+    term.is_ascii()
+}
+
+/// Extracts sliding 1..=max_n word n-grams on token boundaries (no substring false positives).
+pub fn extract_ngrams(query: &str, max_n: usize) -> Vec<String> {
+    let norm = normalize_phrase(query);
+    let words: Vec<&str> = norm.split_whitespace().collect();
+    let mut ngrams = Vec::new();
+    let mut seen = HashSet::new();
+    for n in (1..=max_n.min(words.len())).rev() {
+        for window in words.windows(n) {
+            let ng = window.join(" ");
+            if seen.insert(ng.clone()) {
+                ngrams.push(ng);
+            }
+        }
+    }
+    ngrams
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
-    fn test_colloquial_synonyms() {
-        let exp = LegalSynonymExpander::new();
+    fn test_colloquial_and_hindi_synonyms() {
+        let exp = LegalSynonymExpander::from_embedded_defaults();
         let q1 = exp.expand_query("cheque bounce");
         assert!(q1.contains("\"dishonour of cheque\""));
 
         let q2 = exp.expand_query("498a");
         assert!(q2.contains("\"husband or relative of husband\""));
 
-        let q3 = exp.expand_query("anticipatory bail");
-        assert!(q3.contains("\"apprehending arrest\""));
+        let q3 = exp.expand_query("mob lynching");
+        assert!(q3.contains("\"five or more persons acting in concert\""));
+
+        let q4 = exp.expand_query("हत्या की सजा");
+        assert!(q4.contains("\"punishment for murder\""));
+    }
+
+    #[test]
+    fn test_no_substring_false_positives() {
+        let exp = LegalSynonymExpander::from_embedded_defaults();
+        // "first" must NOT trigger the "fir" synonym cluster
+        let terms = exp.expand_terms("first appeal");
+        assert!(terms.is_empty(), "unexpected expansion: {:?}", terms);
     }
 }
