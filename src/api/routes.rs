@@ -78,6 +78,7 @@ pub fn create_router_with_economy(economy_state: EconomyState) -> Router {
 
     let metered_routes = Router::new()
         .route("/api/v1/search", get(handle_search))
+        .route("/api/v1/pilot/feedback", post(handle_pilot_feedback))
         .route("/api/v1/statutes/:act_id/sections/:sec_id", get(handle_get_section))
         .route("/api/v1/statutes/:act_id/outline", get(handle_get_outline))
         .route("/api/v1/resolve", get(handle_resolve))
@@ -493,6 +494,7 @@ async fn handle_search(
     }
     let limit = (raw_limit as usize).min(50);
 
+    let started = std::time::Instant::now();
     let res = tools.search_statutes(
         &params.q,
         params.act_id.as_deref(),
@@ -500,10 +502,33 @@ async fn handle_search(
         params.bailable,
         limit,
     );
+    let latency_ms = started.elapsed().as_secs_f64() * 1000.0;
     if res.get("error").is_some() {
         (StatusCode::BAD_REQUEST, Json(res))
     } else {
+        if let Some(arr) = res.get("results").and_then(|v| v.as_array()) {
+            let parsed: Vec<crate::search::indexer::SearchResult> = arr
+                .iter()
+                .filter_map(|item| serde_json::from_value(item.clone()).ok())
+                .collect();
+            crate::search::telemetry::log_pilot_query_if_enabled(&params.q, latency_ms, &parsed);
+        }
         (StatusCode::OK, Json(res))
+    }
+}
+
+async fn handle_pilot_feedback(
+    Json(payload): Json<crate::search::telemetry::PilotFeedbackInput>,
+) -> impl IntoResponse {
+    match crate::search::telemetry::record_pilot_feedback(payload) {
+        Ok(rec) => (
+            StatusCode::OK,
+            Json(json!({ "status": "recorded", "feedback": rec })),
+        ),
+        Err(e) => (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": e, "code": "INVALID_FEEDBACK" })),
+        ),
     }
 }
 
