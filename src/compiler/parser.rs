@@ -91,13 +91,18 @@ impl StatuteParser {
         let re_inline_sec = Regex::new(
             r#"(\s+)((?:\d*\*?\s*\[)?\d+[A-Z]?\.\s*(?:\d*\*?\s*\[)?[“"']?[A-Z][^—–\n]{2,160}?(?:\.\s*[—–]+|\]\s*[—–]+))"#
         ).unwrap();
-        let text_split = re_inline_sec.replace_all(text, "$1\n$2");
+        let text_split1 = re_inline_sec.replace_all(text, "$1\n$2");
+        // Also split inline inserted/substituted section headers like "] 2[37. Offences..." even if title wraps
+        let re_inline_bracket_sec = Regex::new(
+            r#"(\s+|\]\s*)(\d+\*?\s*\[\d+[A-Z]?\.\s*[“"']?[A-Z])"#
+        ).unwrap();
+        let text_split = re_inline_bracket_sec.replace_all(&text_split1, "$1\n$2");
 
         let re_sec_header = Regex::new(
             r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:\d*\*?\s*\[)?([“"']?[A-Z][^—–\n]+?)(?:\.\s*\]|\](?:[—–]+|\.\s*[—\-–]+|\.\-|\.)|(?:[—–]+|\.\s*[—\-–]+|\.\-|\.))(?:\s*)(.*)$"#
         ).unwrap();
         let re_sec_start = Regex::new(
-            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:\d*\*?\s*\[)?([“"']?[A-Z][^\n]+)$"#
+            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:(?:\d*\*?\s*\[)?[“"']?[A-Z][^\n]*)?$"#
         ).unwrap();
         let re_chapter = Regex::new(r"(?im)^\s*((?:CHAPTER|PART)\s+[IVXLCDM\d]+[A-Z]?[^\n]*)").unwrap();
         let re_schedule = Regex::new(
@@ -122,10 +127,17 @@ impl StatuteParser {
                 continue;
             }
 
-            // Stop parsing main sections once we enter a Schedule (only after substantive sections)
+            // Stop parsing main sections once we enter an end-of-Act Schedule (only after substantive sections
+            // and only if no further substantive section headers appear afterward)
             if sections.len() >= 3 && re_schedule.is_match(trimmed) {
-                schedule_start_idx = Some(idx);
-                break;
+                let has_more_sections = lines[idx..]
+                    .iter()
+                    .take(400)
+                    .any(|l| re_sec_header.is_match(l.trim()));
+                if !has_more_sections {
+                    schedule_start_idx = Some(idx);
+                    break;
+                }
             }
 
             // Check for chapter header
@@ -917,5 +929,39 @@ defined.—(a) A mortgage is the transfer of an interest.
         let parsed = StatuteParser::parse("The Synthetic Property Act, 1882", Some(1882), sample);
         let nums: Vec<&str> = parsed.sections.iter().map(|s| s.section_number.as_str()).collect();
         assert_eq!(nums, vec!["53A", "17", "58", "213"]);
+    }
+
+    #[test]
+    fn test_inline_schedule_does_not_truncate_subsequent_sections() {
+        let sample = "\
+1. Short title.—This Act may be called the Test Act.
+2. Definitions.—In this Act, terms are defined.
+3. Powers.—The authority may act as specified in the
+THE FIRST SCHEDULE
+and nothing shall limit it.
+62. Prohibition of strikes.—No person shall go on strike.
+70. Retrenchment.—Conditions precedent to retrenchment.
+THE FIRST SCHEDULE
+[See section 3]
+1. Item one.
+";
+        let parsed = StatuteParser::parse("Test Labour Code, 2020", Some(2020), sample);
+        let nums: Vec<&str> = parsed.sections.iter().map(|s| s.section_number.as_str()).collect();
+        assert!(nums.contains(&"62"), "Section 62 after inline Schedule mention should be parsed, got {:?}", nums);
+        assert!(nums.contains(&"70"), "Section 70 after inline Schedule mention should be parsed, got {:?}", nums);
+    }
+
+    #[test]
+    fn test_wrapped_bare_number_and_inline_bracketed_section() {
+        let sample = "\
+1. Short title.—This Act may be called the Test Act.
+2. Application.—Applies everywhere.] 2[37. Offences to be cognizable and non-bailable.—(1) Notwithstanding anything contained in the Code, no bail.
+368.
+1[Power of Parliament to amend the Constitution and procedure therefor].—(1) Parliament may amend.
+";
+        let parsed = StatuteParser::parse("Test Special Act, 1985", Some(1985), sample);
+        let nums: Vec<&str> = parsed.sections.iter().map(|s| s.section_number.as_str()).collect();
+        assert!(nums.contains(&"37"), "Inline 2[37. should be parsed, got {:?}", nums);
+        assert!(nums.contains(&"368"), "Wrapped 368.\\n1[Power... should be parsed, got {:?}", nums);
     }
 }
