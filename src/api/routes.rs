@@ -143,6 +143,9 @@ pub fn create_router_with_economy(economy_state: EconomyState) -> Router {
         // Health & verification
         .route("/api/v1/health", get(handle_health))
         .route("/api/v1/verify", get(handle_verify_system))
+        .route("/api/v1/skill", get(handle_skill_md))
+        .route("/api/v1/skill.md", get(handle_skill_md))
+        .route("/skill.md", get(handle_skill_md))
 
         // Internal Sync Board read-only status & acts ledger
         .route("/api/v1/sync/status", get(handle_sync_status))
@@ -1286,4 +1289,14 @@ async fn handle_mcp_get(
 /// Streamable HTTP MCP DELETE handler for stateless session termination.
 async fn handle_mcp_delete() -> StatusCode {
     StatusCode::NO_CONTENT
+}
+
+/// Public Markdown skill/guide for AI agents & developers using the REST & MCP API.
+async fn handle_skill_md() -> impl IntoResponse {
+    const SKILL_MD: &str = include_str!("../../skills/indian-legal-lookup/SKILL.md");
+    (
+        StatusCode::OK,
+        [(header::CONTENT_TYPE, "text/markdown; charset=utf-8")],
+        SKILL_MD,
+    )
 }

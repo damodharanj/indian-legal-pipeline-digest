@@ -3,6 +3,9 @@ use serde_json::{json, Value};
 use std::sync::Arc;
 use tracing::debug;
 
+const SKILL_MD: &str = include_str!("../../skills/indian-legal-lookup/SKILL.md");
+const SKILL_RESOURCE_URI: &str = "indian-law://skill/indian-legal-lookup";
+
 pub struct MCPServer {
     tools: Arc<LegalMCPTools>,
 }
@@ -37,7 +40,8 @@ impl MCPServer {
                     "serverInfo": {
                         "name": "mcp-indian-law",
                         "version": "0.1.0"
-                    }
+                    },
+                    "instructions": SKILL_MD
                 }
             })),
 
@@ -48,6 +52,50 @@ impl MCPServer {
                 "id": id,
                 "result": {}
             })),
+
+            "resources/list" => Some(json!({
+                "jsonrpc": "2.0",
+                "id": id,
+                "result": {
+                    "resources": [
+                        {
+                            "uri": SKILL_RESOURCE_URI,
+                            "name": "Indian Legal Lookup Skill",
+                            "description": "Best-practice query, citation resolution, Act filtering, and verification workflow for this API.",
+                            "mimeType": "text/markdown"
+                        }
+                    ]
+                }
+            })),
+
+            "resources/read" => {
+                let uri = req
+                    .get("params")
+                    .and_then(|p| p.get("uri"))
+                    .and_then(|u| u.as_str())
+                    .unwrap_or("");
+                if uri == SKILL_RESOURCE_URI {
+                    Some(json!({
+                        "jsonrpc": "2.0",
+                        "id": id,
+                        "result": {
+                            "contents": [
+                                {
+                                    "uri": SKILL_RESOURCE_URI,
+                                    "mimeType": "text/markdown",
+                                    "text": SKILL_MD
+                                }
+                            ]
+                        }
+                    }))
+                } else {
+                    Some(json!({
+                        "jsonrpc": "2.0",
+                        "id": id,
+                        "error": { "code": -32602, "message": format!("Unknown resource '{}'", uri) }
+                    }))
+                }
+            }
 
             "tools/list" => Some(json!({
                 "jsonrpc": "2.0",

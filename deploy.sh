@@ -23,7 +23,7 @@ if [ ! -f "release.tar.gz" ]; then
     fi
     echo "📦 1. Preparing deployment bundle..."
     cp indian-legal-engine-linux indian-legal-engine
-    tar -czf release.tar.gz indian-legal-engine data/statutes.db knowledge-base/
+    tar -czf release.tar.gz indian-legal-engine data/statutes.db data/tantivy_index data/vector_index data/fastembed_cache knowledge-base/ skills/
     rm -f indian-legal-engine
     echo "   ✓ Created fresh release.tar.gz"
 else

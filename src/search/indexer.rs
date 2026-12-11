@@ -1,6 +1,8 @@
 use crate::schema::OKFSectionDocument;
 use crate::search::citation::CitationResolver;
 use crate::search::synonyms::LegalSynonymExpander;
+use crate::search::tantivy_engine::TantivySearchEngine;
+use crate::search::vector_engine::{reciprocal_rank_fusion, VectorSearchEngine};
 use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
@@ -13,6 +15,8 @@ pub struct SearchResult {
     pub act_title: String,
     pub chapter: String,
     pub section_number: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub subsection: Option<String>,
     pub title: String,
     pub normative_type: String,
     pub status: String,
@@ -24,6 +28,8 @@ pub struct SearchResult {
     pub snippet: String,
     pub score: f64,
     pub match_type: String,
+    #[serde(skip)]
+    pub lexical_field_tier: i32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -37,6 +43,8 @@ pub struct LegalSearchEngine {
     db_path: PathBuf,
     resolver: CitationResolver,
     expander: LegalSynonymExpander,
+    tantivy: Option<TantivySearchEngine>,
+    vectors: VectorSearchEngine,
 }
 
 impl LegalSearchEngine {
@@ -46,13 +54,34 @@ impl LegalSearchEngine {
             let _ = std::fs::create_dir_all(parent);
         }
 
+        let tantivy_dir = TantivySearchEngine::index_dir_for_db(&path_buf);
+        let tantivy = TantivySearchEngine::open_or_create(&tantivy_dir).ok();
+        let vec_dir = VectorSearchEngine::index_dir_for_db(&path_buf);
+        let vectors = VectorSearchEngine::open_or_empty(&vec_dir);
+
         let engine = Self {
             db_path: path_buf,
             resolver: CitationResolver::new(),
             expander: LegalSynonymExpander::new(),
+            tantivy,
+            vectors,
         };
         engine.init_db()?;
         Ok(engine)
+    }
+
+    pub fn rebuild_vectors_from_docs(
+        &mut self,
+        items: &[(OKFSectionDocument, String)],
+    ) -> Result<usize, Box<dyn std::error::Error>> {
+        let with_status: Vec<(OKFSectionDocument, String)> = items
+            .iter()
+            .map(|(doc, _)| {
+                let (status, _) = self.resolve_status_and_successor(doc);
+                (doc.clone(), status)
+            })
+            .collect();
+        self.vectors.rebuild_from_docs(&with_status)
     }
 
     pub fn db_path(&self) -> &Path {
@@ -83,7 +112,8 @@ impl LegalSearchEngine {
                 successor_citation TEXT,
                 cognizable INTEGER,
                 bailable INTEGER,
-                file_path TEXT NOT NULL
+                file_path TEXT NOT NULL,
+                subsection_doctrines TEXT
             );
 
             CREATE VIRTUAL TABLE IF NOT EXISTS statutes_fts USING fts5(
@@ -91,6 +121,8 @@ impl LegalSearchEngine {
                 act_title,
                 section_number,
                 title,
+                tags,
+                summary,
                 body,
                 provisos,
                 explanations,
@@ -108,6 +140,11 @@ impl LegalSearchEngine {
                 orig_term TEXT NOT NULL
             );
             CREATE INDEX IF NOT EXISTS idx_symspell_del ON symspell_deletes(del_term);
+
+            CREATE TABLE IF NOT EXISTS symspell_vocab (
+                orig_term TEXT PRIMARY KEY,
+                doc_freq INTEGER NOT NULL DEFAULT 1
+            );
             "#,
         )?;
 
@@ -120,31 +157,56 @@ impl LegalSearchEngine {
             "ALTER TABLE statutes ADD COLUMN successor_citation TEXT",
             [],
         );
+        let _ = conn.execute(
+            "ALTER TABLE statutes ADD COLUMN subsection_doctrines TEXT",
+            [],
+        );
         Ok(())
     }
 
     /// Batch-index multiple OKF documents in a single SQLite transaction (orders of magnitude faster for `index`).
     pub fn index_sections_batch(&self, items: &[(OKFSectionDocument, String)]) -> rusqlite::Result<usize> {
         let mut conn = self.get_connection()?;
+        // Ensure statutes_fts has the latest schema (including tags + summary) before batch insert
+        conn.execute_batch(
+            r#"
+            DROP TABLE IF EXISTS statutes_fts;
+            CREATE VIRTUAL TABLE statutes_fts USING fts5(
+                id UNINDEXED,
+                act_title,
+                section_number,
+                title,
+                tags,
+                summary,
+                body,
+                provisos,
+                explanations,
+                illustrations,
+                tokenize = 'porter unicode61'
+            );
+            "#,
+        )?;
         let tx = conn.transaction()?;
         tx.execute("DELETE FROM statutes", [])?;
-        tx.execute("DELETE FROM statutes_fts", [])?;
         {
             let mut ins_stat = tx.prepare(
                 r#"
                 INSERT INTO statutes (
                     id, act_id, act_title, chapter, section_number, title,
-                    normative_type, status, successor_citation, cognizable, bailable, file_path
-                ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+                    normative_type, status, successor_citation, cognizable, bailable, file_path, subsection_doctrines
+                ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
                 "#,
             )?;
             let mut ins_fts = tx.prepare(
                 r#"
                 INSERT INTO statutes_fts (
-                    id, act_title, section_number, title, body, provisos, explanations, illustrations
-                ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+                    id, act_title, section_number, title, tags, summary, body, provisos, explanations, illustrations
+                ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
                 "#,
             )?;
+
+            let mut tantivy_items: Vec<(OKFSectionDocument, String, String, Option<String>)> =
+                Vec::with_capacity(items.len());
 
             for (doc, file_path) in items {
                 let cognizable: Option<i32> = doc
@@ -162,6 +224,13 @@ impl LegalSearchEngine {
                 let normative_type = format!("{:?}", doc.metadata.normative_type);
                 let (status, successor_citation) = self.resolve_status_and_successor(doc);
 
+                let sub_doc_json: Option<String> = if doc.metadata.subsection_doctrines.is_empty() {
+                    None
+                } else {
+                    serde_json::to_string(&doc.metadata.subsection_doctrines).ok()
+                };
+                let combined_tags = combined_tags_and_doctrines(&doc.metadata);
+
                 ins_stat.execute(params![
                     doc.metadata.id,
                     doc.metadata.act_id,
@@ -175,6 +244,7 @@ impl LegalSearchEngine {
                     cognizable,
                     bailable,
                     file_path,
+                    sub_doc_json,
                 ])?;
 
                 ins_fts.execute(params![
@@ -182,11 +252,23 @@ impl LegalSearchEngine {
                     doc.metadata.act_title,
                     doc.metadata.section_number,
                     doc.metadata.title,
+                    combined_tags,
+                    doc.metadata.summary.as_deref().unwrap_or(""),
                     doc.body_text,
                     doc.provisos.join(" "),
                     doc.explanations.join(" "),
                     doc.illustrations.join(" "),
                 ])?;
+
+                tantivy_items.push((
+                    doc.clone(),
+                    file_path.clone(),
+                    status,
+                    successor_citation,
+                ));
+            }
+            if let Some(ref tv) = self.tantivy {
+                let _ = tv.rebuild_batch(&tantivy_items);
             }
         }
         tx.commit()?;
@@ -213,12 +295,19 @@ impl LegalSearchEngine {
 
         let (status, successor_citation) = self.resolve_status_and_successor(doc);
 
+        let sub_doc_json: Option<String> = if doc.metadata.subsection_doctrines.is_empty() {
+            None
+        } else {
+            serde_json::to_string(&doc.metadata.subsection_doctrines).ok()
+        };
+        let combined_tags = combined_tags_and_doctrines(&doc.metadata);
+
         tx.execute(
             r#"
             INSERT OR REPLACE INTO statutes (
                 id, act_id, act_title, chapter, section_number, title,
-                normative_type, status, successor_citation, cognizable, bailable, file_path
-            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+                normative_type, status, successor_citation, cognizable, bailable, file_path, subsection_doctrines
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
             "#,
             params![
                 doc.metadata.id,
@@ -233,6 +322,7 @@ impl LegalSearchEngine {
                 cognizable,
                 bailable,
                 file_path,
+                sub_doc_json,
             ],
         )?;
 
@@ -242,14 +332,16 @@ impl LegalSearchEngine {
         tx.execute(
             r#"
             INSERT INTO statutes_fts (
-                id, act_title, section_number, title, body, provisos, explanations, illustrations
-            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+                id, act_title, section_number, title, tags, summary, body, provisos, explanations, illustrations
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
             "#,
             params![
                 doc.metadata.id,
                 doc.metadata.act_title,
                 doc.metadata.section_number,
                 doc.metadata.title,
+                combined_tags,
+                doc.metadata.summary.as_deref().unwrap_or(""),
                 doc.body_text,
                 doc.provisos.join(" "),
                 doc.explanations.join(" "),
@@ -258,6 +350,9 @@ impl LegalSearchEngine {
         )?;
 
         tx.commit()?;
+        if let Some(ref tv) = self.tantivy {
+            let _ = tv.upsert_section(doc, file_path, &status, successor_citation.as_deref());
+        }
         Ok(())
     }
 
@@ -314,35 +409,46 @@ impl LegalSearchEngine {
         let mut conn = self.get_connection()?;
         self.expander.sync_to_db(&conn)?;
 
-        let mut vocab: HashSet<String> = HashSet::new();
+        let mut doc_freq: std::collections::HashMap<String, usize> = std::collections::HashMap::new();
         for term in self.expander.all_terms() {
             for w in term.split_whitespace() {
                 if w.len() >= 4 && w.len() <= 24 && w.chars().all(|c| c.is_ascii_alphabetic()) {
-                    vocab.insert(w.to_lowercase());
+                    *doc_freq.entry(w.to_lowercase()).or_insert(0) += 1;
                 }
             }
         }
 
         {
-            let mut stmt = conn.prepare("SELECT title FROM statutes")?;
+            let mut stmt = conn.prepare("SELECT title, tags, summary, body FROM statutes_fts")?;
             let mut rows = stmt.query([])?;
             while let Some(row) = rows.next()? {
-                let text: String = row.get::<_, Option<String>>(0)?.unwrap_or_default();
-                for raw_word in text.split(|c: char| !c.is_ascii_alphabetic()) {
-                    if raw_word.len() >= 4 && raw_word.len() <= 24 {
-                        vocab.insert(raw_word.to_ascii_lowercase());
+                let mut row_words: HashSet<String> = HashSet::new();
+                for col in 0..4 {
+                    let text: String = row.get::<_, Option<String>>(col)?.unwrap_or_default();
+                    for raw_word in text.split(|c: char| !c.is_ascii_alphabetic()) {
+                        if raw_word.len() >= 4 && raw_word.len() <= 24 {
+                            row_words.insert(raw_word.to_ascii_lowercase());
+                        }
                     }
+                }
+                for w in row_words {
+                    *doc_freq.entry(w).or_insert(0) += 1;
                 }
             }
         }
 
         let tx = conn.transaction()?;
         tx.execute("DELETE FROM symspell_deletes", [])?;
+        tx.execute("DELETE FROM symspell_vocab", [])?;
         {
+            let mut ins_vocab = tx.prepare(
+                "INSERT INTO symspell_vocab (orig_term, doc_freq) VALUES (?1, ?2)",
+            )?;
             let mut ins = tx.prepare(
                 "INSERT INTO symspell_deletes (del_term, orig_term) VALUES (?1, ?2)",
             )?;
-            for word in &vocab {
+            for (word, freq) in &doc_freq {
+                ins_vocab.execute(params![word, *freq as i64])?;
                 let max_ed = if word.len() <= 14 { 2 } else { 1 };
                 let dels = generate_deletes(word, max_ed);
                 for d in dels {
@@ -351,7 +457,7 @@ impl LegalSearchEngine {
             }
         }
         tx.commit()?;
-        Ok(vocab.len())
+        Ok(doc_freq.len())
     }
 
     pub fn search(
@@ -391,33 +497,119 @@ impl LegalSearchEngine {
         }
 
         let conn = self.get_connection()?;
-        let results = self.run_fts_query(
+
+        // 1b. Per-token OOV spell correction *before* synonym expansion, Tantivy, Vector, and FTS5
+        let effective_query_owned = self.correct_oov_query(&conn, query);
+        let effective_query = effective_query_owned.as_deref().unwrap_or(query);
+
+        // 2. Hybrid Search: Tantivy BM25 + Local Semantic Embeddings (RRF)
+        let mut lex_hits: Vec<SearchResult> = Vec::new();
+        if let Some(ref tv) = self.tantivy {
+            if tv.is_populated() {
+                let extra_phrases: Vec<String> = self
+                    .expander
+                    .expand_terms_with_db(Some(&conn), effective_query)
+                    .into_iter()
+                    .map(|p| p.trim_matches('"').to_string())
+                    .collect();
+                let lex_limit = if self.vectors.is_populated() {
+                    (limit * 4).max(30)
+                } else {
+                    limit
+                };
+                if let Ok(tv_results) = tv.search(
+                    effective_query,
+                    &extra_phrases,
+                    act_id_filter,
+                    cognizable_filter,
+                    bailable_filter,
+                    lex_limit,
+                ) {
+                    lex_hits = tv_results;
+                }
+            }
+        }
+
+        if self.vectors.is_populated() {
+            let vec_limit = (limit * 4).max(30);
+            if let Ok(vec_hits) = self.vectors.search_ids(effective_query, act_id_filter, vec_limit) {
+                let filtered_vec: Vec<(String, f32)> = if cognizable_filter.is_some() || bailable_filter.is_some() {
+                    vec_hits
+                        .into_iter()
+                        .filter(|(id, _)| {
+                            if let Ok(Some(doc)) = self.get_by_id(id) {
+                                let cog_ok = cognizable_filter.map_or(true, |c| doc.cognizable == Some(c));
+                                let bail_ok = bailable_filter.map_or(true, |b| doc.bailable == Some(b));
+                                cog_ok && bail_ok
+                            } else {
+                                false
+                            }
+                        })
+                        .collect()
+                } else {
+                    vec_hits
+                };
+
+                if !lex_hits.is_empty() || !filtered_vec.is_empty() {
+                    let rrf_limit = limit.max(20).min(24);
+                    let mut fused = reciprocal_rank_fusion(
+                        effective_query,
+                        lex_hits.clone(),
+                        &filtered_vec,
+                        |id| self.get_by_id(id).ok().flatten(),
+                        rrf_limit,
+                    );
+                    if !fused.is_empty() {
+                        self.rerank_with_cross_encoder(&conn, effective_query, &mut fused);
+                        fused.truncate(limit);
+                        attach_matching_subsections(&conn, effective_query, &mut fused);
+                        return Ok(fused);
+                    }
+                }
+            }
+        }
+
+        if !lex_hits.is_empty() {
+            let mut out: Vec<SearchResult> = lex_hits.into_iter().take(limit).collect();
+            attach_matching_subsections(&conn, effective_query, &mut out);
+            return Ok(out);
+        }
+
+        // 3. Fallback: SQLite FTS5 BM25 + SymSpell
+        let mut results = self.run_fts_query(
             &conn,
-            query,
+            effective_query,
             act_id_filter,
             cognizable_filter,
             bailable_filter,
             limit,
-            "bm25_lexical",
+            if effective_query_owned.is_some() {
+                "symspell_fuzzy"
+            } else {
+                "bm25_lexical"
+            },
         )?;
 
         if !results.is_empty() {
+            attach_matching_subsections(&conn, effective_query, &mut results);
             return Ok(results);
         }
 
-        // 2. SymSpell Typo-Tolerance Fallback (only when primary FTS5 returns 0 results)
-        if let Some(corrected) = self.correct_query_symspell(&conn, query) {
-            let fuzzy_results = self.run_fts_query(
-                &conn,
-                &corrected,
-                act_id_filter,
-                cognizable_filter,
-                bailable_filter,
-                limit,
-                "symspell_fuzzy",
-            )?;
-            if !fuzzy_results.is_empty() {
-                return Ok(fuzzy_results);
+        // 4. SymSpell Typo-Tolerance Fallback (when primary FTS5 returns 0 results and OOV pass didn't trigger)
+        if effective_query_owned.is_none() {
+            if let Some(corrected) = self.correct_query_symspell(&conn, query) {
+                let fuzzy_results = self.run_fts_query(
+                    &conn,
+                    &corrected,
+                    act_id_filter,
+                    cognizable_filter,
+                    bailable_filter,
+                    limit,
+                    "symspell_fuzzy",
+                )?;
+                if !fuzzy_results.is_empty() {
+                    return Ok(fuzzy_results);
+                }
             }
         }
 
@@ -449,8 +641,8 @@ impl LegalSearchEngine {
                 s.id, s.act_id, s.act_title, s.chapter, s.section_number, s.title,
                 s.normative_type, s.status, s.successor_citation,
                 s.cognizable, s.bailable, s.file_path,
-                snippet(statutes_fts, 4, '<mark>', '</mark>', '...', 25) as snip,
-                bm25(statutes_fts, 3.0, 5.0, 20.0, 1.5, 1.0, 1.0, 0.5) as rank
+                snippet(statutes_fts, 6, '<mark>', '</mark>', '...', 25) as snip,
+                bm25(statutes_fts, 3.0, 5.0, 20.0, 15.0, 8.0, 1.5, 1.0, 1.0, 0.5) as rank
             FROM statutes_fts f
             JOIN statutes s ON f.id = s.id
             WHERE statutes_fts MATCH ?1
@@ -473,27 +665,45 @@ impl LegalSearchEngine {
         if let Some(bail) = bailable_filter {
             sql.push_str(&format!(" AND s.bailable = ?{}", idx));
             bind_params.push(Box::new(if bail { 1i32 } else { 0i32 }));
+            idx += 1;
         }
 
-        // Boost in_force provisions above repealed/struck_down/omitted laws
-        sql.push_str(
-            " ORDER BY (CASE WHEN s.status = 'in_force' THEN 0 ELSE 1 END) ASC, rank ASC LIMIT ",
-        );
-        sql.push_str(&limit.to_string());
+        let candidate_limit = (limit * 15).clamp(80, 250);
+        let norm_query = query.trim().to_lowercase();
+        let query_param_idx = idx;
+        bind_params.push(Box::new(norm_query.clone()));
+
+        // Stage 1: Retrieve top-N candidates from SQLite FTS5
+        sql.push_str(&format!(
+            " ORDER BY \
+              (CASE WHEN s.status = 'in_force' OR (?{q} != '' AND lower(s.act_title) LIKE '%' || ?{q} || '%') THEN 0 ELSE 1 END) ASC, \
+              (CASE WHEN ?{q} != '' AND lower(s.title) = ?{q} THEN 0 WHEN ?{q} != '' AND lower(s.title) LIKE ?{q} || '%' THEN 1 ELSE 2 END) ASC, \
+              rank ASC LIMIT {lim}",
+            q = query_param_idx,
+            lim = candidate_limit
+        ));
 
         let mut stmt = conn.prepare(&sql)?;
         let param_refs: Vec<&dyn rusqlite::ToSql> = bind_params.iter().map(|b| b.as_ref()).collect();
         let mut rows = stmt.query(param_refs.as_slice())?;
 
-        let mut results = Vec::new();
+        let extra_phrases: Vec<String> = self
+            .expander
+            .expand_terms_with_db(Some(conn), query)
+            .into_iter()
+            .map(|p| p.trim_matches('"').to_lowercase())
+            .collect();
+
+        let mut scored: Vec<(f64, SearchResult)> = Vec::new();
         while let Some(row) = rows.next()? {
             let rank: f64 = row.get(13)?;
-            results.push(SearchResult {
+            let res = SearchResult {
                 id: row.get(0)?,
                 act_id: row.get(1)?,
                 act_title: row.get(2)?,
                 chapter: row.get(3)?,
                 section_number: row.get(4)?,
+                subsection: None,
                 title: row.get(5)?,
                 normative_type: row.get(6)?,
                 status: row.get(7)?,
@@ -504,10 +714,277 @@ impl LegalSearchEngine {
                 snippet: row.get::<_, Option<String>>(12)?.unwrap_or_default(),
                 score: (-(rank * 100.0).round()) / 100.0,
                 match_type: match_type.to_string(),
-            });
+                lexical_field_tier: 0,
+            };
+            let rerank_score = compute_rerank_score(&norm_query, &extra_phrases, &res, rank);
+            scored.push((rerank_score, res));
+        }
+
+        // Stage 2: Deterministic Rust Reranker
+        scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+        let results: Vec<SearchResult> = scored
+            .into_iter()
+            .take(limit)
+            .map(|(s, mut r)| {
+                r.score = (s * 100.0).round() / 100.0;
+                r
+            })
+            .collect();
+
+        // Soft OR fallback when strict implicit-AND returns 0 hits on multi-token queries
+        if results.is_empty() && !query.contains(" OR ") && !query.contains('"') {
+            let base_tokens: Vec<&str> = fts_query_tokens_for_or(&norm_query);
+            if base_tokens.len() >= 2 {
+                let or_query = base_tokens.join(" OR ");
+                if let Ok(or_results) = self.run_raw_fts_query(
+                    conn,
+                    &or_query,
+                    &norm_query,
+                    &extra_phrases,
+                    act_id_filter,
+                    cognizable_filter,
+                    bailable_filter,
+                    limit,
+                    match_type,
+                ) {
+                    return Ok(or_results);
+                }
+            }
         }
 
         Ok(results)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn run_raw_fts_query(
+        &self,
+        conn: &Connection,
+        fts_query: &str,
+        norm_query: &str,
+        extra_phrases: &[String],
+        act_id_filter: Option<&str>,
+        cognizable_filter: Option<bool>,
+        bailable_filter: Option<bool>,
+        limit: usize,
+        match_type: &str,
+    ) -> rusqlite::Result<Vec<SearchResult>> {
+        let mut sql = String::from(
+            r#"
+            SELECT 
+                s.id, s.act_id, s.act_title, s.chapter, s.section_number, s.title,
+                s.normative_type, s.status, s.successor_citation,
+                s.cognizable, s.bailable, s.file_path,
+                snippet(statutes_fts, 6, '<mark>', '</mark>', '...', 25) as snip,
+                bm25(statutes_fts, 3.0, 5.0, 20.0, 15.0, 8.0, 1.5, 1.0, 1.0, 0.5) as rank
+            FROM statutes_fts f
+            JOIN statutes s ON f.id = s.id
+            WHERE statutes_fts MATCH ?1
+            "#,
+        );
+
+        let mut bind_params: Vec<Box<dyn rusqlite::ToSql>> = vec![Box::new(fts_query.to_string())];
+        let mut idx = 2;
+
+        if let Some(act) = act_id_filter {
+            sql.push_str(&format!(" AND s.act_id = ?{}", idx));
+            bind_params.push(Box::new(act.to_string()));
+            idx += 1;
+        }
+        if let Some(cog) = cognizable_filter {
+            sql.push_str(&format!(" AND s.cognizable = ?{}", idx));
+            bind_params.push(Box::new(if cog { 1i32 } else { 0i32 }));
+            idx += 1;
+        }
+        if let Some(bail) = bailable_filter {
+            sql.push_str(&format!(" AND s.bailable = ?{}", idx));
+            bind_params.push(Box::new(if bail { 1i32 } else { 0i32 }));
+            idx += 1;
+        }
+
+        let candidate_limit = (limit * 15).clamp(80, 250);
+        let query_param_idx = idx;
+        bind_params.push(Box::new(norm_query.to_string()));
+        sql.push_str(&format!(
+            " ORDER BY \
+              (CASE WHEN s.status = 'in_force' OR (?{q} != '' AND lower(s.act_title) LIKE '%' || ?{q} || '%') THEN 0 ELSE 1 END) ASC, \
+              rank ASC LIMIT {lim}",
+            q = query_param_idx,
+            lim = candidate_limit
+        ));
+
+        let mut stmt = conn.prepare(&sql)?;
+        let param_refs: Vec<&dyn rusqlite::ToSql> = bind_params.iter().map(|b| b.as_ref()).collect();
+        let mut rows = stmt.query(param_refs.as_slice())?;
+        let mut scored: Vec<(f64, SearchResult)> = Vec::new();
+        while let Some(row) = rows.next()? {
+            let rank: f64 = row.get(13)?;
+            let res = SearchResult {
+                id: row.get(0)?,
+                act_id: row.get(1)?,
+                act_title: row.get(2)?,
+                chapter: row.get(3)?,
+                section_number: row.get(4)?,
+                subsection: None,
+                title: row.get(5)?,
+                normative_type: row.get(6)?,
+                status: row.get(7)?,
+                successor_citation: row.get(8)?,
+                cognizable: row.get::<_, Option<i32>>(9)?.map(|v| v == 1),
+                bailable: row.get::<_, Option<i32>>(10)?.map(|v| v == 1),
+                file_path: row.get(11)?,
+                snippet: row.get::<_, Option<String>>(12)?.unwrap_or_default(),
+                score: (-(rank * 100.0).round()) / 100.0,
+                match_type: match_type.to_string(),
+                lexical_field_tier: 0,
+            };
+            let rerank_score = compute_rerank_score(norm_query, extra_phrases, &res, rank);
+            scored.push((rerank_score, res));
+        }
+        scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+        Ok(scored
+            .into_iter()
+            .take(limit)
+            .map(|(s, mut r)| {
+                r.score = (s * 100.0).round() / 100.0;
+                r
+            })
+            .collect())
+    }
+
+    /// Per-token OOV spell correction before synonym expansion and search.
+    /// Only tokens with 0 postings in `symspell_vocab` (OOV) are corrected.
+    fn correct_oov_query(&self, conn: &Connection, query: &str) -> Option<String> {
+        let has_vocab: bool = conn
+            .query_row("SELECT 1 FROM symspell_vocab LIMIT 1", [], |_| Ok(true))
+            .unwrap_or(false);
+        if !has_vocab {
+            return None;
+        }
+
+        let mut changed = false;
+        let mut corrected_tokens = Vec::new();
+
+        for raw in query.split_whitespace() {
+            let clean: String = raw
+                .chars()
+                .filter(|c| c.is_ascii_alphabetic())
+                .collect::<String>()
+                .to_ascii_lowercase();
+            if clean.len() < 4 || clean == "and" || clean == "near" {
+                corrected_tokens.push(raw.to_string());
+                continue;
+            }
+            let in_vocab: bool = conn
+                .query_row(
+                    "SELECT 1 FROM symspell_vocab WHERE orig_term = ?1 LIMIT 1",
+                    params![&clean],
+                    |_| Ok(true),
+                )
+                .unwrap_or(false);
+            if in_vocab {
+                corrected_tokens.push(raw.to_string());
+                continue;
+            }
+            if let Some(best) = lookup_symspell(conn, &clean) {
+                if best != clean {
+                    changed = true;
+                    corrected_tokens.push(best);
+                    continue;
+                }
+            }
+            corrected_tokens.push(raw.to_string());
+        }
+
+        if changed {
+            Some(corrected_tokens.join(" "))
+        } else {
+            None
+        }
+    }
+
+    /// Reranks Top-N hybrid RRF candidates using the local ONNX cross-encoder (`JINARerankerV1TurboEn`)
+    /// blended with statutory authority, exact/phrase title, and RRF consensus priors.
+    /// Falls back silently to RRF ordering if the reranker model is unavailable.
+    fn rerank_with_cross_encoder(
+        &self,
+        conn: &Connection,
+        query: &str,
+        candidates: &mut Vec<SearchResult>,
+    ) {
+        if candidates.len() <= 1 {
+            return;
+        }
+        let Ok(mut stmt) = conn.prepare(
+            "SELECT tags, summary, body FROM statutes_fts WHERE id = ?1 LIMIT 1",
+        ) else {
+            return;
+        };
+
+        let mut doc_texts = Vec::with_capacity(candidates.len());
+        let mut exact_doctrine_match = Vec::with_capacity(candidates.len());
+        let norm_query = query.trim().to_ascii_lowercase();
+        for res in candidates.iter() {
+            let (tags, summary, body) = stmt
+                .query_row(params![&res.id], |r| {
+                    Ok((
+                        r.get::<_, Option<String>>(0)?.unwrap_or_default(),
+                        r.get::<_, Option<String>>(1)?.unwrap_or_default(),
+                        r.get::<_, Option<String>>(2)?.unwrap_or_default(),
+                    ))
+                })
+                .unwrap_or_default();
+            let has_exact_doc = !norm_query.is_empty()
+                && tags
+                    .split(',')
+                    .any(|t| t.trim().eq_ignore_ascii_case(&norm_query));
+            exact_doctrine_match.push(has_exact_doc);
+            let body_prefix: String = body.chars().take(240).collect();
+            let text = format!(
+                "{} Section {}: {}. {} | {} {}",
+                res.act_title, res.section_number, res.title, tags, summary, body_prefix
+            );
+            doc_texts.push(text);
+        }
+
+        let Ok(reranked) = self.vectors.rerank_indices(query, &doc_texts) else {
+            return;
+        };
+
+        let multi_word = norm_query.split_whitespace().count() >= 2;
+        let mut scored: Vec<(f64, SearchResult)> = Vec::with_capacity(candidates.len());
+        let mut logit_by_idx = vec![0.0f32; candidates.len()];
+        for (idx, logit) in reranked {
+            if idx < logit_by_idx.len() {
+                logit_by_idx[idx] = logit;
+            }
+        }
+
+        for (rrf_rank, mut res) in candidates.drain(..).enumerate() {
+            let logit = logit_by_idx[rrf_rank] as f64;
+            let ce_prob = 1.0 / (1.0 + (-logit).exp());
+            let rrf_prior = 0.22 / (1.0 + (rrf_rank as f64));
+            let title_lower = res.title.trim().to_ascii_lowercase();
+            let title_prior = if !norm_query.is_empty() && title_lower == norm_query {
+                0.50
+            } else if exact_doctrine_match[rrf_rank] {
+                0.45
+            } else if multi_word && title_lower.contains(&norm_query) {
+                0.14
+            } else if res.lexical_field_tier >= 30 {
+                0.10
+            } else {
+                0.0
+            };
+            let in_force_prior = if res.status == "in_force" { 0.05 } else { 0.0 };
+            let auth_prior = act_authority_tier(&res.act_id) * 0.0015;
+            let total = ce_prob + rrf_prior + title_prior + in_force_prior + auth_prior;
+            res.score = (total * 100.0).round() / 100.0;
+            res.match_type = "hybrid_cross_encoder".to_string();
+            scored.push((total, res));
+        }
+
+        scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
+        *candidates = scored.into_iter().map(|(_, r)| r).collect();
     }
 
     fn correct_query_symspell(&self, conn: &Connection, query: &str) -> Option<String> {
@@ -564,6 +1041,7 @@ impl LegalSearchEngine {
                 act_title: row.get(2)?,
                 chapter: row.get(3)?,
                 section_number: row.get(4)?,
+                subsection: None,
                 title: row.get(5)?,
                 normative_type: row.get(6)?,
                 status: row.get(7)?,
@@ -574,6 +1052,7 @@ impl LegalSearchEngine {
                 snippet: make_opening_snippet(&body, 300),
                 score: 100.0,
                 match_type: "exact_citation".to_string(),
+                lexical_field_tier: 0,
             }))
         } else {
             Ok(None)
@@ -608,6 +1087,7 @@ impl LegalSearchEngine {
                 act_title: row.get(2)?,
                 chapter: row.get(3)?,
                 section_number: row.get(4)?,
+                subsection: None,
                 title: row.get(5)?,
                 normative_type: row.get(6)?,
                 status: row.get(7)?,
@@ -618,6 +1098,7 @@ impl LegalSearchEngine {
                 snippet: make_opening_snippet(&body, 300),
                 score: 100.0,
                 match_type: "exact_citation".to_string(),
+                lexical_field_tier: 0,
             }))
         } else {
             Ok(None)
@@ -724,27 +1205,35 @@ fn lookup_symspell(conn: &Connection, query_word: &str) -> Option<String> {
     }
     let placeholders: Vec<String> = (1..=dels.len()).map(|i| format!("?{}", i)).collect();
     let sql = format!(
-        "SELECT DISTINCT orig_term FROM symspell_deletes WHERE del_term IN ({}) LIMIT 200",
+        "SELECT DISTINCT d.orig_term, COALESCE(v.doc_freq, 1) as df \
+         FROM symspell_deletes d \
+         LEFT JOIN symspell_vocab v ON d.orig_term = v.orig_term \
+         WHERE d.del_term IN ({})",
         placeholders.join(",")
     );
     let mut stmt = conn.prepare(&sql).ok()?;
     let param_refs: Vec<&dyn rusqlite::ToSql> = dels.iter().map(|s| s as &dyn rusqlite::ToSql).collect();
     let mut rows = stmt.query(param_refs.as_slice()).ok()?;
 
-    let mut best: Option<(usize, String)> = None;
+    // Rank by (edit_distance ASC, doc_freq DESC, orig_term ASC)
+    let mut best: Option<(usize, usize, String)> = None;
     while let Some(row) = rows.next().ok()? {
         let cand: String = row.get(0).ok()?;
+        let df: usize = row.get::<_, i64>(1).unwrap_or(1).max(0) as usize;
         let dist = levenshtein(query_word, &cand);
         if dist <= 2 {
-            if best.as_ref().map_or(true, |(bd, _)| dist < *bd) {
-                best = Some((dist, cand));
-                if dist == 0 {
-                    break;
+            let is_better = match &best {
+                None => true,
+                Some((bd, bdf, bw)) => {
+                    (dist, std::cmp::Reverse(df), &cand) < (*bd, std::cmp::Reverse(*bdf), bw)
                 }
+            };
+            if is_better {
+                best = Some((dist, df, cand));
             }
         }
     }
-    best.map(|(_, w)| w)
+    best.map(|(_, _, w)| w)
 }
 
 fn levenshtein(a: &str, b: &str) -> usize {
@@ -760,6 +1249,214 @@ fn levenshtein(a: &str, b: &str) -> usize {
         std::mem::swap(&mut prev, &mut curr);
     }
     prev[b_bytes.len()]
+}
+
+fn is_search_stopword(w: &str) -> bool {
+    matches!(
+        w,
+        "of" | "for"
+            | "from"
+            | "and"
+            | "or"
+            | "the"
+            | "in"
+            | "on"
+            | "by"
+            | "to"
+            | "a"
+            | "an"
+            | "with"
+            | "under"
+            | "into"
+            | "act"
+            | "section"
+            | "sec"
+            | "case"
+    )
+}
+
+fn tokenize_for_rerank(s: &str, drop_stopwords: bool) -> Vec<String> {
+    let mut all = Vec::new();
+    let mut cur = String::new();
+    for ch in s.chars() {
+        if ch.is_alphanumeric() {
+            for lc in ch.to_lowercase() {
+                cur.push(lc);
+            }
+        } else if !cur.is_empty() {
+            all.push(std::mem::take(&mut cur));
+        }
+    }
+    if !cur.is_empty() {
+        all.push(cur);
+    }
+    if !drop_stopwords {
+        return all;
+    }
+    let filtered: Vec<String> = all
+        .iter()
+        .filter(|w| !is_search_stopword(w))
+        .cloned()
+        .collect();
+    if filtered.is_empty() {
+        all
+    } else {
+        filtered
+    }
+}
+
+fn token_matches(q: &str, t: &str) -> bool {
+    if q == t {
+        return true;
+    }
+    if q.len() >= 5 && t.len() >= 5 {
+        let shared_prefix = q
+            .chars()
+            .zip(t.chars())
+            .take_while(|(a, b)| a == b)
+            .count();
+        if shared_prefix >= 5 {
+            return true;
+        }
+    }
+    false
+}
+
+pub fn act_authority_tier(act_id: &str) -> f64 {
+    const PRIMARY_CODES: &[&str] = &[
+        "IN-ACT-2023-bharatiya-nyaya-sanhita",
+        "IN-ACT-2023-bharatiya-nagarik-suraksha",
+        "IN-ACT-2023-bharatiya-sakshya",
+        "IN-ACT-1950-constitution-of-india",
+        "IN-ACT-1908-code-of-civil-procedure",
+    ];
+    const CORE_ACTS: &[&str] = &[
+        "IN-ACT-2023-digital-personal-data-protection",
+        "IN-ACT-2000-information-technology-act",
+        "IN-ACT-1881-negotiable-instruments-act",
+        "IN-ACT-1996-arbitration-and-conciliation-act",
+        "IN-ACT-1963-specific-relief-act",
+        "IN-ACT-2016-insolvency-and-bankruptcy-code",
+        "IN-ACT-2013-companies-act-2013",
+        "IN-ACT-2019-consumer-protection-act",
+        "IN-ACT-2013-sexual-harassment-of-women",
+        "IN-ACT-2005-right-to-information-act",
+        "IN-ACT-2017-central-goods-and-services-tax",
+        "IN-ACT-2005-protection-of-women-from-domestic-violence",
+        "IN-ACT-2012-protection-of-children-from-sexual-offences",
+        "IN-ACT-1872-indian-contract-act",
+        "IN-ACT-1882-transfer-of-property-act",
+        "IN-ACT-1963-limitation-act",
+        "IN-ACT-1955-hindu-marriage-act",
+    ];
+    let lower = act_id.to_ascii_lowercase();
+    if PRIMARY_CODES.iter().any(|p| lower.starts_with(&p.to_ascii_lowercase())) {
+        50.0
+    } else if CORE_ACTS.iter().any(|p| lower.starts_with(&p.to_ascii_lowercase())) {
+        25.0
+    } else {
+        0.0
+    }
+}
+
+fn compute_rerank_score(
+    norm_query: &str,
+    extra_phrases: &[String],
+    res: &SearchResult,
+    raw_bm25: f64,
+) -> f64 {
+    let title_lower = res.title.trim().to_lowercase();
+    let act_lower = res.act_title.trim().to_lowercase();
+
+    // 1. Status & direct act-title tier
+    let act_matches_query = !norm_query.is_empty() && act_lower.contains(norm_query);
+    let mut score = if res.status == "in_force" || act_matches_query {
+        1000.0
+    } else {
+        0.0
+    };
+
+    if act_matches_query {
+        score += 200.0;
+    }
+
+    // 2. Exact / prefix section title match
+    if !norm_query.is_empty() {
+        if title_lower == norm_query {
+            score += 500.0;
+        } else if title_lower.starts_with(norm_query) {
+            score += 250.0;
+        }
+    }
+
+    // 3. Title term coverage & precision (excluding query tokens that specify the Act's name)
+    let q_tokens = tokenize_for_rerank(norm_query, true);
+    let act_tokens = tokenize_for_rerank(&act_lower, true);
+    let sec_q_tokens: Vec<String> = q_tokens
+        .iter()
+        .filter(|qt| !act_tokens.iter().any(|at| token_matches(qt, at)))
+        .cloned()
+        .collect();
+    let eff_q_tokens = if sec_q_tokens.is_empty() {
+        &q_tokens
+    } else {
+        &sec_q_tokens
+    };
+    let title_tokens = tokenize_for_rerank(&title_lower, true);
+    let mut title_hits = 0usize;
+    if !eff_q_tokens.is_empty() && !title_tokens.is_empty() {
+        for qt in eff_q_tokens {
+            if title_tokens.iter().any(|tt| token_matches(qt, tt)) {
+                title_hits += 1;
+            }
+        }
+        let coverage = title_hits as f64 / eff_q_tokens.len() as f64;
+        let precision = title_hits as f64 / title_tokens.len() as f64;
+        score += coverage * 180.0 + precision * 35.0;
+    }
+
+    // 4. Synonym-phrase title match (helps Hindi & colloquial queries hit exact canonical titles;
+    //    require >=2 tokens for full phrase bonus so 1-word synonyms don't hijack multi-word queries)
+    let mut best_syn_bonus = 0.0f64;
+    for phrase in extra_phrases {
+        let p_tokens = tokenize_for_rerank(phrase, true);
+        if p_tokens.is_empty() || title_tokens.is_empty() {
+            continue;
+        }
+        let p_hits = p_tokens
+            .iter()
+            .filter(|pt| title_tokens.iter().any(|tt| token_matches(pt, tt)))
+            .count();
+        if p_tokens.len() >= 2 && p_hits == p_tokens.len() {
+            let p_prec = p_hits as f64 / title_tokens.len() as f64;
+            let len_boost = (p_tokens.len().min(5) as f64) * 15.0;
+            best_syn_bonus = best_syn_bonus.max(70.0 + len_boost + p_prec * 25.0);
+        } else if p_hits > 0 && p_tokens.len() >= 2 {
+            let p_cov = p_hits as f64 / p_tokens.len() as f64;
+            best_syn_bonus = best_syn_bonus.max(p_cov * 45.0);
+        }
+    }
+    score += best_syn_bonus;
+
+    // 5. Direct query overlap in title + snippet + act_title (ranks direct hits above synonym-only hits)
+    if !q_tokens.is_empty() {
+        let hay = format!("{} {} {}", title_lower, res.snippet.to_lowercase(), act_lower);
+        let hay_tokens = tokenize_for_rerank(&hay, true);
+        let direct_hits = q_tokens
+            .iter()
+            .filter(|qt| hay_tokens.iter().any(|ht| token_matches(qt, ht)))
+            .count();
+        score += (direct_hits as f64 / q_tokens.len() as f64) * 60.0;
+    }
+
+    // 6. Statutory code authority prior (Primary Codes > Core Acts > Specialized Acts)
+    score += act_authority_tier(&res.act_id);
+
+    // 7. Logarithmically dampened BM25 (prevents short 2-line sections from crushing long foundational ones)
+    let pos_bm25 = (-raw_bm25).max(0.0);
+    score += (1.0 + pos_bm25).ln() * 12.0;
+
+    score
 }
 
 pub fn sanitize_fts5_query(raw: &str) -> String {
@@ -804,7 +1501,9 @@ pub fn sanitize_fts5_query(raw: &str) -> String {
             } else if word.eq_ignore_ascii_case("NEAR") || word.eq_ignore_ascii_case("NOT") {
                 // Quote FTS5 reserved keywords so malformed operator queries cannot error
                 tokens.push(format!("\"{}\"", word));
-            } else if word.len() >= 2 && word.is_ascii() {
+            } else if is_english_stopword(&word) {
+                continue;
+            } else if word.len() >= 4 && word.is_ascii() {
                 tokens.push(format!("{}*", word));
             } else {
                 tokens.push(word);
@@ -857,6 +1556,76 @@ pub fn sanitize_fts5_query(raw: &str) -> String {
     }
 }
 
+fn is_english_stopword(word: &str) -> bool {
+    matches!(
+        word.to_ascii_lowercase().as_str(),
+        "a" | "an"
+            | "the"
+            | "of"
+            | "in"
+            | "to"
+            | "for"
+            | "by"
+            | "under"
+            | "on"
+            | "at"
+            | "is"
+            | "are"
+            | "was"
+            | "were"
+            | "be"
+            | "as"
+            | "from"
+            | "with"
+            | "into"
+    )
+}
+
+fn fts_query_tokens_for_or(norm_query: &str) -> Vec<&str> {
+    norm_query
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| !w.is_empty() && !is_english_stopword(w) && w.len() >= 2)
+        .collect()
+}
+
+fn combined_tags_and_doctrines(meta: &crate::schema::OKFSectionMetadata) -> String {
+    let mut all = meta.tags.clone();
+    all.extend(meta.doctrinal_names.iter().cloned());
+    all.extend(meta.colloquial_queries.iter().cloned());
+    for vals in meta.subsection_doctrines.values() {
+        all.extend(vals.iter().cloned());
+    }
+    all.join(", ")
+}
+
+fn attach_matching_subsections(conn: &Connection, query: &str, results: &mut [SearchResult]) {
+    let q_lower = query.trim().to_ascii_lowercase();
+    if q_lower.is_empty() {
+        return;
+    }
+    let Ok(mut stmt) = conn.prepare("SELECT subsection_doctrines FROM statutes WHERE id = ?1") else {
+        return;
+    };
+    for res in results.iter_mut() {
+        if res.subsection.is_some() {
+            continue;
+        }
+        if let Ok(Some(json_str)) = stmt.query_row(params![&res.id], |r| r.get::<_, Option<String>>(0)) {
+            if let Ok(map) = serde_json::from_str::<std::collections::HashMap<String, Vec<String>>>(&json_str) {
+                for (sub, doctrines) in map {
+                    if doctrines.iter().any(|d| {
+                        let dl = d.to_ascii_lowercase();
+                        q_lower.contains(&dl) || dl.contains(&q_lower)
+                    }) {
+                        res.subsection = Some(sub);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -876,5 +1645,59 @@ mod tests {
         // Should have balanced parens and quoted NEAR
         assert_eq!(sanitized.matches('(').count(), sanitized.matches(')').count());
         assert!(sanitized.contains("\"NEAR\""));
+    }
+
+    #[test]
+    fn test_tags_and_summary_are_indexed_and_searchable() {
+        use crate::schema::{NormativeType, OKFSectionMetadata, TemporalValidity};
+        use std::collections::HashMap;
+
+        let dir = std::env::temp_dir().join(format!("idx_enrich_test_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let db_path = dir.join("test.db");
+
+        let engine = LegalSearchEngine::new(&db_path).unwrap();
+        let doc = OKFSectionDocument {
+            metadata: OKFSectionMetadata {
+                r#type: "section".to_string(),
+                id: "synthetic-act-sec-42".to_string(),
+                act_id: "IN-ACT-2026-synthetic-act".to_string(),
+                act_title: "The Synthetic Act, 2026".to_string(),
+                chapter: "Chapter II".to_string(),
+                section_number: "42".to_string(),
+                title: "Agreement to perform impossible obligation".to_string(),
+                temporal: TemporalValidity {
+                    status: "in_force".to_string(),
+                    ..Default::default()
+                },
+                jurisdiction: "IN".to_string(),
+                normative_type: NormativeType::Obligation,
+                classification: None,
+                cross_references: vec![],
+                formal_specs: HashMap::new(),
+                tags: vec!["doctrine of supervening impossibility".to_string()],
+                doctrinal_names: vec![],
+                colloquial_queries: vec![],
+                subsection_doctrines: std::collections::HashMap::new(),
+                summary: Some("Renders a contract void when subsequent events make performance unlawful.".to_string()),
+                last_verified: "2026-12-08".to_string(),
+            },
+            body_text: "A contract to do an act which, after the contract is made, becomes impossible is void.".to_string(),
+            provisos: vec![],
+            explanations: vec![],
+            illustrations: vec![],
+        };
+
+        engine.index_sections_batch(&[(doc, "synthetic/sec-42.md".to_string())]).unwrap();
+
+        let tag_hits = engine.search("supervening impossibility", None, None, None, 5).unwrap();
+        assert_eq!(tag_hits.len(), 1);
+        assert_eq!(tag_hits[0].section_number, "42");
+
+        let sum_hits = engine.search("subsequent events unlawful", None, None, None, 5).unwrap();
+        assert_eq!(sum_hits.len(), 1);
+        assert_eq!(sum_hits[0].section_number, "42");
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

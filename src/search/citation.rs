@@ -7,6 +7,7 @@ pub struct ConcordanceTarget {
     pub act_name: String,
     pub section_number: String,
     pub subsection: Option<String>,
+    pub citation: String,
     pub canonical_id: String,
     pub relative_path: String,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -19,6 +20,7 @@ pub struct CitationMatch {
     pub act_id: String,
     pub section_number: String,
     pub subsection: Option<String>,
+    pub citation: String,
     pub relative_path: String,
     pub status: String,
     pub repealed: bool,
@@ -73,7 +75,7 @@ const CONCORDANCE_TABLE: &[ConcordanceEntry] = &[
     ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "302", new_act: "IN-ACT-2023-45", new_sec: "103", new_subsec: Some("1"), note: None },
     ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "303", new_act: "IN-ACT-2023-45", new_sec: "104", new_subsec: None, note: Some("IPC 303 struck down in Mithu v. State of Punjab (1983) 2 SCC 277") },
     ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "304", new_act: "IN-ACT-2023-45", new_sec: "105", new_subsec: None, note: None },
-    ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "304A", new_act: "IN-ACT-2023-45", new_sec: "106", new_subsec: None, note: None },
+    ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "304A", new_act: "IN-ACT-2023-45", new_sec: "106", new_subsec: Some("1"), note: None },
     ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "304B", new_act: "IN-ACT-2023-45", new_sec: "80", new_subsec: None, note: None },
     ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "306", new_act: "IN-ACT-2023-45", new_sec: "108", new_subsec: None, note: None },
     ConcordanceEntry { old_act: "IN-ACT-1860-45", old_sec: "307", new_act: "IN-ACT-2023-45", new_sec: "109", new_subsec: None, note: None },
@@ -511,11 +513,17 @@ impl CitationResolver {
         for entry in CONCORDANCE_TABLE {
             if entry.old_act == act_id && entry.old_sec.eq_ignore_ascii_case(&sec_num) {
                 let target_sub = entry.new_subsec.map(|s| s.to_string()).or_else(|| subsection.clone());
+                let target_cit = format!(
+                    "{}{}",
+                    entry.new_sec,
+                    target_sub.as_deref().map(|s| format!("({})", s)).unwrap_or_default()
+                );
                 successor_citations.push(ConcordanceTarget {
                     act_id: entry.new_act.to_string(),
                     act_name: self.act_names.get(entry.new_act).copied().unwrap_or(entry.new_act).to_string(),
                     section_number: entry.new_sec.to_string(),
                     subsection: target_sub,
+                    citation: target_cit,
                     canonical_id: format!("{}-SEC-{}", entry.new_act, entry.new_sec),
                     relative_path: self.section_relative_path(entry.new_act, entry.new_sec),
                     note: entry.note.map(|n| n.to_string()),
@@ -534,6 +542,7 @@ impl CitationResolver {
                         act_name: self.act_names.get(entry.old_act).copied().unwrap_or(entry.old_act).to_string(),
                         section_number: entry.old_sec.to_string(),
                         subsection: None,
+                        citation: entry.old_sec.to_string(),
                         canonical_id: format!("{}-SEC-{}", entry.old_act, entry.old_sec),
                         relative_path: self.section_relative_path(entry.old_act, entry.old_sec),
                         note: entry.note.map(|n| n.to_string()),
@@ -542,11 +551,18 @@ impl CitationResolver {
             }
         }
 
+        let citation = format!(
+            "{}{}",
+            sec_num,
+            subsection.as_deref().map(|s| format!("({})", s)).unwrap_or_default()
+        );
+
         CitationMatch {
             canonical_id,
             act_id: act_id.to_string(),
             section_number: sec_num,
             subsection,
+            citation,
             relative_path,
             status,
             repealed,

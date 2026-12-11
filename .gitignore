@@ -4,3 +4,6 @@ indian-legal-engine-linux
 release.tar.gz
 Untitled.txt
 data/statutes.db
+data/fastembed_cache/
+data/tantivy_index/
+data/vector_index/

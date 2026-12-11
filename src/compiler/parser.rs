@@ -79,7 +79,10 @@ impl StatuteParser {
     /// Extracts chapters and sections from substantive statutory text
     fn extract_sections(act_title: &str, text: &str) -> Vec<ParsedSection> {
         let re_sec_header = Regex::new(
-            r"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s+([A-Z][^—\-–\n]+?)(?:[—\-–]+|\.)(?:\s*)(.*)$"
+            r"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s+\[?([A-Z][^—–\n]+?)(?:\]?(?:[—–]+|\.\s*[—\-–]+|\.\-|\.))(?:\s*)(.*)$"
+        ).unwrap();
+        let re_sec_start = Regex::new(
+            r"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s+\[?([A-Z][^\n]+)$"
         ).unwrap();
         let re_chapter = Regex::new(r"(?im)^\s*(CHAPTER\s+[IVXLCDM\d]+[^\n]*)").unwrap();
         let re_schedule = Regex::new(
@@ -95,14 +98,16 @@ impl StatuteParser {
         let mut current_sec_title: Option<String> = None;
         let mut current_body_lines: Vec<String> = Vec::new();
 
-        for line in lines {
-            let trimmed = line.trim();
+        let mut idx = 0;
+        while idx < lines.len() {
+            let trimmed = lines[idx].trim();
+            idx += 1;
             if trimmed.is_empty() {
                 continue;
             }
 
-            // Stop parsing main sections once we enter a Schedule
-            if !sections.is_empty() && re_schedule.is_match(trimmed) {
+            // Stop parsing main sections once we enter a Schedule (only after substantive sections)
+            if sections.len() >= 3 && re_schedule.is_match(trimmed) {
                 break;
             }
 
@@ -114,24 +119,60 @@ impl StatuteParser {
                 continue;
             }
 
+            // Try single-line header first; if a line starts like "69A. Power to..." without a dash
+            // delimiter, join up to 3 continuation lines to handle wrapped titles (e.g. IT Act 69A).
+            let mut candidate_line = trimmed.to_string();
+            let mut matched_caps = re_sec_header.captures(&candidate_line).map(|c| {
+                (
+                    c.get(1).unwrap().as_str().trim().to_string(),
+                    c.get(2).unwrap().as_str().to_string(),
+                    c.get(3).map(|m| m.as_str().trim().to_string()).unwrap_or_default(),
+                )
+            });
+
+            if matched_caps.is_none() && re_sec_start.is_match(trimmed) && !Self::is_footnote_header(trimmed) {
+                let mut joined = trimmed.to_string();
+                let mut lookahead = 0;
+                while lookahead < 3 && (idx + lookahead) < lines.len() {
+                    let next_l = lines[idx + lookahead].trim();
+                    if next_l.is_empty() || re_chapter.is_match(next_l) || re_sec_start.is_match(next_l) || Self::is_noise_line(next_l) {
+                        break;
+                    }
+                    joined.push(' ');
+                    joined.push_str(next_l);
+                    lookahead += 1;
+                    if let Some(c) = re_sec_header.captures(&joined) {
+                        matched_caps = Some((
+                            c.get(1).unwrap().as_str().trim().to_string(),
+                            c.get(2).unwrap().as_str().to_string(),
+                            c.get(3).map(|m| m.as_str().trim().to_string()).unwrap_or_default(),
+                        ));
+                        candidate_line = joined;
+                        idx += lookahead;
+                        break;
+                    }
+                }
+            }
+
             // Check if this line starts a new section
-            if let Some(caps) = re_sec_header.captures(trimmed) {
-                let next_num = caps.get(1).unwrap().as_str().trim().to_string();
-                let next_title = caps
-                    .get(2)
-                    .unwrap()
-                    .as_str()
+            if let Some((next_num, raw_title, remaining)) = matched_caps {
+                let next_title = raw_title
+                    .trim_end_matches(']')
                     .split_whitespace()
                     .collect::<Vec<_>>()
                     .join(" ");
-                // Reject footnote lines (e.g. "7. Omitted by G.S.R...", "8. Added by notification...")
-                if Self::is_footnote_header(&next_title) {
+                // Reject footnote lines (e.g. "7. Omitted by G.S.R...", "1. Subs.", "2. Ins.")
+                // and invalid/garbage titles (e.g. "(1)", single letters).
+                if Self::is_footnote_header(&next_title) || !Self::is_valid_section_title(&next_title) {
+                    if current_sec_num.is_some() && !Self::is_noise_line(&candidate_line) {
+                        current_body_lines.push(Self::clean_line_artifacts(&candidate_line));
+                    }
                     continue;
                 }
                 // Skip if a Schedule/footnote duplicate tries to reuse an already-parsed section number
                 if seen_sections.contains(&next_num) {
-                    if current_sec_num.is_some() && !Self::is_noise_line(trimmed) {
-                        current_body_lines.push(Self::clean_line_artifacts(trimmed));
+                    if current_sec_num.is_some() && !Self::is_noise_line(&candidate_line) {
+                        current_body_lines.push(Self::clean_line_artifacts(&candidate_line));
                     }
                     continue;
                 }
@@ -152,9 +193,8 @@ impl StatuteParser {
 
                 current_sec_num = Some(next_num);
                 current_sec_title = Some(next_title);
-                let remaining = caps.get(3).map(|m| m.as_str().trim()).unwrap_or("");
-                if !remaining.is_empty() && !Self::is_noise_line(remaining) {
-                    current_body_lines.push(Self::clean_line_artifacts(remaining));
+                if !remaining.is_empty() && !Self::is_noise_line(&remaining) {
+                    current_body_lines.push(Self::clean_line_artifacts(&remaining));
                 }
             } else if current_sec_num.is_some() {
                 // Ignore standalone footnote markers or page header noise
@@ -194,8 +234,9 @@ impl StatuteParser {
     fn extract_sections_relaxed(act_title: &str, text: &str) -> Vec<ParsedSection> {
         let re_relaxed = Regex::new(r"(?m)^\s*(?:Section\s+)?(\d+[A-Z]?)\.\s+([^\n]+)").unwrap();
         let mut sections = Vec::new();
-        let mut current_sec_num = None;
-        let mut current_sec_title = None;
+        let mut seen_sections = std::collections::HashSet::new();
+        let mut current_sec_num: Option<String> = None;
+        let mut current_sec_title: Option<String> = None;
         let mut body_lines = Vec::new();
 
         for line in text.lines() {
@@ -205,34 +246,61 @@ impl StatuteParser {
             }
 
             if let Some(caps) = re_relaxed.captures(trimmed) {
-                if let (Some(num), Some(title)) = (current_sec_num.take(), current_sec_title.take()) {
-                    sections.push(Self::build_section(num, title, "General Provisions", &body_lines.join("\n"), act_title));
+                let num = caps.get(1).unwrap().as_str().to_string();
+                let title = caps.get(2).unwrap().as_str().trim().to_string();
+                if Self::is_footnote_header(&title) || !Self::is_valid_section_title(&title) || seen_sections.contains(&num) {
+                    if current_sec_num.is_some() && !Self::is_noise_line(trimmed) {
+                        body_lines.push(Self::clean_line_artifacts(trimmed));
+                    }
+                    continue;
+                }
+                if let (Some(prev_num), Some(prev_title)) = (current_sec_num.take(), current_sec_title.take()) {
+                    seen_sections.insert(prev_num.clone());
+                    sections.push(Self::build_section(prev_num, prev_title, "General Provisions", &body_lines.join("\n"), act_title));
                     body_lines.clear();
                 }
-                current_sec_num = Some(caps.get(1).unwrap().as_str().to_string());
-                current_sec_title = Some(caps.get(2).unwrap().as_str().to_string());
-            } else if current_sec_num.is_some() {
-                body_lines.push(trimmed.to_string());
+                current_sec_num = Some(num);
+                current_sec_title = Some(title);
+            } else if current_sec_num.is_some() && !Self::is_noise_line(trimmed) {
+                body_lines.push(Self::clean_line_artifacts(trimmed));
             }
         }
 
         if let (Some(num), Some(title)) = (current_sec_num, current_sec_title) {
-            sections.push(Self::build_section(num, title, "General Provisions", &body_lines.join("\n"), act_title));
+            if !seen_sections.contains(&num) {
+                sections.push(Self::build_section(num, title, "General Provisions", &body_lines.join("\n"), act_title));
+            }
         }
 
         sections
     }
 
+    /// Validates that a parsed section title is a real heading, not "(1)", footnote, or punctuation noise.
+    pub fn is_valid_section_title(title: &str) -> bool {
+        let t = title.trim();
+        if t.len() < 3 || t.starts_with('(') || Self::is_footnote_header(t) {
+            return false;
+        }
+        let alpha_count = t.chars().filter(|c| c.is_ascii_alphabetic()).count();
+        alpha_count >= 3
+    }
+
     fn is_footnote_header(title: &str) -> bool {
         let lower = title.trim().to_lowercase();
+        let exact_abbrevs = ["subs", "ins", "rep", "omitted", "added", "ibid"];
+        if exact_abbrevs.iter().any(|a| lower == *a) {
+            return true;
+        }
         let prefixes = [
             "omitted by",
-            "subs. by",
+            "subs.",
+            "subs ",
             "substituted by",
-            "ins. by",
+            "ins.",
+            "ins ",
             "inserted by",
             "added by",
-            "rep. by",
+            "rep.",
             "repealed by",
             "the words",
             "s.r.",
@@ -242,6 +310,9 @@ impl StatuteParser {
             "prior to",
             "for \"",
             "certain words",
+            "section ",
+            "clause (",
+            "sub-section (",
         ];
         prefixes.iter().any(|p| lower.starts_with(p))
     }
@@ -521,6 +592,11 @@ pub fn convert_parsed_section_to_okf(
             )),
             cross_references: sec.cross_references.clone(),
             formal_specs: HashMap::new(),
+            tags: Vec::new(),
+            doctrinal_names: Vec::new(),
+            colloquial_queries: Vec::new(),
+            subsection_doctrines: HashMap::new(),
+            summary: None,
             last_verified: chrono_today(),
         },
         body_text: sec.body_text.clone(),
@@ -602,5 +678,49 @@ THE FIFTH SCHEDULE
         );
         assert_eq!(bns_cls.cognizable, Some(true));
         assert_eq!(bns_cls.bailable, Some(false));
+    }
+
+    #[test]
+    fn test_multiline_title_and_footnote_rejection() {
+        let sample = r#"
+BE it enacted by Parliament as follows:—
+
+10. General power to issue statutory directions across electronic
+communication networks.—(1) Where the competent authority is satisfied.
+3. Subs. by s. 12, ibid., for section 10 (w.e.f. 01-01-2020).
+
+10A. Special power for time-bound compliance within
+twenty-four hours.—(1) Every designated officer shall comply.
+1. Ins. by Act 10 of 2020, s. 4 (w.e.f. 01-01-2020).
+2. Subs. by Act 7 of 2022, s. 9.
+"#;
+        let parsed = StatuteParser::parse("The Synthetic Regulation Act, 2020", Some(2020), sample);
+        assert_eq!(parsed.sections.len(), 2);
+        assert_eq!(parsed.sections[0].section_number, "10");
+        assert_eq!(
+            parsed.sections[0].title,
+            "General power to issue statutory directions across electronic communication networks"
+        );
+        assert_eq!(parsed.sections[1].section_number, "10A");
+        assert_eq!(
+            parsed.sections[1].title,
+            "Special power for time-bound compliance within twenty-four hours"
+        );
+    }
+
+    #[test]
+    fn test_rejects_garbage_titles_in_relaxed_and_strict_mode() {
+        let corrupted_text = r#"
+12. (1)
+, , , ; (i) , , ,
+1. Subs.
+2. Ins.
+"#;
+        let parsed = StatuteParser::parse("The Synthetic Corrupted Act, 2023", Some(2023), corrupted_text);
+        assert!(parsed.sections.is_empty(), "Garbage titles should not be parsed as sections: {:?}", parsed.sections);
+        assert!(!StatuteParser::is_valid_section_title("(1)"));
+        assert!(!StatuteParser::is_valid_section_title("Subs"));
+        assert!(StatuteParser::is_valid_section_title("Power to make rules"));
+        assert!(!crate::compiler::is_extracted_text_healthy(", , , (1) ; , , ,"));
     }
 }

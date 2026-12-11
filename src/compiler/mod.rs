@@ -1,4 +1,6 @@
+pub mod audit;
 pub mod classification;
+pub mod enricher;
 pub mod parser;
 
 use crate::crawler::ledger::{self, ActSyncRecord};
@@ -116,6 +118,18 @@ pub struct CompileReport {
     pub total_sections: usize,
 }
 
+/// Checks that extracted text actually contains real English prose rather than stripped punctuation
+/// (e.g. DSpace TEXT bitstreams from bilingual Gazette PDFs often contain only `, , , (1) ;`).
+pub fn is_extracted_text_healthy(text: &str) -> bool {
+    let trimmed = text.trim();
+    if trimmed.len() < 200 {
+        return false;
+    }
+    let alpha = trimmed.chars().filter(|c| c.is_ascii_alphabetic()).count();
+    // Healthy English statutory text is >45% ASCII letters; corrupted bitstreams are <15%.
+    (alpha as f64 / trimmed.len() as f64) >= 0.35
+}
+
 /// Compile a single act from its DSpace TEXT bitstream (or PDF fallback via pure-Rust `pdf_extract`) → OKF Markdown + FTS5 index.
 pub async fn compile_act_to_okf(
     record: &ActSyncRecord,
@@ -123,68 +137,77 @@ pub async fn compile_act_to_okf(
     kb_dir: &Path,
     db_path: &Path,
 ) -> Result<usize, Box<dyn std::error::Error + Send + Sync>> {
-    let raw_text = if let Some(text_uuid) = record.text_bitstream_uuid.as_deref().filter(|s| !s.is_empty()) {
+    let mut raw_text = String::new();
+
+    if let Some(text_uuid) = record.text_bitstream_uuid.as_deref().filter(|s| !s.is_empty()) {
         // 1a. Fetch plain text from DSpace TEXT bitstream
         let url = format!(
             "https://indiacode.gov.in/server/api/core/bitstreams/{}/content",
             text_uuid
         );
-        let response = client
+        if let Ok(response) = client
             .get(&url)
             .timeout(std::time::Duration::from_secs(60))
             .send()
-            .await?;
-
-        if !response.status().is_success() {
-            return Err(format!(
-                "HTTP {} fetching text for '{}' (uuid={})",
-                response.status(),
-                record.title,
-                text_uuid
-            )
-            .into());
-        }
-        response.text().await?
-    } else if let Some(local_pdf) = record
-        .pdf_local_path
-        .as_deref()
-        .filter(|p| !p.is_empty() && Path::new(p).exists())
-    {
-        // 1b. Pure-Rust PDF text extraction from local file
-        let pdf_path = local_pdf.to_string();
-        tokio::task::spawn_blocking(move || pdf_extract::extract_text(&pdf_path))
             .await
-            .map_err(|e| format!("PDF task join error: {}", e))?
-            .map_err(|e| format!("pdf-extract error on '{}': {}", local_pdf, e))?
-    } else if let Some(pdf_uuid) = record.pdf_bitstream_uuid.as_deref().filter(|s| !s.is_empty()) {
-        // 1c. Download PDF from DSpace ORIGINAL bitstream and extract text in pure Rust
-        let url = format!(
-            "https://indiacode.gov.in/server/api/core/bitstreams/{}/content",
-            pdf_uuid
-        );
-        let response = client
-            .get(&url)
-            .timeout(std::time::Duration::from_secs(90))
-            .send()
-            .await?;
+        {
+            if response.status().is_success() {
+                if let Ok(txt) = response.text().await {
+                    if is_extracted_text_healthy(&txt) {
+                        raw_text = txt;
+                    } else {
+                        warn!(
+                            "DSpace TEXT bitstream for '{}' appears corrupted/empty; falling back to PDF.",
+                            record.title
+                        );
+                    }
+                }
+            }
+        }
+    }
 
-        if !response.status().is_success() {
-            return Err(format!(
-                "HTTP {} fetching PDF for '{}' (uuid={})",
-                response.status(),
-                record.title,
+    if raw_text.is_empty() {
+        if let Some(local_pdf) = record
+            .pdf_local_path
+            .as_deref()
+            .filter(|p| !p.is_empty() && Path::new(p).exists())
+        {
+            // 1b. Pure-Rust PDF text extraction from local file
+            let pdf_path = local_pdf.to_string();
+            raw_text = tokio::task::spawn_blocking(move || pdf_extract::extract_text(&pdf_path))
+                .await
+                .map_err(|e| format!("PDF task join error: {}", e))?
+                .map_err(|e| format!("pdf-extract error on '{}': {}", local_pdf, e))?;
+        } else if let Some(pdf_uuid) = record.pdf_bitstream_uuid.as_deref().filter(|s| !s.is_empty()) {
+            // 1c. Download PDF from DSpace ORIGINAL bitstream and extract text in pure Rust
+            let url = format!(
+                "https://indiacode.gov.in/server/api/core/bitstreams/{}/content",
                 pdf_uuid
-            )
-            .into());
+            );
+            let response = client
+                .get(&url)
+                .timeout(std::time::Duration::from_secs(90))
+                .send()
+                .await?;
+
+            if !response.status().is_success() {
+                return Err(format!(
+                    "HTTP {} fetching PDF for '{}' (uuid={})",
+                    response.status(),
+                    record.title,
+                    pdf_uuid
+                )
+                .into());
+            }
+            let bytes = response.bytes().await?.to_vec();
+            raw_text = tokio::task::spawn_blocking(move || pdf_extract::extract_text_from_mem(&bytes))
+                .await
+                .map_err(|e| format!("PDF task join error: {}", e))?
+                .map_err(|e| format!("pdf-extract memory error for '{}': {}", record.title, e))?;
+        } else {
+            return Err(format!("No text_bitstream_uuid or PDF source for act '{}'", record.title).into());
         }
-        let bytes = response.bytes().await?.to_vec();
-        tokio::task::spawn_blocking(move || pdf_extract::extract_text_from_mem(&bytes))
-            .await
-            .map_err(|e| format!("PDF task join error: {}", e))?
-            .map_err(|e| format!("pdf-extract memory error for '{}': {}", record.title, e))?
-    } else {
-        return Err(format!("No text_bitstream_uuid or PDF source for act '{}'", record.title).into());
-    };
+    }
 
     if raw_text.trim().is_empty() {
         return Err(format!("Empty text content for act '{}'", record.title).into());

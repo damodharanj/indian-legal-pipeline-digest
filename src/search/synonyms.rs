@@ -131,43 +131,48 @@ impl LegalSynonymExpander {
     }
 
     /// Expand using O(1) n-gram lookups against SQLite `legal_synonyms` (fallback to in-memory map).
+    /// Uses longest-match-first suppression: when a multi-word n-gram matches, its constituent
+    /// shorter sub-n-grams are suppressed so generic 1-gram synonyms do not dilute specific phrases.
     pub fn expand_terms_with_db(&self, conn: Option<&Connection>, query: &str) -> Vec<String> {
-        let ngrams = extract_ngrams(query, 4);
-        if ngrams.is_empty() {
+        let norm = normalize_phrase(query);
+        let words: Vec<&str> = norm.split_whitespace().collect();
+        if words.is_empty() {
             return Vec::new();
         }
 
+        let max_n = 4usize.min(words.len());
+        let mut covered = vec![false; words.len()];
         let mut added_terms = Vec::new();
         let mut seen = HashSet::new();
 
-        if let Some(c) = conn {
-            if let Ok(mut stmt) = c.prepare("SELECT expansions FROM legal_synonyms WHERE term = ?1")
-            {
-                for ng in &ngrams {
-                    if let Ok(json_str) = stmt.query_row(rusqlite::params![ng], |r| r.get::<_, String>(0)) {
-                        if let Ok(list) = serde_json::from_str::<Vec<String>>(&json_str) {
-                            for term in list {
-                                let quoted = format!("\"{}\"", term);
-                                if seen.insert(quoted.clone()) {
-                                    added_terms.push(quoted);
-                                }
+        let mut stmt = conn.and_then(|c| c.prepare("SELECT expansions FROM legal_synonyms WHERE term = ?1").ok());
+
+        for n in (1..=max_n).rev() {
+            for start in 0..=(words.len() - n) {
+                let end = start + n;
+                if (start..end).any(|i| covered[i]) {
+                    continue;
+                }
+                let ng = words[start..end].join(" ");
+                let matched_list: Option<Vec<String>> = if let Some(ref mut s) = stmt {
+                    s.query_row(rusqlite::params![&ng], |r| r.get::<_, String>(0))
+                        .ok()
+                        .and_then(|json_str| serde_json::from_str::<Vec<String>>(&json_str).ok())
+                } else {
+                    self.synonym_map.get(&ng).cloned()
+                };
+
+                if let Some(list) = matched_list {
+                    if !list.is_empty() {
+                        for i in start..end {
+                            covered[i] = true;
+                        }
+                        for term in list {
+                            let quoted = format!("\"{}\"", term);
+                            if seen.insert(quoted.clone()) {
+                                added_terms.push(quoted);
                             }
                         }
-                    }
-                }
-                if !added_terms.is_empty() {
-                    return added_terms;
-                }
-            }
-        }
-
-        // In-memory fallback (e.g. before `index` or in unit tests without DB table populated)
-        for ng in &ngrams {
-            if let Some(list) = self.synonym_map.get(ng) {
-                for term in list {
-                    let quoted = format!("\"{}\"", term);
-                    if seen.insert(quoted.clone()) {
-                        added_terms.push(quoted);
                     }
                 }
             }

@@ -37,8 +37,12 @@ enum Commands {
     /// Seed foundational Central Acts (BNS 2023, DPDP Act 2023, IT Act 2000) into OKF Markdown and index them
     Seed,
 
-    /// Scan all OKF Markdown files in the knowledge base and re-index into SQLite FTS5
-    Index,
+    /// Scan all OKF Markdown files in the knowledge base and re-index into SQLite FTS5 & Tantivy
+    Index {
+        /// Also build local dense semantic vector index (Multilingual-E5-Small)
+        #[arg(long)]
+        vectors: bool,
+    },
 
     /// Run an instant high-precision legal search query from the CLI
     Search {
@@ -126,6 +130,20 @@ enum Commands {
 
     /// Run comprehensive system verification suite testing all APIs vs real OKF data
     Verify,
+
+    /// Audit the indexed corpus for truncated core acts, bad titles, and corrupted bodies
+    Audit,
+
+    /// Enrich OKF Markdown files with section-scoped tags and plain-English summaries
+    Enrich {
+        /// Optional JSONL manifest of curated/LLM-generated tags and summaries
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+
+        /// Optional substring filter on act directory/path
+        #[arg(long)]
+        filter: Option<String>,
+    },
 
     /// Manage API economy keys, tiers, and metering
     Key {
@@ -241,9 +259,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             info!("🗄️  SQLite Search Database: {}", cli.db_path.display());
         }
 
-        Commands::Index => {
-            info!("==> Re-indexing all OKF Markdown files into SQLite FTS5...");
-            let engine = LegalSearchEngine::new(&cli.db_path)?;
+        Commands::Index { vectors } => {
+            info!("==> Re-indexing all OKF Markdown files into SQLite FTS5 + Tantivy...");
+            let mut engine = LegalSearchEngine::new(&cli.db_path)?;
             let mut batch = Vec::new();
 
             for entry in walkdir::WalkDir::new(&cli.kb_dir)
@@ -282,6 +300,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             let count = engine.index_sections_batch(&batch)?;
             let vocab_count = engine.rebuild_dictionaries()?;
             info!("✅ Re-indexed {} OKF documents ({} SymSpell dictionary terms) in sub-second time!", count, vocab_count);
+            if vectors {
+                info!("==> Building local Multilingual-E5-Small semantic vector index...");
+                let vec_count = engine
+                    .rebuild_vectors_from_docs(&batch)
+                    .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+                info!("✅ Indexed {} semantic vectors!", vec_count);
+            }
         }
 
         Commands::Search { query, act, limit } => {
@@ -504,6 +529,48 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                 info!("Sleeping for {} seconds until next poll...", interval_secs);
                 tokio::time::sleep(std::time::Duration::from_secs(interval_secs)).await;
             }
+        }
+
+        Commands::Audit => {
+            let report = compiler::audit::audit_database(&cli.db_path)?;
+            println!("\n🔍 OKF Corpus Integrity Audit");
+            println!("══════════════════════════════════════════════════════════════════════");
+            println!(" Total Acts:             {}", report.total_acts);
+            println!(" Total Sections:         {}", report.total_sections);
+            println!(" Bad Titles:             {}", report.bad_titles.len());
+            println!(" Corrupted Bodies:       {}", report.corrupted_bodies.len());
+            println!(" Truncated/Gapped Acts:  {}", report.truncated_acts.len());
+            println!("══════════════════════════════════════════════════════════════════════");
+            for issue in report.truncated_acts.iter().take(15) {
+                println!(" [{}] {}: {}", issue.issue_kind, issue.act_id, issue.detail);
+            }
+            if report.truncated_acts.len() > 15 {
+                println!(" ... and {} more truncated/gapped acts", report.truncated_acts.len() - 15);
+            }
+            for issue in report.bad_titles.iter().take(15) {
+                println!(" [{}] {} sec {}: {}", issue.issue_kind, issue.act_id, issue.section_number, issue.detail);
+            }
+            if report.bad_titles.len() > 15 {
+                println!(" ... and {} more bad titles", report.bad_titles.len() - 15);
+            }
+            println!();
+        }
+
+        Commands::Enrich { manifest, filter } => {
+            info!("==> Enriching OKF Markdown corpus in {}...", cli.kb_dir.display());
+            let report = compiler::enricher::enrich_knowledge_base(
+                &cli.kb_dir,
+                manifest.as_deref(),
+                filter.as_deref(),
+            )
+            .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+            println!("\n✨ OKF Build-Time Enrichment Summary");
+            println!("══════════════════════════════════════════════════════════════════════");
+            println!(" Files Scanned:          {}", report.files_scanned);
+            println!(" Files Updated:          {}", report.files_updated);
+            println!(" Tags Added:             {}", report.tags_added);
+            println!(" Summaries Added:        {}", report.summaries_added);
+            println!("══════════════════════════════════════════════════════════════════════\n");
         }
 
         Commands::Verify => {

@@ -66,8 +66,19 @@ def ensure_bundle():
         target_bin = Path("indian-legal-engine")
         subprocess.run(["cp", str(bin_path), str(target_bin)], check=True)
         subprocess.run(
-            ["tar", "-czf", BUNDLE_FILE, str(target_bin), "data/statutes.db", "knowledge-base/"],
-            check=True
+            [
+                "tar",
+                "-czf",
+                BUNDLE_FILE,
+                str(target_bin),
+                "data/statutes.db",
+                "data/tantivy_index",
+                "data/vector_index",
+                "data/fastembed_cache",
+                "knowledge-base/",
+                "skills/",
+            ],
+            check=True,
         )
         target_bin.unlink(missing_ok=True)
         print(f"   ✓ Bundle created: {BUNDLE_FILE} ({bundle_path.stat().st_size / (1024*1024):.1f} MB)")
