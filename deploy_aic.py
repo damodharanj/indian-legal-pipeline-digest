@@ -75,6 +75,7 @@ def ensure_bundle():
                 "data/tantivy_index",
                 "data/vector_index",
                 "data/fastembed_cache",
+                "data/ile_legal_glossary_normalized.json",
                 "knowledge-base/",
                 "skills/",
             ],
