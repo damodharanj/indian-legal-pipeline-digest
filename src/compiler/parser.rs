@@ -50,6 +50,15 @@ impl StatuteParser {
 
     /// Splits text into (preamble/intro, substantive_body)
     fn split_preamble_and_substance(text: &str) -> (String, String) {
+        // Constitution of India: skip Table of Contents and start at Part I Article 1
+        let re_const_art1 = Regex::new(r"(?m)^\s*1\.\s+Name\s+and\s+territory\s+of\s+the\s+Union[^\n]*[—\-–]").unwrap();
+        let const_matches: Vec<_> = re_const_art1.find_iter(text).collect();
+        if !const_matches.is_empty() {
+            let start = const_matches.last().unwrap().start();
+            let (pre, sub) = text.split_at(start);
+            return (pre.trim().to_string(), sub.trim().to_string());
+        }
+
         // Look for canonical Indian enacting formula:
         // "BE it enacted by Parliament ... as follows:—"
         // or "It is hereby enacted as follows:—"
@@ -90,7 +99,7 @@ impl StatuteParser {
         let re_sec_start = Regex::new(
             r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:\d*\*?\s*\[)?([“"']?[A-Z][^\n]+)$"#
         ).unwrap();
-        let re_chapter = Regex::new(r"(?im)^\s*(CHAPTER\s+[IVXLCDM\d]+[^\n]*)").unwrap();
+        let re_chapter = Regex::new(r"(?im)^\s*((?:CHAPTER|PART)\s+[IVXLCDM\d]+[A-Z]?[^\n]*)").unwrap();
         let re_schedule = Regex::new(
             r"(?m)^\s*(?:THE\s+)?(?:(?:FIRST|SECOND|THIRD|FOURTH|FIFTH|SIXTH|SEVENTH|EIGHTH|NINTH|TENTH|ELEVENTH|TWELFTH)\s+)?SCHEDULE(?:\s+[IVXLCDM\d]+)?\s*$"
         ).unwrap();
