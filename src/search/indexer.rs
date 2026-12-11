@@ -55,6 +55,8 @@ pub struct SearchResult {
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub related_provisions: Vec<RelatedProvision>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub special_law_override: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub retrieval_signals: Option<RetrievalSignals>,
 }
 
@@ -606,8 +608,8 @@ impl LegalSearchEngine {
         let effective_query_owned = self.correct_oov_query(&conn, query);
         let effective_query = effective_query_owned.as_deref().unwrap_or(query);
 
-        // 1c. Glossary candidate matching (supports clean aliases, typos, and special-status provisions)
-        let (glossary_docs, special_status_docs, glossary_boosts) = self.collect_glossary_candidates(
+        // 1c. Glossary candidate matching (supports clean aliases, typos, special-status, and lex specialis overrides)
+        let gc = self.collect_glossary_candidates(
             query,
             effective_query,
             act_id_filter,
@@ -615,6 +617,12 @@ impl LegalSearchEngine {
             bailable_filter,
             legacy_intent,
         );
+        let glossary_docs = gc.glossary_docs;
+        let special_status_docs = gc.special_status_docs;
+        let glossary_boosts = gc.boosts;
+        let special_override_ids = gc.special_override_ids;
+        let superseded_doc_ids = gc.superseded_doc_ids;
+        let has_bail_override = gc.has_bail_override;
 
         // If a query strongly targets a special-status/none-section entry (e.g. IPC 497, IPC 377, IT 66A, IPC 309),
         // return the structured status record first (alongside any live/related hits).
@@ -702,6 +710,9 @@ impl LegalSearchEngine {
                             effective_query,
                             &mut fused,
                             &glossary_boosts,
+                            &special_override_ids,
+                            &superseded_doc_ids,
+                            has_bail_override,
                             legacy_intent,
                         );
                         apply_temporal_precedence(&mut fused, legacy_intent);
@@ -1062,6 +1073,9 @@ impl LegalSearchEngine {
         query: &str,
         candidates: &mut Vec<SearchResult>,
         glossary_boosts: &HashMap<String, (String, f64)>,
+        special_override_ids: &HashSet<String>,
+        superseded_doc_ids: &HashSet<String>,
+        has_bail_override: bool,
         legacy_intent: bool,
     ) {
         if candidates.len() <= 1 {
@@ -1141,7 +1155,28 @@ impl LegalSearchEngine {
                 0.0
             };
             let auth_prior = act_authority_tier(&res.act_id) * 0.0015;
-            let total = ce_prob + rrf_prior + title_prior + glossary_prior + temporal_prior + auth_prior;
+            let lex_specialis_prior = if special_override_ids.contains(&res.id) {
+                0.45
+            } else if superseded_doc_ids.contains(&res.id) {
+                -0.45
+            } else if has_bail_override
+                && res.act_id.contains("bharatiya-nagarik-suraksha-sanhita")
+                && matches!(
+                    res.section_number.as_str(),
+                    "2" | "478" | "479" | "480" | "481" | "482" | "483" | "484" | "485" | "490"
+                )
+            {
+                -0.35
+            } else {
+                0.0
+            };
+            let total = ce_prob
+                + rrf_prior
+                + title_prior
+                + glossary_prior
+                + temporal_prior
+                + auth_prior
+                + lex_specialis_prior;
             res.score = (total * 100.0).round() / 100.0;
             res.match_type = "hybrid_cross_encoder".to_string();
             res.retrieval_signals = Some(RetrievalSignals {
@@ -1175,7 +1210,7 @@ impl LegalSearchEngine {
         cognizable_filter: Option<bool>,
         bailable_filter: Option<bool>,
         legacy_intent: bool,
-    ) -> (Vec<SearchResult>, Vec<SearchResult>, HashMap<String, (String, f64)>) {
+    ) -> GlossaryCandidateResult {
         let mut hits = self.glossary.match_query(raw_query);
         if effective_query != raw_query {
             for h in self.glossary.match_query(effective_query) {
@@ -1185,11 +1220,88 @@ impl LegalSearchEngine {
             }
         }
 
+        // Lex specialis: detect special-law domains from query + matched glossary entries
+        let active_domains = detect_special_law_domains(raw_query, effective_query, &hits, &self.glossary.entries);
+        if !active_domains.is_empty() {
+            let q_lower = format!("{} {}", raw_query, effective_query).to_ascii_lowercase();
+            let bail_intent = q_lower.contains("bail")
+                || q_lower.contains("pre-arrest")
+                || q_lower.contains("anticipatory")
+                || q_lower.contains("jamanat")
+                || q_lower.contains("zamanat")
+                || q_lower.contains("jamyam");
+            let enquiry_intent = q_lower.contains("preliminary enquiry")
+                || q_lower.contains("preliminary inquiry")
+                || crate::search::glossary::contains_word_boundary(&q_lower, "fir", false);
+            let detention_intent = q_lower.contains("detention")
+                || q_lower.contains("180 days")
+                || q_lower.contains("remand");
+            let search_intent = q_lower.contains("personal search")
+                || q_lower.contains("gazetted officer")
+                || q_lower.contains("search without warrant");
+
+            for (eidx, entry) in self.glossary.entries.iter().enumerate() {
+                if !entry.overrides_general_law {
+                    continue;
+                }
+                let Some(dom) = entry_special_domain(&entry.act) else {
+                    continue;
+                };
+                if !active_domains.contains(dom) {
+                    continue;
+                }
+                let matches_intent = (bail_intent
+                    && entry
+                        .superseded_general_provisions
+                        .iter()
+                        .any(|p| p.starts_with("BNSS 48")))
+                    || (enquiry_intent && entry.id == "G536")
+                    || (detention_intent && entry.id == "G544")
+                    || (search_intent && entry.id == "G528");
+                if matches_intent && !hits.iter().any(|h| h.entry_idx == eidx) {
+                    hits.push(crate::search::glossary::GlossaryQueryHit {
+                        entry_idx: eidx,
+                        matched_phrase: entry.term.clone(),
+                        match_source: "term",
+                        match_strength: 1.40,
+                    });
+                }
+            }
+        }
+
+        // Collect superseded general provisions from active special-law override hits
+        let mut superseded_keys: HashSet<(String, String)> = HashSet::new();
+        let mut has_bail_override = false;
+        for hit in &hits {
+            let entry = &self.glossary.entries[hit.entry_idx];
+            if entry.overrides_general_law {
+                for sup in &entry.superseded_general_provisions {
+                    if sup.starts_with("BNSS 48") {
+                        has_bail_override = true;
+                    }
+                    if let Some((act_name, sec_num)) = resolve_superseded_ref(sup) {
+                        superseded_keys.insert((act_name.to_string(), sec_num.to_string()));
+                    }
+                }
+            }
+        }
+
         let mut glossary_docs = Vec::new();
         let mut special_status_docs = Vec::new();
         let mut boosts: HashMap<String, (String, f64)> = HashMap::new();
+        let mut special_override_ids: HashSet<String> = HashSet::new();
+        let mut superseded_doc_ids: HashSet<String> = HashSet::new();
 
-        for hit in hits.iter().take(12) {
+        for (act_name, sec_num) in &superseded_keys {
+            if let Some(Some(aid)) = self.glossary.act_canonical_map.get(act_name) {
+                let base = sec_num.split('(').next().unwrap_or(sec_num);
+                if let Ok(Some(doc)) = self.get_by_act_and_section(aid, base) {
+                    superseded_doc_ids.insert(doc.id);
+                }
+            }
+        }
+
+        for hit in hits.iter().take(16) {
             let entry = &self.glossary.entries[hit.entry_idx];
             let Some(ref corpus_act_id) = entry.corpus_act_id else {
                 continue;
@@ -1198,6 +1310,15 @@ impl LegalSearchEngine {
                 if corpus_act_id != filter_act {
                     continue;
                 }
+            }
+
+            // Suppress generic BNSS/BNS glossary boosts when a special-law override supersedes them
+            let entry_base = entry.parsed_section.base_section.as_str();
+            let is_superseded = superseded_keys.contains(&(entry.act.clone(), entry.section.clone()))
+                || (!entry_base.is_empty()
+                    && superseded_keys.contains(&(entry.act.clone(), entry_base.to_string())));
+            if is_superseded && !entry.overrides_general_law {
+                continue;
             }
 
             // Handle section == "none" or struck_down / omitted special-status provisions
@@ -1278,14 +1399,23 @@ impl LegalSearchEngine {
                 if cog_ok && bail_ok {
                     doc.lexical_field_tier = 30;
                     doc.match_type = "glossary_candidate".to_string();
+                    if entry.overrides_general_law {
+                        special_override_ids.insert(doc.id.clone());
+                        doc.special_law_override = Some(true);
+                    }
+                    let effective_strength = if entry.overrides_general_law {
+                        hit.match_strength.max(1.40)
+                    } else {
+                        hit.match_strength
+                    };
                     boosts
                         .entry(doc.id.clone())
                         .and_modify(|e| {
-                            if hit.match_strength > e.1 {
-                                *e = (hit.matched_phrase.clone(), hit.match_strength);
+                            if effective_strength > e.1 {
+                                *e = (hit.matched_phrase.clone(), effective_strength);
                             }
                         })
-                        .or_insert((hit.matched_phrase.clone(), hit.match_strength));
+                        .or_insert((hit.matched_phrase.clone(), effective_strength));
                     if !glossary_docs.iter().any(|d: &SearchResult| d.id == doc.id) {
                         glossary_docs.push(doc);
                     }
@@ -1293,7 +1423,14 @@ impl LegalSearchEngine {
             }
         }
 
-        (glossary_docs, special_status_docs, boosts)
+        GlossaryCandidateResult {
+            glossary_docs,
+            special_status_docs,
+            boosts,
+            special_override_ids,
+            superseded_doc_ids,
+            has_bail_override,
+        }
     }
 
     fn hydrate_glossary_metadata(
@@ -1321,8 +1458,15 @@ impl LegalSearchEngine {
                     {
                         res.old_law_equivalent = Some(entry.old_law.clone());
                     }
-                    if res.legal_note.is_none() && !entry.note.trim().is_empty() {
-                        res.legal_note = Some(entry.note.clone());
+                    if res.legal_note.is_none() {
+                        if let Some(ref warn) = entry.special_law_warning {
+                            res.legal_note = Some(warn.clone());
+                        } else if !entry.note.trim().is_empty() {
+                            res.legal_note = Some(entry.note.clone());
+                        }
+                    }
+                    if entry.overrides_general_law {
+                        res.special_law_override = Some(true);
                     }
                     if res.related_provisions.is_empty() {
                         res.related_provisions = entry.related_provisions.clone();
@@ -2019,6 +2163,98 @@ fn attach_matching_subsections(conn: &Connection, query: &str, results: &mut [Se
             }
         }
     }
+}
+
+struct GlossaryCandidateResult {
+    glossary_docs: Vec<SearchResult>,
+    special_status_docs: Vec<SearchResult>,
+    boosts: HashMap<String, (String, f64)>,
+    special_override_ids: HashSet<String>,
+    superseded_doc_ids: HashSet<String>,
+    has_bail_override: bool,
+}
+
+fn entry_special_domain(act: &str) -> Option<&'static str> {
+    let al = act.to_ascii_lowercase();
+    if al.contains("narcotic drugs") {
+        Some("ndps")
+    } else if al.contains("atrocities") {
+        Some("sc_st")
+    } else if al.contains("unlawful activities") {
+        Some("uapa")
+    } else if al.contains("money-laundering") {
+        Some("pmla")
+    } else {
+        None
+    }
+}
+
+fn detect_special_law_domains(
+    raw_query: &str,
+    effective_query: &str,
+    hits: &[crate::search::glossary::GlossaryQueryHit],
+    entries: &[crate::search::glossary::GlossaryEntry],
+) -> HashSet<&'static str> {
+    let mut domains = HashSet::new();
+    let combined = format!("{} {}", raw_query, effective_query).to_ascii_lowercase();
+
+    let ndps_triggers = [
+        "ndps", "narcotic", "psychotropic", "ganja", "charas", "heroin",
+        "smack", "mdma", "lsd", "cannabis", "commercial quantity",
+    ];
+    if ndps_triggers.iter().any(|t| crate::search::glossary::contains_word_boundary(&combined, t, false)) {
+        domains.insert("ndps");
+    }
+
+    let scst_triggers = [
+        "sc/st", "sc st", "atrocity", "atrocities", "scheduled caste",
+        "scheduled tribe", "caste atrocity",
+    ];
+    if scst_triggers.iter().any(|t| combined.contains(t)) {
+        domains.insert("sc_st");
+    }
+
+    let uapa_triggers = [
+        "uapa", "unlawful activities", "prima facie true", "terror funding",
+        "terrorist organisation", "terrorist organization",
+    ];
+    if uapa_triggers.iter().any(|t| combined.contains(t)) {
+        domains.insert("uapa");
+    }
+
+    let pmla_triggers = [
+        "pmla", "money laundering", "money-laundering", "proceeds of crime",
+        "enforcement directorate",
+    ];
+    if pmla_triggers.iter().any(|t| combined.contains(t))
+        || (crate::search::glossary::contains_word_boundary(&combined, "ed", false)
+            && (combined.contains("laundering") || combined.contains("bail") || combined.contains("money")))
+    {
+        domains.insert("pmla");
+    }
+
+    for h in hits {
+        if let Some(entry) = entries.get(h.entry_idx) {
+            if let Some(dom) = entry_special_domain(&entry.act) {
+                domains.insert(dom);
+            }
+        }
+    }
+
+    domains
+}
+
+fn resolve_superseded_ref(spec: &str) -> Option<(&'static str, &str)> {
+    let mut parts = spec.splitn(2, ' ');
+    let code = parts.next()?.trim();
+    let sec = parts.next()?.trim();
+    let act = match code {
+        "BNSS" => "Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "BNS" => "Bharatiya Nyaya Sanhita, 2023",
+        "BSA" => "Bharatiya Sakshya Adhiniyam, 2023",
+        _ => return None,
+    };
+    Some((act, sec))
 }
 
 #[cfg(test)]
