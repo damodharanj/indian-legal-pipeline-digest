@@ -10,6 +10,16 @@ use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
+#[derive(Debug, Clone, Default)]
+pub struct StageTimings {
+    pub glossary_ms: f64,
+    pub lexical_ms: f64,
+    pub vector_ms: f64,
+    pub cross_encoder_ms: f64,
+    pub total_ms: f64,
+    pub ce_candidates: usize,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct RetrievalSignals {
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -562,6 +572,20 @@ impl LegalSearchEngine {
         bailable_filter: Option<bool>,
         limit: usize,
     ) -> rusqlite::Result<Vec<SearchResult>> {
+        self.search_with_timings(query, act_id_filter, cognizable_filter, bailable_filter, limit)
+            .map(|(res, _)| res)
+    }
+
+    pub fn search_with_timings(
+        &self,
+        query: &str,
+        act_id_filter: Option<&str>,
+        cognizable_filter: Option<bool>,
+        bailable_filter: Option<bool>,
+        limit: usize,
+    ) -> rusqlite::Result<(Vec<SearchResult>, StageTimings)> {
+        let t_total = std::time::Instant::now();
+        let mut timings = StageTimings::default();
         let legacy_intent = detect_legacy_intent(query);
 
         // 1. Direct Citation Routing (Exact O(1) match + concordance fallback)
@@ -598,7 +622,8 @@ impl LegalSearchEngine {
             }
             if !direct_hits.is_empty() {
                 self.hydrate_glossary_metadata(&mut direct_hits, &HashMap::new(), legacy_intent);
-                return Ok(direct_hits);
+                timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+                return Ok((direct_hits, timings));
             }
         }
 
@@ -609,6 +634,7 @@ impl LegalSearchEngine {
         let effective_query = effective_query_owned.as_deref().unwrap_or(query);
 
         // 1c. Glossary candidate matching (supports clean aliases, typos, special-status, and lex specialis overrides)
+        let t_gl = std::time::Instant::now();
         let gc = self.collect_glossary_candidates(
             query,
             effective_query,
@@ -617,6 +643,7 @@ impl LegalSearchEngine {
             bailable_filter,
             legacy_intent,
         );
+        timings.glossary_ms = t_gl.elapsed().as_secs_f64() * 1000.0;
         let glossary_docs = gc.glossary_docs;
         let special_status_docs = gc.special_status_docs;
         let glossary_boosts = gc.boosts;
@@ -635,10 +662,12 @@ impl LegalSearchEngine {
             }
             out.truncate(limit);
             self.hydrate_glossary_metadata(&mut out, &glossary_boosts, legacy_intent);
-            return Ok(out);
+            timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+            return Ok((out, timings));
         }
 
         // 2. Hybrid Search: Tantivy BM25 + Local Semantic Embeddings (RRF)
+        let t_lex = std::time::Instant::now();
         let mut lex_hits: Vec<SearchResult> = Vec::new();
         if let Some(ref tv) = self.tantivy {
             if tv.is_populated() {
@@ -674,10 +703,13 @@ impl LegalSearchEngine {
             }
         }
         lex_hits = merged_lex;
+        timings.lexical_ms = t_lex.elapsed().as_secs_f64() * 1000.0;
 
         if self.vectors.is_populated() {
             let vec_limit = (limit * 4).max(30);
+            let t_vec = std::time::Instant::now();
             if let Ok(vec_hits) = self.vectors.search_ids(effective_query, act_id_filter, vec_limit) {
+                timings.vector_ms = t_vec.elapsed().as_secs_f64() * 1000.0;
                 let filtered_vec: Vec<(String, f32)> = if cognizable_filter.is_some() || bailable_filter.is_some() {
                     vec_hits
                         .into_iter()
@@ -696,7 +728,7 @@ impl LegalSearchEngine {
                 };
 
                 if !lex_hits.is_empty() || !filtered_vec.is_empty() {
-                    let rrf_limit = limit.max(20).min(24);
+                    let rrf_limit = limit.max(12).min(12);
                     let mut fused = reciprocal_rank_fusion(
                         effective_query,
                         lex_hits.clone(),
@@ -705,6 +737,8 @@ impl LegalSearchEngine {
                         rrf_limit,
                     );
                     if !fused.is_empty() {
+                        timings.ce_candidates = fused.len();
+                        let t_ce = std::time::Instant::now();
                         self.rerank_with_cross_encoder(
                             &conn,
                             effective_query,
@@ -715,11 +749,13 @@ impl LegalSearchEngine {
                             has_bail_override,
                             legacy_intent,
                         );
+                        timings.cross_encoder_ms = t_ce.elapsed().as_secs_f64() * 1000.0;
                         apply_temporal_precedence(&mut fused, legacy_intent);
                         fused.truncate(limit);
                         attach_matching_subsections(&conn, effective_query, &mut fused);
                         self.hydrate_glossary_metadata(&mut fused, &glossary_boosts, legacy_intent);
-                        return Ok(fused);
+                        timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+                        return Ok((fused, timings));
                     }
                 }
             }
@@ -730,7 +766,8 @@ impl LegalSearchEngine {
             let mut out: Vec<SearchResult> = lex_hits.into_iter().take(limit).collect();
             attach_matching_subsections(&conn, effective_query, &mut out);
             self.hydrate_glossary_metadata(&mut out, &glossary_boosts, legacy_intent);
-            return Ok(out);
+            timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+            return Ok((out, timings));
         }
 
         // 3. Fallback: SQLite FTS5 BM25 + SymSpell
@@ -752,7 +789,8 @@ impl LegalSearchEngine {
             apply_temporal_precedence(&mut results, legacy_intent);
             attach_matching_subsections(&conn, effective_query, &mut results);
             self.hydrate_glossary_metadata(&mut results, &glossary_boosts, legacy_intent);
-            return Ok(results);
+            timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+            return Ok((results, timings));
         }
 
         // 4. SymSpell Typo-Tolerance Fallback (when primary FTS5 returns 0 results and OOV pass didn't trigger)
@@ -768,12 +806,14 @@ impl LegalSearchEngine {
                     "symspell_fuzzy",
                 )?;
                 if !fuzzy_results.is_empty() {
-                    return Ok(fuzzy_results);
+                    timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+                    return Ok((fuzzy_results, timings));
                 }
             }
         }
 
-        Ok(Vec::new())
+        timings.total_ms = t_total.elapsed().as_secs_f64() * 1000.0;
+        Ok((Vec::new(), timings))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1144,7 +1184,7 @@ impl LegalSearchEngine {
             };
             let glossary_prior = glossary_boosts
                 .get(&res.id)
-                .map(|(_, s)| if *s >= 1.25 { 0.36 * s } else { 0.16 * s })
+                .map(|(_, s)| if *s >= 1.25 { 0.55 * s } else { 0.16 * s })
                 .unwrap_or(0.0);
             let is_repealed = res.status == "repealed" || res.status == "repealed_replaced";
             let temporal_prior = if !legacy_intent && is_repealed {
@@ -1184,7 +1224,7 @@ impl LegalSearchEngine {
                 lexical_score: None,
                 glossary_hit: glossary_boosts.get(&res.id).map(|(p, _)| p.clone()),
                 glossary_boost: glossary_boosts.get(&res.id).map(|(_, s)| {
-                    let w = if *s >= 1.25 { 0.36 } else { 0.16 };
+                    let w = if *s >= 1.25 { 0.55 } else { 0.16 };
                     (w * s * 1000.0).round() / 1000.0
                 }),
                 temporal_rule: if !legacy_intent && is_repealed {
@@ -1418,6 +1458,31 @@ impl LegalSearchEngine {
                         .or_insert((hit.matched_phrase.clone(), effective_strength));
                     if !glossary_docs.iter().any(|d: &SearchResult| d.id == doc.id) {
                         glossary_docs.push(doc);
+                    }
+                    // Also surface directly linked related_provisions (e.g. Limitation Act 27 for G482)
+                    // into the candidate pool without overriding the primary glossary hit.
+                    if effective_strength >= 1.25 {
+                        for rel in &entry.related_provisions {
+                            if let Some(Some(rel_aid)) = self.glossary.act_canonical_map.get(&rel.act) {
+                                let rel_base = rel.section.split('(').next().unwrap_or(&rel.section);
+                                if let Some(mut rel_doc) = self
+                                    .get_by_act_and_section(rel_aid, &rel.section)
+                                    .ok()
+                                    .flatten()
+                                    .or_else(|| {
+                                        self.get_by_act_and_section(rel_aid, rel_base).ok().flatten()
+                                    })
+                                {
+                                    if !glossary_docs.iter().any(|d: &SearchResult| d.id == rel_doc.id) {
+                                        rel_doc.match_type = "glossary_related".to_string();
+                                        boosts
+                                            .entry(rel_doc.id.clone())
+                                            .or_insert((hit.matched_phrase.clone(), 1.0));
+                                        glossary_docs.push(rel_doc);
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }

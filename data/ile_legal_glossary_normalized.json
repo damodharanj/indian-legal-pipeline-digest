@@ -2088,7 +2088,8 @@
       "aliases": [
         "498A",
         "matrimonial cruelty",
-        "domestic cruelty"
+        "domestic cruelty",
+        "cruelty by husband or in laws"
       ],
       "guarded_aliases": [
         {
@@ -2103,6 +2104,11 @@
         },
         {
           "text": "domestic cruelty",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "cruelty by husband or in laws",
           "require_word_boundary": false,
           "case_sensitive": false
         }
@@ -5768,7 +5774,8 @@
       "term": "maintenance of wife children and parents",
       "aliases": [
         "125 maintenance",
-        "maintenance case"
+        "maintenance case",
+        "maintenance of wife"
       ],
       "guarded_aliases": [
         {
@@ -5778,6 +5785,11 @@
         },
         {
           "text": "maintenance case",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "maintenance of wife",
           "require_word_boundary": false,
           "case_sensitive": false
         }
@@ -8707,7 +8719,8 @@
       "term": "frustration of contract",
       "aliases": [
         "impossibility of performance",
-        "force majeure doctrine"
+        "force majeure doctrine",
+        "force majeure"
       ],
       "guarded_aliases": [
         {
@@ -8717,6 +8730,11 @@
         },
         {
           "text": "force majeure doctrine",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "force majeure",
           "require_word_boundary": false,
           "case_sensitive": false
         }
@@ -9568,11 +9586,17 @@
       "id": "G177",
       "term": "offences by companies cheque",
       "aliases": [
-        "director liability cheque bounce"
+        "director liability cheque bounce",
+        "vicarious liability of directors"
       ],
       "guarded_aliases": [
         {
           "text": "director liability cheque bounce",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "vicarious liability of directors",
           "require_word_boundary": false,
           "case_sensitive": false
         }
@@ -21500,7 +21524,13 @@
       },
       "note": "",
       "law_status": "in_force",
-      "related_provisions": [],
+      "related_provisions": [
+        {
+          "act": "Limitation Act, 1963",
+          "section": "27",
+          "relation": "substantive_effect"
+        }
+      ],
       "overrides_general_law": false,
       "superseded_general_provisions": [],
       "special_law_warning": null

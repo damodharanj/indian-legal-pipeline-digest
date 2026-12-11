@@ -37,10 +37,16 @@ clusters:
       - specific performance
       - specific performance of contract
       - enforceability of contracts
+  - id: adverse_possession_extinguishment
+    terms:
+      - adverse possession
+      - extinguishment of right to property
+      - suit for possession of any property
   - id: pecuniary_jurisdiction_cpa
     terms:
       - pecuniary jurisdiction
       - pecuniary jurisdiction of district commission
+      - jurisdiction of district commission
       - district commission
       - value of goods or services paid as consideration
   - id: rti_time_limit

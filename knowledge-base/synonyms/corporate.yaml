@@ -8,6 +8,12 @@ clusters:
       - dishonour of cheque
       - insufficiency of funds
       - dishonour of cheque for insufficiency
+  - id: vicarious_liability_directors
+    terms:
+      - vicarious liability of directors
+      - vicarious liability
+      - offences by companies
+      - director liability cheque bounce
   - id: oppression_and_mismanagement
     terms:
       - oppression and mismanagement
@@ -22,13 +28,16 @@ clusters:
   - id: intermediary_safe_harbour
     terms:
       - intermediary safe harbour
+      - intermediary safe harbour exemption from liability
+      - exemption from liability of intermediary in certain cases
       - exemption from liability of intermediary
-      - third party information
-      - due diligence
+      - intermediary shall not be liable for any third party information
   - id: data_breach
     terms:
       - data breach
       - personal data breach
+      - penalty for personal data breach
+      - board determines on conclusion of an inquiry
       - personal data breach intimation
       - unauthorised access to data
   - id: consent_data_principal

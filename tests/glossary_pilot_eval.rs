@@ -442,3 +442,62 @@ fn test_special_act_and_bail_override_stress_suite() {
         );
     }
 }
+
+#[test]
+fn test_latency_stage_breakdown_30_queries() {
+    let eng = engine();
+    let queries = [
+        "murder", "anticipatory bail", "cheating", "dowry death", "default bail",
+        "bail in NDPS commercial quantity", "anticipatory bail in SC/ST atrocities case",
+        "bail under UAPA", "PMLA bail twin conditions", "minimum wages",
+        "retrenchment compensation", "payment of gratuity", "passing off trademark",
+        "fair dealing copyright", "compulsory licence patent", "unlicensed firearm possession",
+        "adverse possession", "vicarious liability of directors", "force majeure",
+        "maintenance of wife", "res judicata", "specific performance",
+        "dishonour of cheque", "electronic evidence certificate", "burden of proof",
+        "temporary injunction", "arbitration agreement", "corporate insolvency resolution",
+        "oppression and mismanagement", "right to information appeal",
+    ];
+    // Warm up models once
+    let _ = eng.search_with_timings("warmup query", None, None, None, 10).expect("warmup");
+
+    let mut gl = Vec::with_capacity(queries.len());
+    let mut lex = Vec::with_capacity(queries.len());
+    let mut vec_t = Vec::with_capacity(queries.len());
+    let mut ce = Vec::with_capacity(queries.len());
+    let mut tot = Vec::with_capacity(queries.len());
+    let mut ce_k = Vec::with_capacity(queries.len());
+
+    for q in queries {
+        let (_, t) = eng.search_with_timings(q, None, None, None, 10).expect("profile");
+        gl.push(t.glossary_ms);
+        lex.push(t.lexical_ms);
+        vec_t.push(t.vector_ms);
+        ce.push(t.cross_encoder_ms);
+        tot.push(t.total_ms);
+        ce_k.push(t.ce_candidates);
+    }
+
+    let pct = |mut v: Vec<f64>| -> (f64, f64) {
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+        let p50 = v[v.len() / 2];
+        let p95 = v[((v.len() as f64) * 0.95) as usize];
+        (p50, p95)
+    };
+    let (gl50, gl95) = pct(gl);
+    let (lx50, lx95) = pct(lex);
+    let (vc50, vc95) = pct(vec_t);
+    let (ce50, ce95) = pct(ce);
+    let (tt50, tt95) = pct(tot);
+    let avg_k = ce_k.iter().sum::<usize>() as f64 / ce_k.len() as f64;
+
+    println!(
+        "\n=== Per-Stage Latency Breakdown (30 queries, avg CE K={:.1}) ===\n\
+         Glossary:      p50={:.1}ms  p95={:.1}ms\n\
+         Lexical:       p50={:.1}ms  p95={:.1}ms\n\
+         Vector+Embed:  p50={:.1}ms  p95={:.1}ms\n\
+         Cross-Encoder: p50={:.1}ms  p95={:.1}ms\n\
+         Total:         p50={:.1}ms  p95={:.1}ms",
+        avg_k, gl50, gl95, lx50, lx95, vc50, vc95, ce50, ce95, tt50, tt95
+    );
+}

@@ -345,11 +345,18 @@ def main():
                 if a not in clean_aliases:
                     clean_aliases.append(a)
 
-        # Ensure "fraud" is also cleanly linked on Contract Act 17 (G144) and "minimum wages" on Code on Wages 5 (G484)
-        if gid == "G144" and "fraud" not in [x.lower() for x in clean_aliases]:
-            clean_aliases.append("fraud")
-        if gid == "G484" and "minimum wages" not in [x.lower() for x in clean_aliases]:
-            clean_aliases.append("minimum wages")
+        # Ensure core short/colloquial phrases map cleanly to their canonical statutory entries
+        extra_aliases = {
+            "G010": ["cruelty by husband or in laws"],
+            "G087": ["maintenance of wife"],
+            "G144": ["fraud"],
+            "G155": ["force majeure"],
+            "G177": ["vicarious liability of directors"],
+            "G484": ["minimum wages"],
+        }
+        for alias_add in extra_aliases.get(gid, []):
+            if alias_add not in [x.lower() for x in clean_aliases]:
+                clean_aliases.append(alias_add)
 
         # Tag short/acronym aliases with guard metadata
         guarded_aliases = []
@@ -370,6 +377,12 @@ def main():
         parsed_sec = parse_section(raw_sec)
         parsed_old = parse_old_law(raw_old)
         related = extract_related_provisions(note, act)
+        if gid == "G482":
+            related.append({
+                "act": "Limitation Act, 1963",
+                "section": "27",
+                "relation": "substantive_effect",
+            })
         overrides_general_law, superseded_general_provisions, special_law_warning = extract_special_law_override(
             gid, act, raw_sec, note
         )
