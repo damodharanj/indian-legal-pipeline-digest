@@ -80,15 +80,15 @@ impl StatuteParser {
     fn extract_sections(act_title: &str, text: &str) -> Vec<ParsedSection> {
         // Pre-split inline section headers (e.g., when pdf-extract joins "...OF BAILMENT 148.“Bailment”... defined.—...")
         let re_inline_sec = Regex::new(
-            r#"(\s+)(\d+[A-Z]?\.\s*\[?[“"']?[A-Z][^—–\n]{2,160}?\.\s*[—–]+)"#
+            r#"(\s+)((?:\d*\*?\s*\[)?\d+[A-Z]?\.\s*(?:\d*\*?\s*\[)?[“"']?[A-Z][^—–\n]{2,160}?(?:\.\s*[—–]+|\]\s*[—–]+))"#
         ).unwrap();
         let text_split = re_inline_sec.replace_all(text, "$1\n$2");
 
         let re_sec_header = Regex::new(
-            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*\[?([“"']?[A-Z][^—–\n]+?)(?:\]?(?:[—–]+|\.\s*[—\-–]+|\.\-|\.))(?:\s*)(.*)$"#
+            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:\d*\*?\s*\[)?([“"']?[A-Z][^—–\n]+?)(?:\.\s*\]|\](?:[—–]+|\.\s*[—\-–]+|\.\-|\.)|(?:[—–]+|\.\s*[—\-–]+|\.\-|\.))(?:\s*)(.*)$"#
         ).unwrap();
         let re_sec_start = Regex::new(
-            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*\[?([“"']?[A-Z][^\n]+)$"#
+            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:\d*\*?\s*\[)?([“"']?[A-Z][^\n]+)$"#
         ).unwrap();
         let re_chapter = Regex::new(r"(?im)^\s*(CHAPTER\s+[IVXLCDM\d]+[^\n]*)").unwrap();
         let re_schedule = Regex::new(
@@ -728,5 +728,21 @@ twenty-four hours.—(1) Every designated officer shall comply.
         assert!(!StatuteParser::is_valid_section_title("Subs"));
         assert!(StatuteParser::is_valid_section_title("Power to make rules"));
         assert!(!crate::compiler::is_extracted_text_healthy(", , , (1) ; , , ,"));
+    }
+
+    #[test]
+    fn test_footnote_markers_quoted_and_omitted_headers() {
+        let sample = r#"
+BE it enacted by Parliament as follows:—
+
+1 [53A. Part performance.—Where any person contracts to transfer for consideration.
+17. 2[Application against measures to recover secured debts].—(1) Any person aggrieved.
+58. “Mortgage”, “mortgagor”, “mortgagee”
+defined.—(a) A mortgage is the transfer of an interest.
+213. [Right as executor or legatee when established.] Omitted by the Repealing and Amending Act, 2025.
+"#;
+        let parsed = StatuteParser::parse("The Synthetic Property Act, 1882", Some(1882), sample);
+        let nums: Vec<&str> = parsed.sections.iter().map(|s| s.section_number.as_str()).collect();
+        assert_eq!(nums, vec!["53A", "17", "58", "213"]);
     }
 }
