@@ -480,6 +480,7 @@ impl TantivySearchEngine {
             score: (bm25_score as f64 * 100.0).round() / 100.0,
             match_type: "tantivy_bm25".to_string(),
             lexical_field_tier: 0,
+            ..Default::default()
         }
     }
 

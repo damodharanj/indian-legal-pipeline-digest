@@ -78,11 +78,17 @@ impl StatuteParser {
 
     /// Extracts chapters and sections from substantive statutory text
     fn extract_sections(act_title: &str, text: &str) -> Vec<ParsedSection> {
+        // Pre-split inline section headers (e.g., when pdf-extract joins "...OF BAILMENT 148.“Bailment”... defined.—...")
+        let re_inline_sec = Regex::new(
+            r#"(\s+)(\d+[A-Z]?\.\s*\[?[“"']?[A-Z][^—–\n]{2,160}?\.\s*[—–]+)"#
+        ).unwrap();
+        let text_split = re_inline_sec.replace_all(text, "$1\n$2");
+
         let re_sec_header = Regex::new(
-            r"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s+\[?([A-Z][^—–\n]+?)(?:\]?(?:[—–]+|\.\s*[—\-–]+|\.\-|\.))(?:\s*)(.*)$"
+            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*\[?([“"']?[A-Z][^—–\n]+?)(?:\]?(?:[—–]+|\.\s*[—\-–]+|\.\-|\.))(?:\s*)(.*)$"#
         ).unwrap();
         let re_sec_start = Regex::new(
-            r"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s+\[?([A-Z][^\n]+)$"
+            r#"(?m)^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*\[?([“"']?[A-Z][^\n]+)$"#
         ).unwrap();
         let re_chapter = Regex::new(r"(?im)^\s*(CHAPTER\s+[IVXLCDM\d]+[^\n]*)").unwrap();
         let re_schedule = Regex::new(
@@ -91,7 +97,7 @@ impl StatuteParser {
 
         let mut sections = Vec::new();
         let mut seen_sections = std::collections::HashSet::new();
-        let lines: Vec<&str> = text.lines().collect();
+        let lines: Vec<&str> = text_split.lines().collect();
         let mut current_chapter = "General Provisions".to_string();
 
         let mut current_sec_num: Option<String> = None;

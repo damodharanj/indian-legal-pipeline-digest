@@ -150,6 +150,17 @@ impl VectorSearchEngine {
         &mut self,
         items: &[(OKFSectionDocument, String)], // (doc, status)
     ) -> Result<usize, Box<dyn std::error::Error>> {
+        let with_glossary: Vec<(OKFSectionDocument, String, Option<String>)> = items
+            .iter()
+            .map(|(doc, status)| (doc.clone(), status.clone(), None))
+            .collect();
+        self.rebuild_from_docs_with_glossary(&with_glossary)
+    }
+
+    pub fn rebuild_from_docs_with_glossary(
+        &mut self,
+        items: &[(OKFSectionDocument, String, Option<String>)], // (doc, status, glossary_extra)
+    ) -> Result<usize, Box<dyn std::error::Error>> {
         let embedder_mutex = get_or_init_embedder(&self.cache_dir)?;
         let mut metas = Vec::with_capacity(items.len());
         let mut vectors = Vec::with_capacity(items.len() * EMBEDDING_DIM);
@@ -158,13 +169,13 @@ impl VectorSearchEngine {
         for chunk in items.chunks(BATCH_SIZE) {
             let texts: Vec<String> = chunk
                 .iter()
-                .map(|(doc, _)| format_passage_text(doc))
+                .map(|(doc, _, gloss)| format_passage_text(doc, gloss.as_deref()))
                 .collect();
             let embeddings = {
                 let guard = embedder_mutex.lock().map_err(|e| format!("embedder lock: {}", e))?;
                 guard.embed(texts, Some(BATCH_SIZE))?
             };
-            for ((doc, status), emb) in chunk.iter().zip(embeddings.into_iter()) {
+            for ((doc, status, _), emb) in chunk.iter().zip(embeddings.into_iter()) {
                 let norm = l2_normalize(&emb);
                 metas.push(VectorDocMeta {
                     id: doc.metadata.id.clone(),
@@ -179,6 +190,58 @@ impl VectorSearchEngine {
         self.vectors = vectors;
         self.save_to_disk()?;
         Ok(self.metas.len())
+    }
+
+    /// Incrementally embed and upsert a subset of documents into the existing vector index.
+    pub fn upsert_docs(
+        &mut self,
+        items: &[(OKFSectionDocument, String, Option<String>)],
+    ) -> Result<usize, Box<dyn std::error::Error>> {
+        if items.is_empty() {
+            return Ok(0);
+        }
+        let embedder_mutex = get_or_init_embedder(&self.cache_dir)?;
+        let mut idx_by_id: HashMap<String, usize> = self
+            .metas
+            .iter()
+            .enumerate()
+            .map(|(i, m)| (m.id.clone(), i))
+            .collect();
+
+        let mut updated = 0usize;
+        const BATCH_SIZE: usize = 64;
+        for chunk in items.chunks(BATCH_SIZE) {
+            let texts: Vec<String> = chunk
+                .iter()
+                .map(|(doc, _, gloss)| format_passage_text(doc, gloss.as_deref()))
+                .collect();
+            let embeddings = {
+                let guard = embedder_mutex.lock().map_err(|e| format!("embedder lock: {}", e))?;
+                guard.embed(texts, Some(BATCH_SIZE))?
+            };
+            for ((doc, status, _), emb) in chunk.iter().zip(embeddings.into_iter()) {
+                let norm = l2_normalize(&emb);
+                let meta = VectorDocMeta {
+                    id: doc.metadata.id.clone(),
+                    act_id: doc.metadata.act_id.clone(),
+                    status: status.clone(),
+                };
+                if let Some(&pos) = idx_by_id.get(&doc.metadata.id) {
+                    self.metas[pos] = meta;
+                    let offset = pos * EMBEDDING_DIM;
+                    self.vectors[offset..offset + EMBEDDING_DIM].copy_from_slice(&norm);
+                } else {
+                    let new_pos = self.metas.len();
+                    idx_by_id.insert(doc.metadata.id.clone(), new_pos);
+                    self.metas.push(meta);
+                    self.vectors.extend_from_slice(&norm);
+                }
+                updated += 1;
+            }
+        }
+
+        self.save_to_disk()?;
+        Ok(updated)
     }
 
     /// Directly store precomputed vectors (used in unit tests without model download).
@@ -364,12 +427,17 @@ pub fn reciprocal_rank_fusion(
     combined.into_iter().take(limit).map(|(_, r)| r).collect()
 }
 
-fn format_passage_text(doc: &OKFSectionDocument) -> String {
+fn format_passage_text(doc: &OKFSectionDocument, glossary_extra: Option<&str>) -> String {
     let mut combined_tags = doc.metadata.tags.clone();
     combined_tags.extend(doc.metadata.doctrinal_names.iter().cloned());
     combined_tags.extend(doc.metadata.colloquial_queries.iter().cloned());
     for vals in doc.metadata.subsection_doctrines.values() {
         combined_tags.extend(vals.iter().cloned());
+    }
+    if let Some(extra) = glossary_extra {
+        if !extra.trim().is_empty() {
+            combined_tags.push(extra.trim().to_string());
+        }
     }
     let tags = if combined_tags.is_empty() {
         String::new()
@@ -464,6 +532,7 @@ mod tests {
             score: 1.0,
             match_type: "tantivy_bm25".into(),
             lexical_field_tier: 0,
+            ..Default::default()
         }];
 
         let fused = reciprocal_rank_fusion(
@@ -490,6 +559,7 @@ mod tests {
                         score: 0.0,
                         match_type: "vector".into(),
                         lexical_field_tier: 0,
+                        ..Default::default()
                     })
                 } else {
                     None

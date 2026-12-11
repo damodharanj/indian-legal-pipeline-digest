@@ -42,6 +42,10 @@ enum Commands {
         /// Also build local dense semantic vector index (Multilingual-E5-Small)
         #[arg(long)]
         vectors: bool,
+
+        /// Incrementally upsert vectors only for glossary-matched and new sections
+        #[arg(long)]
+        vectors_incremental: bool,
     },
 
     /// Run an instant high-precision legal search query from the CLI
@@ -259,7 +263,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             info!("🗄️  SQLite Search Database: {}", cli.db_path.display());
         }
 
-        Commands::Index { vectors } => {
+        Commands::Index { vectors, vectors_incremental } => {
             info!("==> Re-indexing all OKF Markdown files into SQLite FTS5 + Tantivy...");
             let mut engine = LegalSearchEngine::new(&cli.db_path)?;
             let mut batch = Vec::new();
@@ -306,6 +310,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .rebuild_vectors_from_docs(&batch)
                     .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
                 info!("✅ Indexed {} semantic vectors!", vec_count);
+            } else if vectors_incremental {
+                info!("==> Incrementally updating Multilingual-E5-Small vectors for glossary-matched & Contract Act sections...");
+                let subset: Vec<_> = batch
+                    .iter()
+                    .filter(|(doc, _)| {
+                        !engine
+                            .glossary()
+                            .lookup_by_act_section(&doc.metadata.act_id, &doc.metadata.section_number)
+                            .is_empty()
+                            || doc.metadata.act_id == "IN-ACT-1872-indian-contract-act-1872"
+                    })
+                    .cloned()
+                    .collect();
+                let vec_count = engine
+                    .upsert_vectors_for_docs(&subset)
+                    .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+                info!("✅ Incrementally upserted {} semantic vectors!", vec_count);
             }
         }
 

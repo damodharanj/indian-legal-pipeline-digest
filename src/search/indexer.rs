@@ -1,14 +1,30 @@
 use crate::schema::OKFSectionDocument;
 use crate::search::citation::CitationResolver;
+use crate::search::glossary::{GlossaryStore, LawStatus, RelatedProvision};
 use crate::search::synonyms::LegalSynonymExpander;
 use crate::search::tantivy_engine::TantivySearchEngine;
 use crate::search::vector_engine::{reciprocal_rank_fusion, VectorSearchEngine};
+use regex::Regex;
 use rusqlite::{params, Connection};
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct RetrievalSignals {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub semantic_score: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lexical_score: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glossary_hit: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub glossary_boost: Option<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub temporal_rule: Option<String>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct SearchResult {
     pub id: String,
     pub act_id: String,
@@ -30,6 +46,16 @@ pub struct SearchResult {
     pub match_type: String,
     #[serde(skip)]
     pub lexical_field_tier: i32,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub law_status: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub old_law_equivalent: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub legal_note: Option<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub related_provisions: Vec<RelatedProvision>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub retrieval_signals: Option<RetrievalSignals>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -43,6 +69,7 @@ pub struct LegalSearchEngine {
     db_path: PathBuf,
     resolver: CitationResolver,
     expander: LegalSynonymExpander,
+    glossary: GlossaryStore,
     tantivy: Option<TantivySearchEngine>,
     vectors: VectorSearchEngine,
 }
@@ -58,11 +85,13 @@ impl LegalSearchEngine {
         let tantivy = TantivySearchEngine::open_or_create(&tantivy_dir).ok();
         let vec_dir = VectorSearchEngine::index_dir_for_db(&path_buf);
         let vectors = VectorSearchEngine::open_or_empty(&vec_dir);
+        let glossary = GlossaryStore::load_default();
 
         let engine = Self {
             db_path: path_buf,
             resolver: CitationResolver::new(),
             expander: LegalSynonymExpander::new(),
+            glossary,
             tantivy,
             vectors,
         };
@@ -70,18 +99,79 @@ impl LegalSearchEngine {
         Ok(engine)
     }
 
+    pub fn glossary(&self) -> &GlossaryStore {
+        &self.glossary
+    }
+
+    fn glossary_extra_text(&self, doc: &OKFSectionDocument) -> Option<String> {
+        let entries = self
+            .glossary
+            .lookup_by_act_section(&doc.metadata.act_id, &doc.metadata.section_number);
+        if entries.is_empty() {
+            return None;
+        }
+        let mut parts = Vec::new();
+        for e in entries {
+            if !e.term.trim().is_empty() {
+                parts.push(e.term.trim().to_string());
+            }
+            for a in &e.aliases {
+                if !a.trim().is_empty() {
+                    parts.push(a.trim().to_string());
+                }
+            }
+            if !e.old_law.trim().is_empty() && !e.old_law.to_ascii_lowercase().starts_with("none") {
+                parts.push(e.old_law.trim().to_string());
+            }
+        }
+        if parts.is_empty() {
+            None
+        } else {
+            Some(parts.join(", "))
+        }
+    }
+
+    fn enrich_doc_with_glossary(&self, doc: &OKFSectionDocument) -> OKFSectionDocument {
+        let Some(extra) = self.glossary_extra_text(doc) else {
+            return doc.clone();
+        };
+        let mut cloned = doc.clone();
+        for item in extra.split(',').map(|s| s.trim()).filter(|s| !s.is_empty()) {
+            if !cloned.metadata.tags.iter().any(|t| t.eq_ignore_ascii_case(item)) {
+                cloned.metadata.tags.push(item.to_string());
+            }
+        }
+        cloned
+    }
+
     pub fn rebuild_vectors_from_docs(
         &mut self,
         items: &[(OKFSectionDocument, String)],
     ) -> Result<usize, Box<dyn std::error::Error>> {
-        let with_status: Vec<(OKFSectionDocument, String)> = items
+        let with_status: Vec<(OKFSectionDocument, String, Option<String>)> = items
             .iter()
             .map(|(doc, _)| {
                 let (status, _) = self.resolve_status_and_successor(doc);
-                (doc.clone(), status)
+                let extra = self.glossary_extra_text(doc);
+                (doc.clone(), status, extra)
             })
             .collect();
-        self.vectors.rebuild_from_docs(&with_status)
+        self.vectors.rebuild_from_docs_with_glossary(&with_status)
+    }
+
+    pub fn upsert_vectors_for_docs(
+        &mut self,
+        items: &[(OKFSectionDocument, String)],
+    ) -> Result<usize, Box<dyn std::error::Error>> {
+        let with_status: Vec<(OKFSectionDocument, String, Option<String>)> = items
+            .iter()
+            .map(|(doc, _)| {
+                let (status, _) = self.resolve_status_and_successor(doc);
+                let extra = self.glossary_extra_text(doc);
+                (doc.clone(), status, extra)
+            })
+            .collect();
+        self.vectors.upsert_docs(&with_status)
     }
 
     pub fn db_path(&self) -> &Path {
@@ -208,7 +298,8 @@ impl LegalSearchEngine {
             let mut tantivy_items: Vec<(OKFSectionDocument, String, String, Option<String>)> =
                 Vec::with_capacity(items.len());
 
-            for (doc, file_path) in items {
+            for (raw_doc, file_path) in items {
+                let doc = self.enrich_doc_with_glossary(raw_doc);
                 let cognizable: Option<i32> = doc
                     .metadata
                     .classification
@@ -222,7 +313,7 @@ impl LegalSearchEngine {
                     .and_then(|c| c.bailable)
                     .map(|b| if b { 1 } else { 0 });
                 let normative_type = format!("{:?}", doc.metadata.normative_type);
-                let (status, successor_citation) = self.resolve_status_and_successor(doc);
+                let (status, successor_citation) = self.resolve_status_and_successor(&doc);
 
                 let sub_doc_json: Option<String> = if doc.metadata.subsection_doctrines.is_empty() {
                     None
@@ -261,7 +352,7 @@ impl LegalSearchEngine {
                 ])?;
 
                 tantivy_items.push((
-                    doc.clone(),
+                    doc,
                     file_path.clone(),
                     status,
                     successor_citation,
@@ -275,7 +366,8 @@ impl LegalSearchEngine {
         Ok(items.len())
     }
 
-    pub fn index_section(&self, doc: &OKFSectionDocument, file_path: &str) -> rusqlite::Result<()> {
+    pub fn index_section(&self, raw_doc: &OKFSectionDocument, file_path: &str) -> rusqlite::Result<()> {
+        let doc = &self.enrich_doc_with_glossary(raw_doc);
         let mut conn = self.get_connection()?;
         let tx = conn.transaction()?;
 
@@ -468,8 +560,19 @@ impl LegalSearchEngine {
         bailable_filter: Option<bool>,
         limit: usize,
     ) -> rusqlite::Result<Vec<SearchResult>> {
+        let legacy_intent = detect_legacy_intent(query);
+
         // 1. Direct Citation Routing (Exact O(1) match + concordance fallback)
-        if let Some(citation) = self.resolver.resolve(query) {
+        let embedded_legacy_cit = if legacy_intent {
+            extract_embedded_legacy_citation(query)
+        } else {
+            None
+        };
+        let resolved_primary = self.resolver.resolve(query);
+        let resolved_embedded = embedded_legacy_cit
+            .as_deref()
+            .and_then(|c| self.resolver.resolve(c));
+        for citation in resolved_primary.into_iter().chain(resolved_embedded.into_iter()) {
             let mut direct_hits = Vec::new();
             if let Ok(Some(res)) = self.get_by_id(&citation.canonical_id) {
                 direct_hits.push(res);
@@ -492,6 +595,7 @@ impl LegalSearchEngine {
                 }
             }
             if !direct_hits.is_empty() {
+                self.hydrate_glossary_metadata(&mut direct_hits, &HashMap::new(), legacy_intent);
                 return Ok(direct_hits);
             }
         }
@@ -501,6 +605,30 @@ impl LegalSearchEngine {
         // 1b. Per-token OOV spell correction *before* synonym expansion, Tantivy, Vector, and FTS5
         let effective_query_owned = self.correct_oov_query(&conn, query);
         let effective_query = effective_query_owned.as_deref().unwrap_or(query);
+
+        // 1c. Glossary candidate matching (supports clean aliases, typos, and special-status provisions)
+        let (glossary_docs, special_status_docs, glossary_boosts) = self.collect_glossary_candidates(
+            query,
+            effective_query,
+            act_id_filter,
+            cognizable_filter,
+            bailable_filter,
+            legacy_intent,
+        );
+
+        // If a query strongly targets a special-status/none-section entry (e.g. IPC 497, IPC 377, IT 66A, IPC 309),
+        // return the structured status record first (alongside any live/related hits).
+        if !special_status_docs.is_empty() {
+            let mut out = special_status_docs;
+            for gdoc in glossary_docs {
+                if !out.iter().any(|d| d.id == gdoc.id) {
+                    out.push(gdoc);
+                }
+            }
+            out.truncate(limit);
+            self.hydrate_glossary_metadata(&mut out, &glossary_boosts, legacy_intent);
+            return Ok(out);
+        }
 
         // 2. Hybrid Search: Tantivy BM25 + Local Semantic Embeddings (RRF)
         let mut lex_hits: Vec<SearchResult> = Vec::new();
@@ -529,6 +657,15 @@ impl LegalSearchEngine {
                 }
             }
         }
+
+        // Inject glossary-matched candidates into lexical pool (near front so RRF + cross-encoder always evaluate them)
+        let mut merged_lex = glossary_docs;
+        for h in lex_hits {
+            if !merged_lex.iter().any(|d| d.id == h.id) {
+                merged_lex.push(h);
+            }
+        }
+        lex_hits = merged_lex;
 
         if self.vectors.is_populated() {
             let vec_limit = (limit * 4).max(30);
@@ -560,9 +697,17 @@ impl LegalSearchEngine {
                         rrf_limit,
                     );
                     if !fused.is_empty() {
-                        self.rerank_with_cross_encoder(&conn, effective_query, &mut fused);
+                        self.rerank_with_cross_encoder(
+                            &conn,
+                            effective_query,
+                            &mut fused,
+                            &glossary_boosts,
+                            legacy_intent,
+                        );
+                        apply_temporal_precedence(&mut fused, legacy_intent);
                         fused.truncate(limit);
                         attach_matching_subsections(&conn, effective_query, &mut fused);
+                        self.hydrate_glossary_metadata(&mut fused, &glossary_boosts, legacy_intent);
                         return Ok(fused);
                     }
                 }
@@ -570,8 +715,10 @@ impl LegalSearchEngine {
         }
 
         if !lex_hits.is_empty() {
+            apply_temporal_precedence(&mut lex_hits, legacy_intent);
             let mut out: Vec<SearchResult> = lex_hits.into_iter().take(limit).collect();
             attach_matching_subsections(&conn, effective_query, &mut out);
+            self.hydrate_glossary_metadata(&mut out, &glossary_boosts, legacy_intent);
             return Ok(out);
         }
 
@@ -591,7 +738,9 @@ impl LegalSearchEngine {
         )?;
 
         if !results.is_empty() {
+            apply_temporal_precedence(&mut results, legacy_intent);
             attach_matching_subsections(&conn, effective_query, &mut results);
+            self.hydrate_glossary_metadata(&mut results, &glossary_boosts, legacy_intent);
             return Ok(results);
         }
 
@@ -715,6 +864,7 @@ impl LegalSearchEngine {
                 score: (-(rank * 100.0).round()) / 100.0,
                 match_type: match_type.to_string(),
                 lexical_field_tier: 0,
+                ..Default::default()
             };
             let rerank_score = compute_rerank_score(&norm_query, &extra_phrases, &res, rank);
             scored.push((rerank_score, res));
@@ -836,6 +986,7 @@ impl LegalSearchEngine {
                 score: (-(rank * 100.0).round()) / 100.0,
                 match_type: match_type.to_string(),
                 lexical_field_tier: 0,
+                ..Default::default()
             };
             let rerank_score = compute_rerank_score(norm_query, extra_phrases, &res, rank);
             scored.push((rerank_score, res));
@@ -910,6 +1061,8 @@ impl LegalSearchEngine {
         conn: &Connection,
         query: &str,
         candidates: &mut Vec<SearchResult>,
+        glossary_boosts: &HashMap<String, (String, f64)>,
+        legacy_intent: bool,
     ) {
         if candidates.len() <= 1 {
             return;
@@ -975,16 +1128,224 @@ impl LegalSearchEngine {
             } else {
                 0.0
             };
-            let in_force_prior = if res.status == "in_force" { 0.05 } else { 0.0 };
+            let glossary_prior = glossary_boosts
+                .get(&res.id)
+                .map(|(_, s)| if *s >= 1.25 { 0.36 * s } else { 0.16 * s })
+                .unwrap_or(0.0);
+            let is_repealed = res.status == "repealed" || res.status == "repealed_replaced";
+            let temporal_prior = if !legacy_intent && is_repealed {
+                -0.65
+            } else if res.status == "in_force" || res.status == "period_limited" {
+                0.05
+            } else {
+                0.0
+            };
             let auth_prior = act_authority_tier(&res.act_id) * 0.0015;
-            let total = ce_prob + rrf_prior + title_prior + in_force_prior + auth_prior;
+            let total = ce_prob + rrf_prior + title_prior + glossary_prior + temporal_prior + auth_prior;
             res.score = (total * 100.0).round() / 100.0;
             res.match_type = "hybrid_cross_encoder".to_string();
+            res.retrieval_signals = Some(RetrievalSignals {
+                semantic_score: Some((ce_prob * 1000.0).round() / 1000.0),
+                lexical_score: None,
+                glossary_hit: glossary_boosts.get(&res.id).map(|(p, _)| p.clone()),
+                glossary_boost: glossary_boosts.get(&res.id).map(|(_, s)| {
+                    let w = if *s >= 1.25 { 0.36 } else { 0.16 };
+                    (w * s * 1000.0).round() / 1000.0
+                }),
+                temporal_rule: if !legacy_intent && is_repealed {
+                    Some("demoted_repealed_default_live".to_string())
+                } else if legacy_intent {
+                    Some("legacy_intent_preserved".to_string())
+                } else {
+                    Some("live_law_default".to_string())
+                },
+            });
             scored.push((total, res));
         }
 
         scored.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap_or(std::cmp::Ordering::Equal));
         *candidates = scored.into_iter().map(|(_, r)| r).collect();
+    }
+
+    fn collect_glossary_candidates(
+        &self,
+        raw_query: &str,
+        effective_query: &str,
+        act_id_filter: Option<&str>,
+        cognizable_filter: Option<bool>,
+        bailable_filter: Option<bool>,
+        legacy_intent: bool,
+    ) -> (Vec<SearchResult>, Vec<SearchResult>, HashMap<String, (String, f64)>) {
+        let mut hits = self.glossary.match_query(raw_query);
+        if effective_query != raw_query {
+            for h in self.glossary.match_query(effective_query) {
+                if !hits.iter().any(|existing| existing.entry_idx == h.entry_idx) {
+                    hits.push(h);
+                }
+            }
+        }
+
+        let mut glossary_docs = Vec::new();
+        let mut special_status_docs = Vec::new();
+        let mut boosts: HashMap<String, (String, f64)> = HashMap::new();
+
+        for hit in hits.iter().take(12) {
+            let entry = &self.glossary.entries[hit.entry_idx];
+            let Some(ref corpus_act_id) = entry.corpus_act_id else {
+                continue;
+            };
+            if let Some(filter_act) = act_id_filter {
+                if corpus_act_id != filter_act {
+                    continue;
+                }
+            }
+
+            // Handle section == "none" or struck_down / omitted special-status provisions
+            let is_special_none = entry.parsed_section.kind == "none"
+                || entry.law_status == LawStatus::StruckDown
+                || (entry.parsed_old_law.omitted && legacy_intent);
+            if is_special_none && hit.match_strength >= 1.15 {
+                let (act_id_out, act_title_out, sec_out, status_out) =
+                    if entry.parsed_section.kind == "none" && !entry.parsed_old_law.entries.is_empty() {
+                        let old_ref = &entry.parsed_old_law.entries[0];
+                        let old_aid = self
+                            .glossary
+                            .act_canonical_map
+                            .get(&old_ref.act)
+                            .and_then(|o| o.clone())
+                            .unwrap_or_else(|| corpus_act_id.clone());
+                        (old_aid, old_ref.act.clone(), old_ref.section.clone(), entry.law_status.as_str().to_string())
+                    } else {
+                        (
+                            corpus_act_id.clone(),
+                            entry.act.clone(),
+                            entry.section.clone(),
+                            entry.law_status.as_str().to_string(),
+                        )
+                    };
+
+                // Try fetching actual DB record if it exists (e.g. IPC 497, IPC 377, IT 66A)
+                let base_sec = entry.parsed_section.base_section.as_str();
+                let maybe_db = if entry.parsed_section.kind == "none" {
+                    self.get_by_act_and_section(&act_id_out, &sec_out).ok().flatten()
+                } else {
+                    self.get_by_act_and_section(&act_id_out, base_sec)
+                        .ok()
+                        .flatten()
+                        .or_else(|| self.get_by_act_and_section(&act_id_out, &entry.section).ok().flatten())
+                };
+
+                let mut res = maybe_db.unwrap_or_else(|| SearchResult {
+                    id: format!("glossary-{}-{}", entry.id, sec_out),
+                    act_id: act_id_out.clone(),
+                    act_title: act_title_out.clone(),
+                    chapter: String::new(),
+                    section_number: sec_out.clone(),
+                    title: entry.term.clone(),
+                    normative_type: "Prohibition".to_string(),
+                    status: status_out.clone(),
+                    snippet: entry.note.clone(),
+                    score: 1.5,
+                    match_type: "glossary_special_status".to_string(),
+                    ..Default::default()
+                });
+                res.status = status_out.clone();
+                res.law_status = Some(status_out);
+                res.legal_note = if entry.note.is_empty() { None } else { Some(entry.note.clone()) };
+                res.old_law_equivalent = if entry.old_law.is_empty() { None } else { Some(entry.old_law.clone()) };
+                res.related_provisions = entry.related_provisions.clone();
+                res.score = (hit.match_strength * 100.0).round() / 100.0;
+                special_status_docs.push(res);
+                continue;
+            }
+
+            let base_sec = entry.parsed_section.base_section.as_str();
+            let found = self
+                .get_by_act_and_section(corpus_act_id, &entry.section)
+                .ok()
+                .flatten()
+                .or_else(|| {
+                    if !base_sec.is_empty() {
+                        self.get_by_act_and_section(corpus_act_id, base_sec).ok().flatten()
+                    } else {
+                        None
+                    }
+                });
+
+            if let Some(mut doc) = found {
+                let cog_ok = cognizable_filter.map_or(true, |c| doc.cognizable == Some(c));
+                let bail_ok = bailable_filter.map_or(true, |b| doc.bailable == Some(b));
+                if cog_ok && bail_ok {
+                    doc.lexical_field_tier = 30;
+                    doc.match_type = "glossary_candidate".to_string();
+                    boosts
+                        .entry(doc.id.clone())
+                        .and_modify(|e| {
+                            if hit.match_strength > e.1 {
+                                *e = (hit.matched_phrase.clone(), hit.match_strength);
+                            }
+                        })
+                        .or_insert((hit.matched_phrase.clone(), hit.match_strength));
+                    if !glossary_docs.iter().any(|d: &SearchResult| d.id == doc.id) {
+                        glossary_docs.push(doc);
+                    }
+                }
+            }
+        }
+
+        (glossary_docs, special_status_docs, boosts)
+    }
+
+    fn hydrate_glossary_metadata(
+        &self,
+        results: &mut [SearchResult],
+        glossary_boosts: &HashMap<String, (String, f64)>,
+        legacy_intent: bool,
+    ) {
+        for res in results.iter_mut() {
+            if let Some(leg) = self.glossary.lookup_legacy_special(&res.act_id, &res.section_number) {
+                res.law_status = Some(leg.law_status.as_str().to_string());
+                res.legal_note = Some(leg.note.clone());
+                if let (Some(sa), Some(ss)) = (&leg.successor_act, &leg.successor_section) {
+                    res.successor_citation = Some(format!("{} {}", sa, ss));
+                }
+            } else {
+                let entries = self.glossary.lookup_by_act_section(&res.act_id, &res.section_number);
+                if let Some(entry) = entries.first() {
+                    if res.law_status.is_none() {
+                        res.law_status = Some(entry.law_status.as_str().to_string());
+                    }
+                    if res.old_law_equivalent.is_none()
+                        && !entry.old_law.trim().is_empty()
+                        && !entry.old_law.to_ascii_lowercase().starts_with("none (new")
+                    {
+                        res.old_law_equivalent = Some(entry.old_law.clone());
+                    }
+                    if res.legal_note.is_none() && !entry.note.trim().is_empty() {
+                        res.legal_note = Some(entry.note.clone());
+                    }
+                    if res.related_provisions.is_empty() {
+                        res.related_provisions = entry.related_provisions.clone();
+                    }
+                } else if res.law_status.is_none() {
+                    res.law_status = Some(LawStatus::from_status_str(&res.status).as_str().to_string());
+                }
+            }
+
+            if res.retrieval_signals.is_none() {
+                res.retrieval_signals = Some(RetrievalSignals {
+                    semantic_score: None,
+                    lexical_score: Some(res.score),
+                    glossary_hit: glossary_boosts.get(&res.id).map(|(p, _)| p.clone()),
+                    glossary_boost: glossary_boosts.get(&res.id).map(|(_, s)| *s),
+                    temporal_rule: Some(if legacy_intent {
+                        "legacy_intent_preserved".to_string()
+                    } else {
+                        "live_law_default".to_string()
+                    }),
+                });
+            }
+        }
     }
 
     fn correct_query_symspell(&self, conn: &Connection, query: &str) -> Option<String> {
@@ -1053,6 +1414,7 @@ impl LegalSearchEngine {
                 score: 100.0,
                 match_type: "exact_citation".to_string(),
                 lexical_field_tier: 0,
+                ..Default::default()
             }))
         } else {
             Ok(None)
@@ -1099,6 +1461,7 @@ impl LegalSearchEngine {
                 score: 100.0,
                 match_type: "exact_citation".to_string(),
                 lexical_field_tier: 0,
+                ..Default::default()
             }))
         } else {
             Ok(None)
@@ -1586,6 +1949,38 @@ fn fts_query_tokens_for_or(norm_query: &str) -> Vec<&str> {
         .split(|c: char| !c.is_alphanumeric())
         .filter(|w| !w.is_empty() && !is_english_stopword(w) && w.len() >= 2)
         .collect()
+}
+
+fn detect_legacy_intent(query: &str) -> bool {
+    let lower = query.to_ascii_lowercase();
+    let re_legacy = Regex::new(
+        r"\b(ipc|crpc|iea|indian penal code|code of criminal procedure|indian evidence act|old law|old code|pre-2024|pre 2024|repealed)\b"
+    ).unwrap();
+    if re_legacy.is_match(&lower) {
+        return true;
+    }
+    let re_pre2024_fir = Regex::new(
+        r"\b(19\d\d|20[01]\d|202[0-3])\s+(fir|case|offence|complaint|act|charge|trial)\b"
+    ).unwrap();
+    re_pre2024_fir.is_match(&lower)
+}
+
+fn extract_embedded_legacy_citation(query: &str) -> Option<String> {
+    let re = Regex::new(r"(?i)\b(IPC|CrPC|IEA)\s+(\d+[A-Z]?(?:\(\d+\))?)\b").ok()?;
+    re.captures(query)
+        .map(|c| format!("{} {}", &c[1], &c[2]))
+}
+
+fn apply_temporal_precedence(results: &mut Vec<SearchResult>, legacy_intent: bool) {
+    if legacy_intent || results.len() <= 1 {
+        return;
+    }
+    // Stable partition: non-repealed (in_force, period_limited, stayed, etc.) strictly before repealed/repealed_replaced
+    results.sort_by(|a, b| {
+        let a_rep = a.status == "repealed" || a.status == "repealed_replaced";
+        let b_rep = b.status == "repealed" || b.status == "repealed_replaced";
+        a_rep.cmp(&b_rep)
+    });
 }
 
 fn combined_tags_and_doctrines(meta: &crate::schema::OKFSectionMetadata) -> String {
