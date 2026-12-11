@@ -50,6 +50,8 @@ pub struct GuardedAlias {
     pub text: String,
     pub require_word_boundary: bool,
     pub case_sensitive: bool,
+    #[serde(default)]
+    pub context_required: Vec<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -91,6 +93,12 @@ pub struct GlossaryEntry {
     pub note: String,
     pub law_status: LawStatus,
     pub related_provisions: Vec<RelatedProvision>,
+    #[serde(default)]
+    pub overrides_general_law: bool,
+    #[serde(default)]
+    pub superseded_general_provisions: Vec<String>,
+    #[serde(default)]
+    pub special_law_warning: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -137,6 +145,8 @@ pub struct GlossaryStore {
     by_act_section: HashMap<(String, String), Vec<usize>>,
     /// (legacy_act_id, legacy_section_lower) -> legacy special status index
     legacy_special_by_key: HashMap<(String, String), usize>,
+    /// Multi-target old_law index: "old_act_lower::section_lower" -> entry indices
+    pub old_law_map: HashMap<String, Vec<usize>>,
 }
 
 impl Default for GlossaryStore {
@@ -156,6 +166,7 @@ impl GlossaryStore {
             guarded_patterns: Vec::new(),
             by_act_section: HashMap::new(),
             legacy_special_by_key: HashMap::new(),
+            old_law_map: HashMap::new(),
         }
     }
 
@@ -190,6 +201,7 @@ impl GlossaryStore {
             guarded_patterns: Vec::new(),
             by_act_section: HashMap::new(),
             legacy_special_by_key: HashMap::new(),
+            old_law_map: HashMap::new(),
         };
 
         for (idx, entry) in store.entries.iter().enumerate() {
@@ -201,6 +213,7 @@ impl GlossaryStore {
                         text: entry.term.clone(),
                         require_word_boundary: true,
                         case_sensitive: false,
+                        context_required: Vec::new(),
                     },
                     idx,
                     "term",
@@ -216,6 +229,7 @@ impl GlossaryStore {
                             text: ga.text.clone(),
                             require_word_boundary: true,
                             case_sensitive: ga.case_sensitive,
+                            context_required: ga.context_required.clone(),
                         },
                         idx,
                         "alias",
@@ -232,6 +246,7 @@ impl GlossaryStore {
                             text: typo.clone(),
                             require_word_boundary: true,
                             case_sensitive: false,
+                            context_required: Vec::new(),
                         },
                         idx,
                         "typo",
@@ -248,6 +263,15 @@ impl GlossaryStore {
                 if !base_sec.is_empty() {
                     push_unique(&mut store.by_act_section, (aid.clone(), base_sec), idx);
                 }
+            }
+
+            for old_ref in &entry.parsed_old_law.entries {
+                let key = format!(
+                    "{}::{}",
+                    old_ref.act.trim().to_ascii_lowercase(),
+                    old_ref.section.trim().to_ascii_lowercase()
+                );
+                push_unique(&mut store.old_law_map, key, idx);
             }
         }
 
@@ -293,6 +317,20 @@ impl GlossaryStore {
             .and_then(|&i| self.legacy_special_statuses.get(i))
     }
 
+    pub fn lookup_by_old_law(&self, old_act: &str, old_section: &str) -> Vec<&GlossaryEntry> {
+        let key = format!(
+            "{}::{}",
+            old_act.trim().to_ascii_lowercase(),
+            old_section.trim().to_ascii_lowercase()
+        );
+        self.old_law_map
+            .get(&key)
+            .into_iter()
+            .flatten()
+            .filter_map(|&i| self.entries.get(i))
+            .collect()
+    }
+
     /// Match a user query against glossary terms, guarded aliases, and typos.
     /// Enforces word-boundary matching and case-sensitivity on short acronyms.
     pub fn match_query(&self, query: &str) -> Vec<GlossaryQueryHit> {
@@ -316,6 +354,16 @@ impl GlossaryStore {
                 let p_norm = normalize_phrase(pat);
                 !p_norm.is_empty() && contains_word_boundary(&q_norm, &p_norm, false)
             };
+
+            if matched && !ga.context_required.is_empty() {
+                let has_ctx = ga.context_required.iter().any(|ctx| {
+                    let c_norm = normalize_phrase(ctx);
+                    !c_norm.is_empty() && contains_word_boundary(&q_norm, &c_norm, false)
+                });
+                if !has_ctx {
+                    continue;
+                }
+            }
 
             if matched {
                 let p_norm = normalize_phrase(pat);
@@ -433,7 +481,7 @@ mod tests {
         if store.entries.is_empty() {
             return;
         }
-        assert_eq!(store.entries.len(), 482);
+        assert_eq!(store.entries.len(), 633);
 
         // Multi-target alias collisions preserved
         let duress = store.alias_index.get("duress").expect("duress in alias_index");
@@ -463,5 +511,38 @@ mod tests {
             pos_hits.iter().any(|h| store.entries[h.entry_idx].id == "G279"),
             "IC should match when standalone uppercase acronym"
         );
+
+        // Multi-target old_law map: CrPC 436A -> G086 (BNSS 479) and G632 (BNSS 479(1))
+        let crpc_436a = store.lookup_by_old_law("Code of Criminal Procedure, 1973", "436A");
+        assert!(
+            crpc_436a.iter().any(|e| e.id == "G086") && crpc_436a.iter().any(|e| e.id == "G632"),
+            "CrPC 436A should map to both G086 and G632"
+        );
+
+        // 18A context guard: bare "section 18A" must not fire SC/ST 18A (G536)
+        let bare_18a = store.match_query("section 18A notice");
+        assert!(
+            !bare_18a.iter().any(|h| store.entries[h.entry_idx].id == "G536"),
+            "bare 18A without SC/ST/atrocity/FIR context must not match G536"
+        );
+        let ctx_18a = store.match_query("18A SC/ST atrocities FIR");
+        assert!(
+            ctx_18a.iter().any(|h| store.entries[h.entry_idx].id == "G536"),
+            "18A with SC/ST context should match G536"
+        );
+
+        // Word boundary guard on "riot" (must not match "patriot")
+        let riot_neg = store.match_query("patriot act");
+        assert!(
+            !riot_neg.iter().any(|h| store.entries[h.entry_idx].id == "G625"),
+            "riot must not match inside patriot"
+        );
+
+        // Special-law override metadata populated on NDPS 37, SC/ST 18, UAPA 43D(5), PMLA 45
+        for gid in ["G518", "G535", "G543", "G358"] {
+            let e = store.entries.iter().find(|e| e.id == gid).expect(gid);
+            assert!(e.overrides_general_law, "{} should set overrides_general_law", gid);
+            assert!(!e.superseded_general_provisions.is_empty(), "{} should list superseded provisions", gid);
+        }
     }
 }

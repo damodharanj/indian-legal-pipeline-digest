@@ -16,7 +16,7 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
-RAW_CSV_PATH = Path("/Users/saranyadamo/Downloads/ile_legal_glossary.csv")
+RAW_CSV_PATH = Path("data/legal_glossary.csv")
 OUT_JSON_PATH = Path("data/ile_legal_glossary_normalized.json")
 DB_PATH = Path("data/statutes.db")
 
@@ -65,6 +65,7 @@ NOTE_ACT_PREFIXES = {
     "CGST": "Central Goods and Services Tax Act, 2017",
     "LSA": "Legal Services Authorities Act, 1987",
     "ISA": "Indian Succession Act, 1925",
+    "PAT": "Patents Act, 1970",
 }
 
 
@@ -191,15 +192,15 @@ def classify_law_status(entry_id: str, act: str, section: str, note: str) -> str
     return "in_force"
 
 
-def extract_related_provisions(note: str) -> list[dict]:
+def extract_related_provisions(note: str, act: str = "") -> list[dict]:
     if not note.strip():
         return []
     related = []
     seen = set()
 
-    # Match patterns like "BNS 100", "BSA 118", "IPC 299", "CPC Order 39", "CGST 74A", "CPA 85-86"
+    # Match patterns like "BNS 100", "BSA 118", "IPC 299", "CPC Order 39", "CGST 74A", "CPA 85-86", "PAT 108"
     pattern = re.compile(
-        r"\b(BNS|BNSS|BSA|IPC|CrPC|IEA|CPC|IT|ARB|IBC|COMP|CPA|POCSO|CGST|LSA|ISA)\s+"
+        r"\b(BNS|BNSS|BSA|IPC|CrPC|IEA|CPC|IT|ARB|IBC|COMP|CPA|POCSO|CGST|LSA|ISA|PAT)\s+"
         r"(Order\s+\d+|\d+[A-Z]?(?:\(\d+\))?(?:[-–]\d+[A-Z]?)?)"
     )
     relation = "cross_reference"
@@ -210,6 +211,8 @@ def extract_related_provisions(note: str) -> list[dict]:
         relation = "punishment"
     elif "procedure in" in nl or "procedure under" in nl:
         relation = "procedure"
+    elif "reliefs in" in nl:
+        relation = "relief"
     elif "later periods under" in nl:
         relation = "successor_period"
 
@@ -224,7 +227,80 @@ def extract_related_provisions(note: str) -> list[dict]:
                 "section": sec,
                 "relation": relation,
             })
+
+    # Match Constitutional article references like "Art. 16(4A)"
+    for m in re.finditer(r"\bArt\.\s*(\d+[A-Z]?(?:\([^)]+\))?)", note):
+        sec = f"Art. {m.group(1)}"
+        key = ("Constitution of India", sec)
+        if key not in seen:
+            seen.add(key)
+            related.append({
+                "act": "Constitution of India",
+                "section": sec,
+                "relation": relation,
+            })
+
+    # Match Schedule references like "First Schedule" / "Second Schedule"
+    for m in re.finditer(r"\b((?:First|Second|Third|Fourth|Fifth|Sixth)\s+Schedule)\b", note, re.IGNORECASE):
+        sec = m.group(1)
+        act_full = act or "Self"
+        key = (act_full, sec)
+        if key not in seen:
+            seen.add(key)
+            related.append({
+                "act": act_full,
+                "section": sec,
+                "relation": "schedule",
+            })
+
     return related
+
+
+def extract_special_law_override(gid: str, act: str, section: str, note: str) -> tuple[bool, list[str], str | None]:
+    """
+    Detects whether a glossary provision is a special-law override (lex specialis)
+    that supersedes general BNSS/BNS provisions when its domain is invoked.
+    """
+    nl = note.lower()
+    superseded: list[str] = []
+    warning: str | None = None
+
+    # Explicit bail override provisions (including PMLA 45 where note is blank)
+    if gid == "G518" or ("ndps" in act.lower() or "narcotic drugs" in act.lower()) and section == "37":
+        superseded = ["BNSS 480", "BNSS 482", "BNSS 483"]
+        warning = "Special law (NDPS Act Sec. 37): twin conditions for bail override general BNSS bail provisions (BNSS 480/482/483)."
+    elif gid == "G535" or ("atrocities" in act.lower() and section == "18"):
+        superseded = ["BNSS 482"]
+        warning = "Special law (SC/ST Atrocities Act Sec. 18): BNSS 482 anticipatory bail is barred."
+    elif gid == "G543" or ("unlawful activities" in act.lower() and section == "43D(5)"):
+        superseded = ["BNSS 480", "BNSS 482", "BNSS 483"]
+        warning = "Special law (UAPA Sec. 43D(5)): prima facie true bar overrides general BNSS bail provisions (BNSS 480/482/483)."
+    elif gid == "G358" or ("money-laundering" in act.lower() and section == "45"):
+        superseded = ["BNSS 480", "BNSS 482", "BNSS 483"]
+        warning = "Special law (PMLA Sec. 45): twin conditions for bail override general BNSS bail provisions (BNSS 480/482/483)."
+    # Procedural special-law overrides
+    elif gid == "G536" or ("atrocities" in act.lower() and section == "18A"):
+        superseded = ["BNSS 173(3)"]
+        warning = "Special law (SC/ST Atrocities Act Sec. 18A): no preliminary enquiry required before FIR registration (overrides BNSS 173(3))."
+    elif gid == "G544" or ("unlawful activities" in act.lower() and section == "43D(2)"):
+        superseded = ["BNSS 187"]
+        warning = "Special law (UAPA Sec. 43D(2)): extended detention up to 180 days (overrides BNSS 187)."
+    elif gid in ("G526", "G527", "G528") or ("narcotic drugs" in act.lower() and section in ("42", "43", "50")):
+        superseded = ["BNSS 105", "BNSS 185"]
+        warning = f"Special law (NDPS Act Sec. {section}): mandatory special search/seizure safeguards override general BNSS search provisions."
+    elif gid == "G539" or ("unlawful activities" in act.lower() and section == "16"):
+        superseded = ["BNS 113"]
+        warning = "Special law (UAPA Sec. 16): special-Act terrorist act provision applies when UAPA is invoked."
+    elif "special law" in nl or "overrides general bnss" in nl or "bnss 482 does not apply" in nl:
+        if "bnss 482" in nl:
+            superseded.append("BNSS 482")
+        if "overrides general bnss" in nl or "bnss bail" in nl:
+            for p in ("BNSS 480", "BNSS 482", "BNSS 483"):
+                if p not in superseded:
+                    superseded.append(p)
+        warning = f"Special law ({act} Sec. {section}): {note}"
+
+    return (bool(superseded), superseded, warning)
 
 
 def main():
@@ -277,16 +353,24 @@ def main():
         guarded_aliases = []
         for a in clean_aliases:
             is_short = len(a) <= 4 or a in CASE_SENSITIVE_ACRONYMS
-            guarded_aliases.append({
+            ga_obj = {
                 "text": a,
                 "require_word_boundary": is_short,
                 "case_sensitive": a in CASE_SENSITIVE_ACRONYMS,
-            })
+            }
+            if a == "18A" and "atrocities" in act.lower():
+                ga_obj["context_required"] = [
+                    "sc", "st", "sc/st", "atrocity", "atrocities", "caste", "tribe", "fir", "preliminary"
+                ]
+            guarded_aliases.append(ga_obj)
 
         law_status = classify_law_status(gid, act, raw_sec, note)
         parsed_sec = parse_section(raw_sec)
         parsed_old = parse_old_law(raw_old)
-        related = extract_related_provisions(note)
+        related = extract_related_provisions(note, act)
+        overrides_general_law, superseded_general_provisions, special_law_warning = extract_special_law_override(
+            gid, act, raw_sec, note
+        )
 
         entries.append({
             "id": gid,
@@ -303,6 +387,9 @@ def main():
             "note": note,
             "law_status": law_status,
             "related_provisions": related,
+            "overrides_general_law": overrides_general_law,
+            "superseded_general_provisions": superseded_general_provisions,
+            "special_law_warning": special_law_warning,
         })
 
     # Legacy special-status records (for queries directly targeting stayed/struck-down/omitted legacy sections)
@@ -385,8 +472,22 @@ def main():
             else:
                 unmatched.append({"id": e["id"], "act": e["act"], "section": sec, "term": e["term"]})
 
+    # Build multi-target old_law_map (dict[str, list]) so e.g. CrPC 436A -> [G086, G632]
+    old_law_map: dict[str, list[dict]] = defaultdict(list)
+    for e in entries:
+        for old_ref in e["parsed_old_law"]["entries"]:
+            old_act = old_ref["act"]
+            sec = old_ref["section"]
+            key = f"{old_act}::{sec}".lower()
+            old_law_map[key].append({
+                "id": e["id"],
+                "act": e["act"],
+                "section": e["section"],
+                "term": e["term"],
+            })
+
     output = {
-        "version": 1,
+        "version": 2,
         "source_file": str(RAW_CSV_PATH),
         "stats": {
             "total_entries": len(entries),
@@ -397,8 +498,11 @@ def main():
             "exact_section_matches": matched_in_db,
             "base_section_matches": base_matched_in_db,
             "unmatched_sections": len(unmatched),
+            "special_law_overrides": sum(1 for e in entries if e["overrides_general_law"]),
+            "old_law_keys": len(old_law_map),
         },
         "act_canonical_map": act_to_corpus,
+        "old_law_map": dict(old_law_map),
         "legacy_special_statuses": legacy_special_statuses,
         "entries": entries,
     }
