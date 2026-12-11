@@ -224,10 +224,10 @@ fn test_pilot_temporal_special_status_and_disambiguation() {
 }
 
 #[test]
-fn test_pilot_full_glossary_482_benchmark() {
+fn test_pilot_full_glossary_633_benchmark() {
     let eng = engine();
     let store = GlossaryStore::load_default();
-    assert_eq!(store.entries.len(), 482);
+    assert_eq!(store.entries.len(), 633);
 
     let mut in_corpus_total = 0usize;
     let mut in_corpus_top1 = 0usize;
@@ -235,6 +235,7 @@ fn test_pilot_full_glossary_482_benchmark() {
     let mut missing_from_corpus = 0usize;
     let mut missing_acts = HashSet::new();
     let mut misses = Vec::new();
+    let mut latencies_ms = Vec::with_capacity(store.entries.len());
 
     for entry in &store.entries {
         let Some(ref aid) = entry.corpus_act_id else {
@@ -257,7 +258,9 @@ fn test_pilot_full_glossary_482_benchmark() {
         }
 
         in_corpus_total += 1;
+        let t0 = std::time::Instant::now();
         let res = eng.search(&entry.term, None, None, None, 5).expect("search");
+        latencies_ms.push(t0.elapsed().as_secs_f64() * 1000.0);
         let rank = if entry.parsed_section.kind == "none" {
             res.iter().position(|r| {
                 r.law_status.as_deref() == Some(entry.law_status.as_str())
@@ -299,19 +302,143 @@ fn test_pilot_full_glossary_482_benchmark() {
         }
     }
 
+    latencies_ms.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
+    let p50 = latencies_ms.get(latencies_ms.len() / 2).copied().unwrap_or(0.0);
+    let p95 = latencies_ms
+        .get(((latencies_ms.len() as f64) * 0.95) as usize)
+        .copied()
+        .unwrap_or(0.0);
+
     let top1_pct = (in_corpus_top1 as f64) * 100.0 / (in_corpus_total.max(1) as f64);
     let top3_pct = (in_corpus_top3 as f64) * 100.0 / (in_corpus_total.max(1) as f64);
     println!(
-        "\n=== Full Glossary Benchmark (482 entries) ===\n  In-corpus: {} | Missing from corpus: {}\n  Top-1: {}/{} ({:.1}%)\n  Top-3: {}/{} ({:.1}%)",
-        in_corpus_total, missing_from_corpus, in_corpus_top1, in_corpus_total, top1_pct, in_corpus_top3, in_corpus_total, top3_pct
+        "\n=== Full Glossary Benchmark (633 entries / 64 Acts) ===\n  In-corpus: {} | Missing from corpus: {}\n  Top-1: {}/{} ({:.1}%)\n  Top-3: {}/{} ({:.1}%)\n  Latency: p50 = {:.1} ms, p95 = {:.1} ms",
+        in_corpus_total, missing_from_corpus, in_corpus_top1, in_corpus_total, top1_pct, in_corpus_top3, in_corpus_total, top3_pct, p50, p95
     );
     for m in misses.iter().take(25) {
         println!("  {}", m);
     }
 
+    assert_eq!(
+        missing_from_corpus, 0,
+        "Expected 0 missing entries from corpus, got {} ({:?})",
+        missing_from_corpus, missing_acts
+    );
     assert!(
         top1_pct >= 95.0,
         "Expected >=95% Top-1 on in-corpus glossary terms, got {:.1}%",
         top1_pct
     );
+}
+
+#[test]
+fn test_special_act_and_bail_override_stress_suite() {
+    let eng = engine();
+
+    // 1. Special-law bail overrides (verbatim + paraphrased lawyer queries) MUST rank #1
+    let bail_overrides = [
+        ("bail in NDPS case", "IN-ACT-1985-narcotic-drugs-and-psychotropic-substances-act-1985", "37"),
+        ("commercial quantity ganja bail", "IN-ACT-1985-narcotic-drugs-and-psychotropic-substances-act-1985", "37"),
+        ("bail for commercial quantity ganja recovery under NDPS", "IN-ACT-1985-narcotic-drugs-and-psychotropic-substances-act-1985", "37"),
+        ("anticipatory bail in SC/ST atrocities case", "IN-ACT-1989-scheduled-castes-and-the-scheduled-tribes-prevention-of-atrocities-act-1989", "18"),
+        ("can accused get pre-arrest bail under SC ST act", "IN-ACT-1989-scheduled-castes-and-the-scheduled-tribes-prevention-of-atrocities-act-1989", "18"),
+        ("can accused get pre-arrest bail in caste atrocity FIR", "IN-ACT-1989-scheduled-castes-and-the-scheduled-tribes-prevention-of-atrocities-act-1989", "18"),
+        ("bail under UAPA", "IN-ACT-1967-unlawful-activities-prevention-act-1967", "43D"),
+        ("UAPA terrorist act bail", "IN-ACT-1967-unlawful-activities-prevention-act-1967", "43D"),
+        ("bail conditions in UAPA terror funding case", "IN-ACT-1967-unlawful-activities-prevention-act-1967", "43D"),
+        ("PMLA bail", "IN-ACT-2003-prevention-of-money-laundering-act-2002", "45"),
+        ("anticipatory bail money laundering ED case", "IN-ACT-2003-prevention-of-money-laundering-act-2002", "45"),
+        ("anticipatory bail in ED money laundering case", "IN-ACT-2003-prevention-of-money-laundering-act-2002", "45"),
+    ];
+
+    for (q, exp_act, exp_sec) in bail_overrides {
+        let res = eng.search(q, None, None, None, 5).expect("search");
+        assert!(
+            !res.is_empty() && res[0].act_id == exp_act && res[0].section_number == exp_sec,
+            "Special-law bail override '{}' expected {} sec {}, got {:?}",
+            q,
+            exp_act,
+            exp_sec,
+            res.first().map(|r| (&r.act_id, &r.section_number, &r.score))
+        );
+        assert_eq!(
+            res[0].special_law_override,
+            Some(true),
+            "Expected special_law_override=true on '{}'",
+            q
+        );
+        if exp_sec == "18" && exp_act.contains("atrocities") {
+            let note = res[0].legal_note.as_deref().unwrap_or("");
+            assert!(
+                note.contains("482") && note.to_ascii_lowercase().contains("barred"),
+                "Expected BNSS 482 bar warning on SC/ST 18, got '{}'",
+                note
+            );
+        }
+    }
+
+    // 2. General bail control queries (must NOT regress)
+    for (q, exp_sec) in [
+        ("anticipatory bail", "482"),
+        ("regular bail in non-bailable offence", "480"),
+        ("default bail chargesheet not filed", "187"),
+    ] {
+        let res = eng.search(q, None, None, None, 3).expect("search");
+        assert!(
+            !res.is_empty()
+                && res[0].act_id == "IN-ACT-2023-bharatiya-nagarik-suraksha-sanhita-2023"
+                && res[0].section_number == exp_sec,
+            "General bail control '{}' expected BNSS {}, got {:?}",
+            q,
+            exp_sec,
+            res.first().map(|r| (&r.act_id, &r.section_number))
+        );
+    }
+
+    // 3. Special-law procedure overrides
+    for (q, exp_act, exp_sec) in [
+        ("180 days detention under UAPA", "IN-ACT-1967-unlawful-activities-prevention-act-1967", "43D"),
+        ("preliminary enquiry before FIR in SC ST atrocity case", "IN-ACT-1989-scheduled-castes-and-the-scheduled-tribes-prevention-of-atrocities-act-1989", "18A"),
+        ("personal search before magistrate in NDPS", "IN-ACT-1985-narcotic-drugs-and-psychotropic-substances-act-1985", "50"),
+    ] {
+        let res = eng.search(q, None, None, None, 3).expect("search");
+        assert!(
+            !res.is_empty() && res[0].act_id == exp_act && res[0].section_number == exp_sec,
+            "Special-law procedure '{}' expected {} sec {}, got {:?}",
+            q,
+            exp_act,
+            exp_sec,
+            res.first().map(|r| (&r.act_id, &r.section_number))
+        );
+    }
+
+    // 4. Weak domains from lawyer review (Labour Codes, IP Acts, Arms Act)
+    let domain_checks = [
+        ("minimum wages", "IN-ACT-2019-code-on-wages-2019", "5"),
+        ("retrenchment compensation", "IN-ACT-2020-industrial-relations-code-2020", "70"),
+        ("payment of gratuity", "IN-ACT-2020-code-on-social-security-2020", "53"),
+        ("maternity leave 26 weeks", "IN-ACT-2020-code-on-social-security-2020", "60"),
+        ("gig workers social security", "IN-ACT-2020-code-on-social-security-2020", "114"),
+        ("8 hours daily working hours", "IN-ACT-2020-occupational-safety-health-and-working-conditions-code-2020", "25"),
+        ("passing off trademark", "IN-ACT-1999-trade-marks-act-1999", "27"),
+        ("fair dealing copyright", "IN-ACT-1957-copyright-act-1957", "52"),
+        ("section 3(d) patent non-patentable", "IN-ACT-1970-patents-act-1970", "3"),
+        ("compulsory licence patent", "IN-ACT-1970-patents-act-1970", "84"),
+        ("design piracy", "IN-ACT-2000-designs-act-2000", "22"),
+        ("unlicensed firearm possession", "IN-ACT-1959-arms-act-1959", "25"),
+        ("gun licence", "IN-ACT-1959-arms-act-1959", "3"),
+        ("firing illegal weapon", "IN-ACT-1959-arms-act-1959", "27"),
+    ];
+
+    for (q, exp_act, exp_sec) in domain_checks {
+        let res = eng.search(q, None, None, None, 3).expect("search");
+        assert!(
+            !res.is_empty() && res[0].act_id == exp_act && res[0].section_number == exp_sec,
+            "Weak-domain query '{}' expected {} sec {}, got {:?}",
+            q,
+            exp_act,
+            exp_sec,
+            res.first().map(|r| (&r.act_id, &r.section_number))
+        );
+    }
 }

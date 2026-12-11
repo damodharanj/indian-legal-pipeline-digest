@@ -21552,11 +21552,17 @@
       "id": "G484",
       "term": "payment of minimum wages",
       "aliases": [
-        "minimum wage payment"
+        "minimum wage payment",
+        "minimum wages"
       ],
       "guarded_aliases": [
         {
           "text": "minimum wage payment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "minimum wages",
           "require_word_boundary": false,
           "case_sensitive": false
         }

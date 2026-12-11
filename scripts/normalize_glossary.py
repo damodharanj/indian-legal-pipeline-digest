@@ -345,9 +345,11 @@ def main():
                 if a not in clean_aliases:
                     clean_aliases.append(a)
 
-        # Ensure "fraud" is also cleanly linked on Contract Act 17 (G144) if not already
+        # Ensure "fraud" is also cleanly linked on Contract Act 17 (G144) and "minimum wages" on Code on Wages 5 (G484)
         if gid == "G144" and "fraud" not in [x.lower() for x in clean_aliases]:
             clean_aliases.append("fraud")
+        if gid == "G484" and "minimum wages" not in [x.lower() for x in clean_aliases]:
+            clean_aliases.append("minimum wages")
 
         # Tag short/acronym aliases with guard metadata
         guarded_aliases = []
