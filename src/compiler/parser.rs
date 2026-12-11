@@ -103,6 +103,7 @@ impl StatuteParser {
         let mut current_sec_num: Option<String> = None;
         let mut current_sec_title: Option<String> = None;
         let mut current_body_lines: Vec<String> = Vec::new();
+        let mut schedule_start_idx: Option<usize> = None;
 
         let mut idx = 0;
         while idx < lines.len() {
@@ -114,6 +115,7 @@ impl StatuteParser {
 
             // Stop parsing main sections once we enter a Schedule (only after substantive sections)
             if sections.len() >= 3 && re_schedule.is_match(trimmed) {
+                schedule_start_idx = Some(idx);
                 break;
             }
 
@@ -233,7 +235,169 @@ impl StatuteParser {
             sections = Self::extract_sections_relaxed(act_title, text);
         }
 
+        if let Some(s_idx) = schedule_start_idx {
+            let act_lower = act_title.to_ascii_lowercase();
+            if act_lower.contains("code of civil procedure") {
+                sections.extend(Self::extract_cpc_orders(act_title, &lines[s_idx..]));
+            } else if act_lower.contains("limitation act") {
+                sections.extend(Self::extract_limitation_schedule(act_title, &lines[s_idx..]));
+            }
+        }
+
         sections
+    }
+
+    fn extract_cpc_orders(act_title: &str, lines: &[&str]) -> Vec<ParsedSection> {
+        let re_order = Regex::new(r"^(?:\d*\*?\s*\[)?ORDER\s+([IVXLCDM]+)\b").unwrap();
+        let re_rule_13 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?13\.\s*([^\n]+?)(?:[—–]+|\.\s*[—–]+)").unwrap();
+        let re_rule_1 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?1\.\s*([^\n]+?)(?:[—–]+|\.\s*[—–]+)").unwrap();
+        let re_rule_3 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?3\.\s*").unwrap();
+        let re_rule_14 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?14\.\s*").unwrap();
+
+        let mut out = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        let mut cur_roman: Option<String> = None;
+        let mut cur_title: Option<String> = None;
+        let mut cur_lines: Vec<String> = Vec::new();
+
+        let flush_order = |roman: String,
+                           title: String,
+                           body_lines: Vec<String>,
+                           out: &mut Vec<ParsedSection>,
+                           seen: &mut std::collections::HashSet<String>| {
+            let sec_num = format!("Order {}", roman);
+            let body_joined = body_lines.join("\n");
+            if seen.insert(sec_num.clone()) {
+                out.push(Self::build_section(
+                    sec_num,
+                    title,
+                    "THE FIRST SCHEDULE",
+                    &body_joined,
+                    act_title,
+                ));
+            }
+            if roman == "IX" {
+                let mut r13_lines = Vec::new();
+                let mut in_r13 = false;
+                for l in &body_lines {
+                    if !in_r13 && re_rule_13.is_match(l) {
+                        in_r13 = true;
+                        r13_lines.push(l.clone());
+                    } else if in_r13 {
+                        if re_rule_14.is_match(l) {
+                            break;
+                        }
+                        r13_lines.push(l.clone());
+                    }
+                }
+                if !r13_lines.is_empty() && seen.insert("Order IX Rule 13".to_string()) {
+                    out.push(Self::build_section(
+                        "Order IX Rule 13".to_string(),
+                        "Setting aside decree ex parte against defendant".to_string(),
+                        "ORDER IX",
+                        &r13_lines.join("\n"),
+                        act_title,
+                    ));
+                }
+            } else if roman == "XXXIX" {
+                let mut r12_lines = Vec::new();
+                let mut in_r12 = false;
+                for l in &body_lines {
+                    if !in_r12 && re_rule_1.is_match(l) {
+                        in_r12 = true;
+                        r12_lines.push(l.clone());
+                    } else if in_r12 {
+                        if re_rule_3.is_match(l) {
+                            break;
+                        }
+                        r12_lines.push(l.clone());
+                    }
+                }
+                if !r12_lines.is_empty() && seen.insert("Order XXXIX Rules 1-2".to_string()) {
+                    out.push(Self::build_section(
+                        "Order XXXIX Rules 1-2".to_string(),
+                        "Temporary injunctions".to_string(),
+                        "ORDER XXXIX",
+                        &r12_lines.join("\n"),
+                        act_title,
+                    ));
+                }
+            }
+        };
+
+        for &raw_line in lines {
+            let trimmed = raw_line.trim();
+            if trimmed.is_empty() || Self::is_noise_line(trimmed) {
+                continue;
+            }
+            if let Some(caps) = re_order.captures(trimmed) {
+                if let (Some(r), Some(t)) = (cur_roman.take(), cur_title.take()) {
+                    flush_order(r, t, std::mem::take(&mut cur_lines), &mut out, &mut seen);
+                }
+                cur_roman = Some(caps[1].to_string());
+                cur_title = None;
+                continue;
+            }
+            if cur_roman.is_some() {
+                if cur_title.is_none() && Self::is_valid_section_title(trimmed) {
+                    cur_title = Some(trimmed.trim_end_matches(']').to_string());
+                }
+                cur_lines.push(Self::clean_line_artifacts(trimmed));
+            }
+        }
+        if let (Some(r), Some(t)) = (cur_roman, cur_title) {
+            flush_order(r, t, cur_lines, &mut out, &mut seen);
+        }
+        out
+    }
+
+    fn extract_limitation_schedule(act_title: &str, lines: &[&str]) -> Vec<ParsedSection> {
+        let re_art = Regex::new(r"^(\d+[A-Z]?)\.\s+([A-Z].*)$").unwrap();
+        let mut out = Vec::new();
+        let mut seen = std::collections::HashSet::new();
+        let mut cur_art: Option<String> = None;
+        let mut cur_title: Option<String> = None;
+        let mut cur_lines: Vec<String> = Vec::new();
+
+        for &raw_line in lines {
+            let trimmed = raw_line.trim();
+            if trimmed.is_empty() || Self::is_noise_line(trimmed) {
+                continue;
+            }
+            if let Some(caps) = re_art.captures(trimmed) {
+                if let (Some(num), Some(title)) = (cur_art.take(), cur_title.take()) {
+                    let sec_num = format!("Schedule Art. {}", num);
+                    if seen.insert(sec_num.clone()) {
+                        out.push(Self::build_section(
+                            sec_num,
+                            title,
+                            "THE SCHEDULE",
+                            &cur_lines.join("\n"),
+                            act_title,
+                        ));
+                    }
+                    cur_lines.clear();
+                }
+                cur_art = Some(caps[1].to_string());
+                cur_title = Some(caps[2].trim_end_matches('.').to_string());
+                cur_lines.push(Self::clean_line_artifacts(trimmed));
+            } else if cur_art.is_some() {
+                cur_lines.push(Self::clean_line_artifacts(trimmed));
+            }
+        }
+        if let (Some(num), Some(title)) = (cur_art, cur_title) {
+            let sec_num = format!("Schedule Art. {}", num);
+            if seen.insert(sec_num.clone()) {
+                out.push(Self::build_section(
+                    sec_num,
+                    title,
+                    "THE SCHEDULE",
+                    &cur_lines.join("\n"),
+                    act_title,
+                ));
+            }
+        }
+        out
     }
 
     /// Relaxed section extraction fallback
