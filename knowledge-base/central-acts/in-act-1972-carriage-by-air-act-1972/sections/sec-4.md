@@ -5,9 +5,9 @@ act_id: IN-ACT-1972-carriage-by-air-act-1972
 act_title: The Carriage by Air Act, 1972
 chapter: General Provisions
 section_number: '4'
-title: Subs
+title: Application of amended Convention to India
 temporal:
-  enacted_date: 1972-01-01
+  enacted_date: 1972-12-19
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -15,30 +15,22 @@ classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 4: Subs
+# Section 4: Application of amended Convention to India
 
-by Act 28 of 2009, s. 7, for “the First Schedule and in the Second Schedule” (w.e.f. 1-7-2009).
-parent, step-parent, grand-parent, brother, sister, half-brother, half-sister, child, step-child and grandchild:
-person shall be treated or being, or as having been, the legitimate child of his mother and reputed father
-or, as the case may be, of his adopters.
-(3) An action to enforce the liability may be brought by the personal representative of the passenger
-or by any person for whose benefit the liability is under sub-section (2) enforceable, but only one action
-shall be brought in India in respect of the death of any one passenger, and every such action by
-whomsoever brought shall be for the benefit of all such persons so entitled as aforesaid as either are
-domiciled in India or not being domiciled there express a desire to take the benefit of the action.
-(4) Subject to the provisions of sub-section (5), the amount recovered in any such action, after
-deducting any costs not recovered from the defendant, shall be divided between the persons entitled in
-such proportion as the Court may direct.
-(5) The Court before which any such action is brought may, at any stage of the proceedings, make
-any such order as appears to the Court to be just and equitable in view of the provisions of
-[the First
-Schedule or of the Second Schedule or the Third Schedule], as the case may be, limiting the liability of a
-carrier and of any proceedings which have been or are likely to be commenced outside India in respect of
-the death of the passenger in question.
-
-## Provisos
-> Provided that in deducing any such relationship as aforesaid any illegitimate person and any adopted
-
-
-## Explanations
-- **Explanation.—In this sub-section, the expression “member of a family” means wife or husband,**
+(1) The rules contained in the Second Schedule,
+being  the  provisions  of  the  amended  Convention  relating  to  the  rights  and  liabilities  of  carriers,
+passengers, consignors, consignees and other persons, shall, subject to the provisions of this Act, have the
+force  of  law  in  India  in  relation  to  any  carriage  by  air  to  which  those  rules  apply,  irrespective  of  the
+nationality of the aircraft performing the carriage.
+1[(2)  For the  purpose of this  Act, the  High  Contracting  Parties  to  the  amended Convention and  the
+date  of  enforcement  of  the  said  amended  Convention  shall  be  such  as  are  included  in  Part  II  of  the
+Annexure.
+(2A)  The  Central  Government  may,  having  regard  to  the  objects  of  this  Act,  and  if  it  considers
+necessary  or  expedient so to  do,  by  notification in  the  Official  Gazette,  add  to, or,  as the  case  may  be,
+omit from, Part II of the Annexure, any High Contracting Party and on such addition, or, as the case may
+be, omission, such High Contracting Party shall be or shall cease to be, a High Contracting Party.]
+(3)  Any  reference  in  the  Second  Schedule  to  the  territory  of  any  High  Contracting  Party  to  the
+amended  Convention  shall  be  construed  as  a  reference  to  all  the  territories  in  respect  of  which  he  is  a
+party.
+(4) Any reference in the Second Schedule to agents of the carrier shall be construed as including a
+reference to servants of the carrier.

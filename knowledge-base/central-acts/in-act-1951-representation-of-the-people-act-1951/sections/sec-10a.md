@@ -7,7 +7,7 @@ chapter: CHAPTER II.—Qualifications for Membership of State Legislatures
 section_number: 10A
 title: Disqualification for failure to lodge account of election expenses
 temporal:
-  enacted_date: 1951-01-01
+  enacted_date: 1951-07-17
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,7 +17,7 @@ last_verified: 2026-11-28
 
 # Section 10A: Disqualification for failure to lodge account of election expenses
 
-—If the Election
+If  the  Election
 Commission is satisfied that a person—
 (a) has failed to lodge an account of election expenses, within the time and in the manner required
 by or under this Act; and

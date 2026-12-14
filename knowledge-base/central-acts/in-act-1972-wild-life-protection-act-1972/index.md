@@ -403,10 +403,8 @@ PRELIMINARY
 ## Table of Sections
 - [Section 1: Short title, extent and commencement](./sections/sec-1.md)
 - [Section 2: Definitions](./sections/sec-2.md)
-- [Section 3: The preamble omitted by Act 44 of 1991, s](./sections/sec-3.md)
 - [Section 3: Appointment of Director and other officers](./sections/sec-3.md)
 - [Section 4: Appointment of Chief Wild Life Warden and other officers](./sections/sec-4.md)
-- [Section 9: The word “and” omitted by 44 of 1991, s](./sections/sec-9.md)
 - [Section 5: Power to delegate](./sections/sec-5.md)
 - [Section 5A: Constitution of the National Board for Wild Life](./sections/sec-5a.md)
 - [Section 5B: Standing Committee of the National Board](./sections/sec-5b.md)
@@ -415,6 +413,7 @@ PRELIMINARY
 - [Section 6A: Standing Committee of Board](./sections/sec-6a.md)
 - [Section 7: Procedure to be followed by the Board](./sections/sec-7.md)
 - [Section 8: Duties of 1[State Board for Wild Life](./sections/sec-8.md)
+- [Section 9: Prohibition of hunting](./sections/sec-9.md)
 - [Section 10: Maintenance of records of wild animals killed or captured](./sections/sec-10.md)
 - [Section 11: Hunting of wild animals to be permitted in certain cases](./sections/sec-11.md)
 - [Section 12: Grant of permit for special purposes](./sections/sec-12.md)

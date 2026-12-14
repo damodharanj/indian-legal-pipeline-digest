@@ -3,301 +3,45 @@ type: section
 id: in-act-1870-court-fees-act-1870-sec-2
 act_id: IN-ACT-1870-court-fees-act-1870
 act_title: The Court-Fees Act, 1870
-chapter: CHAPTER VI
+chapter: CHAPTER III
 section_number: '2'
-title: Subs
+title: See para
 temporal:
-  enacted_date: 1870-01-01
+  enacted_date: 1870-03-11
   status: in_force
 jurisdiction: IN
-normative_type: Prohibition
+normative_type: Obligation
 classification: {}
 cross_references:
+- Section 7
+- Section 14
+- Section 91
+- Section 92
+- Section 7i
 - Section 3
 last_verified: 2026-11-28
 ---
 
-# Section 2: Subs
+# Section 2: See para
 
-by the A.O. 1948, for “High Court of Judicature at Lahore”.
-STATE AMENDMENT
-Assam.
-Amendment of Schedule 1 of Act 7 of 1870.—In Schedule I to the principal Act,— (1) for Article 1,
-the following shall be substituted, namely:—
-Number  Proper fee
-(1) (2) (3)
-“1. Plaint, written statement
-pleading a set-off or counter-
-claim or memorandum of appeal
-(not otherwise provided for in
-this Act) or, of cross-objection
-presented to any Civil or
-Revenue Court except those
-mentioned in Section 3.
-When the amount or value of the subject-
-matter in dispute does not exceed one
-hundred rupees, for every five rupees, or,
-part thereof of such amount or value;
-fifty-five paise.
-and
-When such amount or value exceeds one
-hundred rupees, for every ten rupees or part
-thereof, in excess of one hundred rupees up
-to one hundred and fifty rupees;
-One rupee and ninety-
-five paise.
-and
-When such amount or values exceeds one
-hundred and fifty rupees, for every ten
-rupees, or part thereof, up to one thousand
-rupees;
-One rupee and forty
-paise.
-and
-When such amount or value exceeds one
-thousand rupees, for every one hundred
-rupees, or part thereof in excess of one
-thousand rupees, up to seven thousand five
-hundred rupees;
-Eight rupees and
-twenty-five paise.
-and
-When such amount or value exceeds seven
-thousand five hundred rupees, for every two
-hundred and fifty rupees, or part thereof, in
-excess of seven thousand five hundred
-rupees, up to thousand rupees;
-Sixteen rupees and
-fifty paise.
-and
-When such amount or value exceeds ten,
-thousand rupees, for every five hundred
-rupees, or part thereof, in excess of ten
-thousand rupees, up to twenty  thousand
-rupees;
-Twenty-four rupees
-and seventy-five
-paise.
-and
-When such amount or value exceeds twenty
-thousand rupees, for every one thousand
-rupees, or part thereof in excess of twenty
-thousand rupees upto fifty thousand rupees;
-Thirty-three rupees.
-and
-When such amount or value exceeds fifty
-thousand rupees, for every five thousand
-rupees, or part thereof in exceess of fifty
-thousand rupees:
-Forty-one rupees and
-twenty-five paise.
-a plaint or memorandum of appeal shall not
-exceed eleven thousand rupees.”
-(2) for Articles 6, 7, 8 and 9 the following shall be substituted, namely: —
-“6. Copy or translation of a
-judgment or order not being or
-having the force of a decree.
-When such judgment or order is passed by
-any Civil Court other than High Court, or by
-the Presiding Officer of any Revenue Court
-or officer
-or by any other Judicial or Executive
-Authority:
-(a) if the amount or value of the subject-
-matter is fifty or less than fifty rupees.
-One rupee and ten
-paise.
-(b) if such amount or value exceeds fifty
-rupees.
-Two rupees and
-twenty paise.
-(c) when such judgment or order is passed
-by a High Court.
-Four rupees and forty
-paise.
-7. Copy of a decree or order
-having the force of a decree
-When such decree or order is made by any
-Civil Court other than a High, Court, or by
-any Revenue Court—
-(a) If the amount or value of the subject
-matter of the suit wherein such decree or
-order is made is fifty or less than fifty
-rupees.
-Two rupees and
-twenty paise.
-(b) If such amount or value exceeds fifty
-rupees.
-Three rupees and
-thirty paise.
-(c) when such decree or order is made by
-High Court.
-Eight rupees and
-twenty-five paise.
-8. Copy of any document liable
-to stamp-duty under the Indian
-Stamp Act, 1899 (Act 2 of 1899),
-when left by any party to a suit or
-proceeding in place of the
-original withdrawn.
-(a) when the stamp-duty chargeable on
-the original does not exceed one rupee.
-The amount of the
-duty chargeable on the
-original.
-(b) In any other case.
-One rupee and twenty
-paise.”
-9. Copy of any revenue or
-judicial proceeding or order not
-otherwise provided for by this
-Act, or copy of any account,
-statement, report or the like,
-taken out of any Civil or
-Criminal or Revenue Court or
-office or from the office of any
-Chief Officer charged with the
-executive administration of
-Division.
-For every three hundred and sixty words
-or fraction of three hundred and sixty
-words.
-One rupee and twenty
-paise.
-[Vide Assam Act 28 of 1972, s. 2,]
-STATE AMENDMENT
-Assam
-Table of Rates of Ad valorem Fees Leviable on the Institution of  Suits
-When the amount or value of the
-subject matter exceeds
-But does not exceed Proper fee
-(1) (2) (3)
-Rs. Rs. Rs. P.
-"  " 5 .55
-5 10 1.10
-10 15 1.65
-15 20 2.20
-20 25 2.75
-25 30 3.30
-30 35 3.85
-35 40 4.40
-40 45 4.95
-45 50 5.50
-50 55 6.05
-55 60 6.60
-60 65 7.15
-65 70 7.70
-70 75 8.25
-75 80 8.80
-80 85 9.35
-85 90 9.90
-90 95 10.45
-95 100 11.00
-100 110 12.95
-110 120 14.85
-120 130 16.80
-130 140 18.70
-140 150 20.55
-150 160 21.95
-When the amount or value of the
-subject matter exceeds
-But does not exceed Proper fee
-(1) (2) (3)
-Rs. Rs. Rs. P.
-160 170 23.30
-170 180 24.60
-180 190 25.90
-190 200 27.25
-200 210 28.55
-210 220 29.90
-220 230 31.20
-230 240 32.50
-240 250 33.85
-250 260 35.15
-260 270 36.50
-270 280 37.80
-280 290 39.15
-290 300 40.45
-300 310 41.75
-310 320 43.10
-320 330 44.40
-330 340 45.75
-340 350 47.05
-350 360 48.35
-360 370 49.0
-370 380 51.00
-380 390 52.35
-390 400 53.65
-400 410 54.95
-410 420 56.30
-420 430 57.60
-430 440 58.95
-When the amount or value of the
-subject matter exceeds
-But does not exceed Proper fee
-(1) (2) (3)
-Rs. Rs. Rs. P.
-440 450 60 25
-450 460 61.55
-460 470 62.90
-470 480 64.20
-480 490 65.55
-490 500 66.85
-500 510 68.15
-510 520 69.50
-520 530 70.80
-530 540 72.15
-540 550 73.45
-550 560 74.75
-560 570 76.10
-570 580 77.40
-580 590 78.75
-590 600 80.05
-600 610 81.35
-610 620 82.70
-620 630 84.00
-630 640 85.35
-640 650 86.65
-650 660 87.95
-660 670 89.30
-670 680 90.60
-680 690 91.95
-690 700 93.25
-700 710 94. 55
-710 720 95.90
-When the amount or value of the
-subject matter exceeds
-But does not exceed Proper fee
-(1) (2) (3)
-Rs. Rs. Rs. P.
-720 730 97.20
-730 740 98.55
-740 750 99.85
-750 760 101.15
-760 770 102.50
-770 780 103.80
-780 790 105.15
-790 800 106.45
-800 810 107.75
-810 820 109.10
-820 830 110.40
-830 840 111.75
-840 850 113.05
-850 860 114.35
-860 870 115.70
-870 880 117.00
-880 890 118.35
-890 900 119.65
-900 910 120.95
-910 920 122.30
-920 930 123.60
-930 940 124.95
-940 950 126.25
-Number  Proper fee
-(1) (2) (3)
-5. Plaint or memorandum of appeal to a suit
-to establish or disprove a right of occupancy.
+8  of  the  A.O.  1937.  In  view  of  this  provision  the  expression  “Governor  of  Bombay  in  Council”  has  been  left
+unmodified.
+IndiaCode
+for  houses  and  gardens.—(e)  Where  the  subject-matter  is  a  house  or  garden-according  to  the
+market-value of the house or garden:
+to enforce a right of pre-emption.—(vi) In suits to enforce a right of pre-emption—according to the
+value (computed in accordance with paragraph (v) of this section) of the land, house or garden in respect
+of which the right is claimed:
+for  interest  of  assignee  of  land-revenue.—(vii)  In  suits  for  the  interest  of  an  assignee  of  land
+revenue—fifteen times his nett profits as such for the year next before the date of presenting the plaint:
+to set aside an attachment.—(viii) In suits to set aside an attachment of land or of an interest in land
+or revenue—according to the amount for which the land or interest was attached:
 
 ## Provisos
-> Provided that the maximum fee leviable on
+> Provided that, where such amount exceeds the value of the land or interest, the amount of fee shall be computed as if the suit were for the possession of such land or interest. to redeem.—(ix) In suits against a mortgagee for the recovery of the property mortgaged, to foreclose.—and in suits by a mortgagee to foreclose the mortgage, or, where the mortgage is made by conditional sale, to have the sale declared absolute— according to the principal money expressed to be secured by the instrument of mortgage : for specific performance.—(x) In suits for specific performance— (a) of a contract of sale—according to the amount of the consideration : (b) of a contract of mortgage—according to the amount agreed to be secured : (c) of a contract of lease—according to the aggregate amount of the fine or premium (if any) and of the rent agreed to be paid during the first year of the term : (d) of an award—according to the amount or value of the property in dispute : between landlord and tenant.— (xi) In the following suits between landlord and tenant:— (a) for the delivery by a tenant of the counterpart of a lease, (b) to enhance the rent of a tenant having a right of occupancy, (c) for the delivery by a landlord of a lease, 1[(cc) for the recovery of immovable property from a tenant, including a tenant holding over after the determination of a tenancy,] (d) to contest a notice of ejectment, (e)  to  recover  the  occupancy  of 2[immovable  property]  from  which  a  tenant  has  been  illegally ejected by the landlord, and (f) for abatement of rent— according  to  the  amount  of  the  rent  of  the  2[immovable  property]  to  which  the  suit  refers, payable for the year next before the date of presenting the plaint. STATE AMENDMENT Orissa Amendment of section 7 of Act (7 of 1870).—In section 7 of the principal Act, for the words “in the suits next hereinafter mentioned” the words “in the suits next hereinafter mentioned except suits for relief under section 14 of the Religious Endowments Act, 1863, or under section 91 or section 92 of the Code of Civil Procedure, 1908”, shall be substituted. [Vide Orissa Act 5 of 1939, s. 5] 1. Ins. by Act 6 of 1905, s. 2 (1). 2. Subs. by s. 2 (2), ibid., for “land”. IndiaCode Amendment  of  section  7  of  Act  (7  of  1870).—In section  7ii  of  the principal  Act, after  the  words “shall  be  deemed  to  be  the  words”  “in  suits  for  maintenance  five  times  and  in  other  suits”  shall  be inserted. [Vide Orissa Act 5 of 1939, s. 6] Amendment of section iv of Act (7 of 1870).—Clause (b) of section 7iv of the principal Act shall be omitted. [Vide Orissa Act 5 of 1939, s. 7] Insertion new paragraph in section 7 of Act (7 of 1870).—In section 7 of the principal Act after paragraph iv the following paragraph shall be inserted:— “iv-A. in a suit  for cancellation of a decree for money or other property having a money –value , or other document securing money or other property having such value, According to the value of the subject-matter of the suit, and such value shall be deemed to be— if the whole decree or other document is sought to be cancelled, the amount or the value of the property  for which the decree was passed or the other document executed, if  a  part  of the  decree  or  other  document is sought to  be  cancelled,  such  part  of  the amount  or value of the property.
 
+
+## Explanations
+- **Explanation.—In any case where a suit for the cancellation of a whole decree for money  or other property  having  a  money value,  or  other  document  securing    money  or  other  property  having  such value has to be instituted, but the substantial relief claimed is only in respect of a part of the amount or the decree was passed or the other document as executed, the value of the subject matter of the suit shall be deemed to be such part of the amount or value of the property in respect of which the relief is sought.” [Vide Orissa Act 5 of 1939, s. 8] Amendment  paragraph  v  of  section  7  of  Act  (7  of  1870).—In  paragraph  v  of  section  7  of  the principal Act, (1) in clause (a), for the word “ten” the word “ten” shall be substituted; (2) in clause (b), for the word “five” the word “ten” shall be substituted; (3) the following proviso shall be inserted after the existing proviso:— “Provided further that  in suits  for  possession  of land  if rules  are framed  under section 3  of the Suits Valuation  Act, 1887 (7 of 1887), for determining the value for the purposes of jurisdiction, the value so determined shall be deemed to be the value of the  hand for the purposes of this paragraph ; and  (4)  the  existing  Explanation  shall  be  re-numbered  as  Explanation    I,  and,  after  the**
+- **Explanation so re-numbered, the following Explanation shall be added, namely:— “Explanation II.—In this paragraph, ‘building’ includes a house, out-house, stable, privy, urinal, shed, hut, wall, and any other such structure, whether of masonry, bricks, wood, mud, metal or any other material whatsoever.” [Vide Orissa Act 5 of 1939, s. 9] Insertion of new paragraph vi-A in section 7 of Act (7 of 1870).—In section 7 of the principal Act after paragraph vi the following paragraph shall be inserted:— “vi-A. In suits for partition and separate possession of a share of joint family property or of joint property, or to enforce a right to a share in any property on the ground that it is joint family property or joint property— if  the  plaintiff  alleges  that  he  has  been  excluded  from  possession  of  the  property  of  which  he claims to be a coparcener or co-owner-according to the  market-value of the share in respect of which the suit is instituted. IndiaCode**
+- **Explanation.—The  word  “possession”  for  the  purposes  of  this  paragraph  includes  constructive possession.” [Vide Orissa Act 5 of 1939, s. 10] Haryana Amendment  of  section  7  of  Act  7  of  1870.—  In  section  7  of  the  Court  Fees  Act,  1870  (hereinafter referred to as the principal Act),— (a)  in  the  first  proviso  to  clause  (iv),  for  the  words  "thirteen  rupees",  the  words  `twenty-five rupees' shall be substituted ; and (b) for clause (v), the following clause shall be substituted, namely :— "(v)  in  suits  for  the  possession  of  land,  houses  and  gardens,  according  to  the  value  of  the subject matter ; and such value shall be deemed to be,— (a) where the subject matter is land, according to the market value thereof which shall be deemed to be,— (i) in the case of land which is irrigated by perennial canal, two thousand rupees per acre ; (ii)  in  the  case  of  land  which  is  irrigated  by  non-perennial  canal  or  by  well,  one thousand and five hundred rupees per acre ; (iii) in the case of land which is Barani, one thousand rupees per acre ; (iv) in the case of land which is Sailab or Bhud, seven hundred and fifty rupees per acre ; and (v)  in  the  case  of  land  which  is  Thur,  Sem,  Banjar  or  of  like  nature,  five  hundred rupees per acre ; and (b) where the subject matter is house or garden, according to its market value ;". [Vide Haryana Act 11 of 1974, s. 2] Haryana Amendment of section 7 of Act 7 of 1870.—In section 7 of the Court Fees Act, 1870 (hereinafter referred to as the principal Act), for sub-clauses (a) and (b) of clause (r), the (following sub-clauses shall be substituted, namely :— "(a)  where  the  subject  matter  is  land  other  than  land  situated  within  municipal  limits  or  Abadi Deh whether under cultivation or not according to the market value thereof which shall be deemed to be,— (i) in the case of land which is irrigated by perennial canal, sixty rupees per acre ; (ii) in the case of land which is irrigated by non-perennial canal or by well, fifty rupees per acre ; and (iii) in the case of land which is Barani, Sailab, Bhud, Thur, Sem, Banjar or of like nature, thirty rupees per acre ; and (b) where the subject matter is house, garden, or land situated within municipal limits or Abadi Deh whether under cultivation or not, according to its market value ; ", [Vide Haryana Act 22 of 1974, s. 2]**

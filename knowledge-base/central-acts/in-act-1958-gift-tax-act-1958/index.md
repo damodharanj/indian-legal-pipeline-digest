@@ -10,14 +10,12 @@ year: 1958
 ## Preamble
 1 
  
-
-THE GIFT-TAX ACT, 1958 
-
+ THE GIFT-TAX ACT, 1958 
 ______ 
 
 ARRANGEMENT OF SECTIONS 
 
-  ______ 
+    ______ 
 
 CHAPTER I 
 
@@ -29,7 +27,7 @@ SECTIONS
 
 2.  Definitions. 
 
-  CHAPTER II 
+    CHAPTER II 
 
 CHARGE OF GIFT-TAX AND GIFTS SUBJECT TO SUCH CHARGE 
 
@@ -37,13 +35,12 @@ CHARGE OF GIFT-TAX AND GIFTS SUBJECT TO SUCH CHARGE
 
 4. Gifts to include certain transfers. 
 
-5. Exemption in respect of certain gifts.  
+5. Exemption in respect of certain gifts.   
 
 6. Value of gifts, how determined. 
 
 6A. [Omitted.]. 
-
-CHAPTER III 
+ CHAPTER III 
 
 GIFT-TAX AUTHORITIES 
 
@@ -78,10 +75,9 @@ GIFT-TAX AUTHORITIES
  
 
  
-*
- Subject to verification and confirmation by the Administrative ministry. 
+* Subject to verification and confirmation by the Administrative ministry. 
 
-
+IndiaCode
 
 2 
  
@@ -90,8 +86,7 @@ SECTIONS
 
 12A. Power of Chief Commissioner or Commissioner and of Joint Commissioner to make enquiries 
 under this Act. 
-
-CHAPTER IV 
+ CHAPTER IV 
 
 ASSESSMENT 
 
@@ -144,13 +139,12 @@ APPEALS, REVISIONS AND REFERENCES
 
 23. Appeal to the Appellate Tribunal. 
 
-24. Powers of Commissioner to revise orders of subordinate authorities.  
+24. Powers of Commissioner to revise orders of subordinate authorities.   
 
  
 
  
-
-
+ IndiaCode
 
 3 
  
@@ -169,12 +163,11 @@ Commissioner.
 28A. Tax to be paid notwithstanding reference, etc. 
 
 28B. Definition of High Court. 
-
-CHAPTER VII 
+ CHAPTER VII 
 
 PAYMENT AND RECOVERY OF GIFT-TAX 
 
-29.  Gift-tax by whom payable.  
+29.  Gift-tax by whom payable.   
 
 30. Gift-tax to be charged on property gifted. 
 
@@ -183,16 +176,14 @@ PAYMENT AND RECOVERY OF GIFT-TAX
 32. Recovery of tax and penalties. 
 
 33. Mode of recovery. 
-
-CHAPTER VIIA 
+ CHAPTER VIIA 
 
 REFUNDS 
 
  
 
 33A. Refunds. 
-
-CHAPTER VIII 
+ CHAPTER VIII 
 
 MISCELLANEOUS 
 
@@ -220,8 +211,7 @@ Act, 1958, not to apply.
 39. Computation of period of limitation. 
 
 40. Service of notice.   
-
-
+ IndiaCode
 
 4 
  
@@ -246,7 +236,7 @@ SECTIONS
 
 44A. Rounding off of taxable gifts. 
 
-44B. Rounding off of tax, etc.  
+44B. Rounding off of tax, etc.   
 
 45. Act not to apply in certain cases. 
 
@@ -259,16 +249,14 @@ SECTIONS
 SCHEDULE I.  
 
 SCHEDULE II. 
-
-
+ IndiaCode
 
 5 
 
 THE GIFT-TAX ACT, 1958 
 
 ACT NO. 18 OF 1958 
-
-[15th May, 1958.] 
+ [15th May, 1958.] 
 
 An Act to provide for the levy of gift-tax. 
 
@@ -277,181 +265,78 @@ BE it enacted by Parliament in the Ninth Year of the Republic of India as follow
 ## Table of Sections
 - [Section 1: Short title, extent and commencement](./sections/sec-1.md)
 - [Section 2: Definitions](./sections/sec-2.md)
-- [Section 1: Clause (i) omitted by Act 4 of 1988, s](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: The words “not involving the carrying on of any activity for profit” omitted by Act 67 of 1984, s](./sections/sec-3.md)
-- [Section 4: Clause (vi) omitted by Act 4 of 1988, s](./sections/sec-4.md)
-- [Section 5: Clause (via) omitted by s](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Clause (viia) omitted by s](./sections/sec-7.md)
-- [Section 8: Subs](./sections/sec-8.md)
-- [Section 9: Subs](./sections/sec-9.md)
-- [Section 10: Ins](./sections/sec-10.md)
-- [Section 11: Clause (xiii) omitted by Act 4 of 1988, s](./sections/sec-11.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Clause (xv) omitted by Act 4 of 1988, s](./sections/sec-2.md)
-- [Section 3: Clause (xvi) omitted by, s](./sections/sec-3.md)
-- [Section 4: Clause (xvia) omitted by, s](./sections/sec-4.md)
-- [Section 5: Ins](./sections/sec-5.md)
-- [Section 6: Clause (xvii) omitted by Act 4 of 1988, s](./sections/sec-6.md)
-- [Section 7: Ins](./sections/sec-7.md)
-- [Section 8: Sub](./sections/sec-8.md)
-- [Section 9: Subs](./sections/sec-9.md)
-- [Section 10: Ins](./sections/sec-10.md)
-- [Section 11: The words “or sub](./sections/sec-11.md)
-- [Section 12: The Second proviso omitted by s](./sections/sec-12.md)
-- [Section 13: Subs](./sections/sec-13.md)
-- [Section 3: Charge of gift](./sections/sec-3.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 4: Ins](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Subs](./sections/sec-7.md)
-- [Section 8: Section 3 renumbered as sub](./sections/sec-8.md)
-- [Section 9: Subs](./sections/sec-9.md)
-- [Section 10: Ins](./sections/sec-10.md)
+- [Section 3: Charge of gift-tax](./sections/sec-3.md)
 - [Section 4: Gifts to include certain transfers](./sections/sec-4.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Ins](./sections/sec-4.md)
-- [Section 5: Section 4 renumbered as sub](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
 - [Section 7: The Proviso ins](./sections/sec-7.md)
-- [Section 8: Subs](./sections/sec-8.md)
-- [Section 9: Ins](./sections/sec-9.md)
 - [Section 5: Exemption in respect of certain gifts](./sections/sec-5.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Clause (iiia) omitted by Act 23 of 1986, s](./sections/sec-3.md)
-- [Section 4: Ins](./sections/sec-4.md)
-- [Section 5: Ins](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Ins](./sections/sec-7.md)
-- [Section 8: Ins](./sections/sec-8.md)
-- [Section 9: Subs](./sections/sec-9.md)
-- [Section 1: Clause (a) omitted by Act 49 of 1991, s](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Ins](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Clause (vi) omitted by 23 of 1986, s](./sections/sec-7.md)
-- [Section 8: Subs](./sections/sec-8.md)
-- [Section 9: Clause (viii) omitted by 23 of 1986, s](./sections/sec-9.md)
-- [Section 10: Clause (ix) omitted, s](./sections/sec-10.md)
-- [Section 11: Subs](./sections/sec-11.md)
-- [Section 12: Clause (xiv) omitted by 23 of 1986, s](./sections/sec-12.md)
-- [Section 1: Clause (xvi) omitted by 23 of 1986, s](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: The words, brackets and figures “or clause (vi)”omitted by Act 23 of 1986, s](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Sub](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Subs](./sections/sec-7.md)
-- [Section 8: Control of gift](./sections/sec-8.md)
+- [Section 6: Value of gifts, how determined](./sections/sec-6.md)
+- [Section 6A: Aggregation of gifts made during a certain period](./sections/sec-6a.md)
+- [Section 7A: Powers of Commissioner respecting specified areas, cases, persons, etc](./sections/sec-7a.md)
+- [Section 7B: Power to transfer cases](./sections/sec-7b.md)
+- [Section 8: Control of gift-tax authorities](./sections/sec-8.md)
+- [Section 8A: Commissioners of gift-tax Appeals](./sections/sec-8a.md)
 - [Section 9: Instructions to subordinate authorities](./sections/sec-9.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
+- [Section 9A: Directors of Inspection](./sections/sec-9a.md)
 - [Section 10: Jurisdiction of Assessing Officers and power to transfer cases](./sections/sec-10.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
+- [Section 11: Inspector of Gift-tax](./sections/sec-11.md)
+- [Section 11A: Commissioner competent to perform any function or functions](./sections/sec-11a.md)
+- [Section 11B: Control of gift-tax authorities](./sections/sec-11b.md)
+- [Section 12: Gift-tax authorities to follow orders, etc](./sections/sec-12.md)
+- [Section 12A: Power of 3[Chief Commissioner or Commissioner] and of 4[ 5[Joint Commissioner] to make enquiries under this Act](./sections/sec-12a.md)
 - [Section 13: Return of gifts](./sections/sec-13.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Sub](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Ins](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: The provisos added by Act 4 of 1988, s](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 4: Ins](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
+- [Section 14: Return after due date and amendment of return](./sections/sec-14.md)
+- [Section 14A: Return by whom to be signed](./sections/sec-14a.md)
+- [Section 14B: Self-assessment](./sections/sec-14b.md)
+- [Section 15: Assessment](./sections/sec-15.md)
 - [Section 16: Gift escaping assessment](./sections/sec-16.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 1: The words “not being less than thirty days” omitted by the Act 32 of 2003, s](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Added by Act 4 of 1988, s](./sections/sec-4.md)
-- [Section 5: Ins](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Subs](./sections/sec-7.md)
-- [Section 8: Subs](./sections/sec-8.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: The proviso ins](./sections/sec-3.md)
-- [Section 4: The proviso ins](./sections/sec-4.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Ins](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: The Explanation omitted by s](./sections/sec-4.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Ins](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 6: Clause (a) omitted by Act 3 of 1989, s](./sections/sec-6.md)
-- [Section 7: The words “without reasonable cause” omitted by Act 46 of 1986, s](./sections/sec-7.md)
-- [Section 8: Clause (i) omitted by Act 3 of 1989, s](./sections/sec-8.md)
-- [Section 9: Subs](./sections/sec-9.md)
-- [Section 10: Subs](./sections/sec-10.md)
-- [Section 11: Ins](./sections/sec-11.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Subs](./sections/sec-7.md)
-- [Section 8: Ins](./sections/sec-8.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Subs](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
+- [Section 16A: Time limit for completion of assessment and re-assessment](./sections/sec-16a.md)
+- [Section 16B: Interest for defaults in furnishing return of gifts](./sections/sec-16b.md)
+- [Section 17: Penalty for failure to furnish returns, to comply with notices and concealment of gifts, etc](./sections/sec-17.md)
+- [Section 17A: Penalty for failure to answer questions, sign statements, furnish information, allow inspections, etc](./sections/sec-17a.md)
+- [Section 18: Rebate on advance payments](./sections/sec-18.md)
+- [Section 18A: Credit for stamp duty paid on instrument of gift](./sections/sec-18a.md)
 - [Section 19: Tax of deceased person payable by legal representative](./sections/sec-19.md)
-- [Section 1: Subs](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Subs, by Act 14 of 1982, s](./sections/sec-3.md)
-- [Section 4: Chapter IV](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
+- [Section 19A: Assessment of persons leaving India](./sections/sec-19a.md)
 - [Section 20: Assessment after partition of a Hindu undivided family](./sections/sec-20.md)
-- [Section 1: Ins](./sections/sec-1.md)
-- [Section 2: Subs](./sections/sec-2.md)
-- [Section 3: Ins](./sections/sec-3.md)
-- [Section 4: Subs](./sections/sec-4.md)
-- [Section 5: Subs](./sections/sec-5.md)
-- [Section 6: Subs](./sections/sec-6.md)
-- [Section 7: Subs](./sections/sec-7.md)
 - [Section 21: Liability in case of discontinued firm or association of persons](./sections/sec-21.md)
+- [Section 21A: Assessment of donee when the donor cannot be found](./sections/sec-21a.md)
+- [Section 22: Appeal to the 2[ Deputy Commissioner (Appeals)] from orders of 1[Assessing Officer](./sections/sec-22.md)
+- [Section 22A: Application by the assessee in certain cases](./sections/sec-22a.md)
+- [Section 23: Appeal to the Appellate Tribunal](./sections/sec-23.md)
+- [Section 24: Powers of Commissioner to revise orders of subordinate authorities](./sections/sec-24.md)
+- [Section 25: Appeal to the Appellate Tribunal from orders of enhancement by 9[Chief Commissioner or Commissioner](./sections/sec-25.md)
+- [Section 26: Reference to High Court](./sections/sec-26.md)
+- [Section 27: Hearing by High Court](./sections/sec-27.md)
+- [Section 28: Appeal to Supreme Court](./sections/sec-28.md)
+- [Section 28A: Tax to be paid notwithstanding reference, etc](./sections/sec-28a.md)
+- [Section 28B: Definition of High Court](./sections/sec-28b.md)
+- [Section 29: Gift-tax by whom payable](./sections/sec-29.md)
+- [Section 30: Gift-tax to be charged on property gifted](./sections/sec-30.md)
+- [Section 32: Recovery of tax and penalties](./sections/sec-32.md)
+- [Section 33: Mode of recovery](./sections/sec-33.md)
+- [Section 33A: Refunds](./sections/sec-33a.md)
+- [Section 34: Rectification of mistakes](./sections/sec-34.md)
+- [Section 35: Prosecution](./sections/sec-35.md)
+- [Section 35A: Offences by companies](./sections/sec-35a.md)
+- [Section 35B: Offences by Hindu undivided families](./sections/sec-35b.md)
+- [Section 35D: Presumption as to culpable mental state](./sections/sec-35d.md)
+- [Section 35E: Proof of entries in records or documents](./sections/sec-35e.md)
+- [Section 36: Power regarding discovery, production of evidence, etc](./sections/sec-36.md)
+- [Section 37: Power to call for information](./sections/sec-37.md)
+- [Section 38: Effect of transfer of authorities on pending proceedings](./sections/sec-38.md)
+- [Section 39: Computation of period of limitation](./sections/sec-39.md)
+- [Section 40: Service of notice](./sections/sec-40.md)
+- [Section 41: Prohibition of disclosure of information](./sections/sec-41.md)
+- [Section 41A: Publication of information respecting assessees](./sections/sec-41a.md)
+- [Section 41B: Disclosure of information respecting assessees](./sections/sec-41b.md)
+- [Section 41C: Return of gifts, etc](./sections/sec-41c.md)
+- [Section 42: Bar of suits in civil court](./sections/sec-42.md)
+- [Section 43: Appearance before gift-tax authorities by authorised representatives](./sections/sec-43.md)
+- [Section 43A: Appearance by registered valuer in certain matters](./sections/sec-43a.md)
+- [Section 44: Agreement for avoidance or relief of double taxation with respect to gift-tax](./sections/sec-44.md)
+- [Section 44A: Rounding off of taxable gifts](./sections/sec-44a.md)
+- [Section 44B: Rounding off of tax, etc](./sections/sec-44b.md)
+- [Section 45: Act not to apply in certain cases](./sections/sec-45.md)
+- [Section 46: Power to make rules](./sections/sec-46.md)
+- [Section 46A: Power to make exemption, etc](./sections/sec-46a.md)
+- [Section 47: Power to remove difficulties](./sections/sec-47.md)

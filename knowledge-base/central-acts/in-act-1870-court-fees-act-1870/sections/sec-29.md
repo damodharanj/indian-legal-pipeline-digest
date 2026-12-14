@@ -7,7 +7,7 @@ chapter: CHAPTER V
 section_number: '29'
 title: Amended document
 temporal:
-  enacted_date: 1870-01-01
+  enacted_date: 1870-03-11
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -17,6 +17,6 @@ last_verified: 2026-11-28
 
 # Section 29: Amended document
 
-—Where any such document is amended in order merely to correct a
+Where  any  such  document  is  amended  in  order  merely  to  correct  a
 mistake and to make it conform to the original intention of the parties, it shall not be necessary to impose
 a fresh stamp.

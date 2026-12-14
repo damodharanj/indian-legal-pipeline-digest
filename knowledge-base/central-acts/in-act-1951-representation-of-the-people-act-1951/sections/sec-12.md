@@ -3,44 +3,27 @@ type: section
 id: in-act-1951-representation-of-the-people-act-1951-sec-12
 act_id: IN-ACT-1951-representation-of-the-people-act-1951
 act_title: The Representation of the People Act, 1951
-chapter: CHAPTER I.—Nomination of Candidates
+chapter: CHAPTER IV.—Disqualifications for voting
 section_number: '12'
-title: Subs
+title: Notification for biennial election to the Council of States
 temporal:
-  enacted_date: 1951-01-01
+  enacted_date: 1951-07-17
   status: in_force
 jurisdiction: IN
-normative_type: Prohibition
+normative_type: Obligation
 classification: {}
-cross_references:
-- Section 30
-- Section 16
 last_verified: 2026-11-28
 ---
 
-# Section 12: Subs
+# Section 12: Notification for biennial election to the Council of States
 
-by s. 19, ibid., for “refusal” (w.e.f. 28-8-1956).
-(4) The returning officer shall not reject any nomination paper on the ground of any 1*** defect
-which is not of a substantial character.
-(5) The returning officer shall hold the scrutiny on the date appointed in this behalf under
-clause (b) of section 30 and shall not allow any adjournment of the proceedings except when such
-proceedings are interrupted or obstructed by riot or open violence or by causes beyond his control:
-the candidate concerned may be allowed time to rebut it not later than the next day but one following the
-date fixed for scrutiny, and the returning officer shall record his decision on the date to which the
-proceedings have been adjourned.
-(6) The returning officer shall endorse on each nomination paper his decision accepting or rejecting
-the same and, if the nomination paper is rejected, shall record in writing a brief statement of his reasons
-for such rejection.
-3[(7) For the purposes of this section, a certified copy of an entry in the electoral roll for the time
-being in force of a constituency shall be conclusive evidence of the fact that the person referred to in that
-entry is an elector for that constituency, unless it is proved that he is subject to a disqualification
-mentioned in section 16 of the Representation of the People Act, 1950 (43 of 1950).
-(8) Immediately after all the nomination papers have been scrutinised and decisions accepting or
-rejecting the same have been recorded, the returning officer shall prepare a list of validly nominated
-candidates, that is to say, candidates whose nominations have been found valid, and affix it to his notice
-board.]
+For the purpose of filling the seats
+of members of the Council of States retiring on the expiration of their term of office the President shall,
+by  one  or  more  notifications  published  in  the  Gazette  of  India  on  such  date  or  dates  as  may  be
+recommended by the Election Commission, call upon the elected members of the Legislative Assembly or
+as  the  case may  be, the members of the electoral  college,  of each  State concerned  to  elect  members  in
+accordance with the provisions of this Act and of the rules and orders made thereunder:
 
 ## Provisos
-> Provided that in case 2[an objection is raised by the returning officer or is made by any other person]
+> Provided that no notification under this section shall be issued more than three months prior to the date on which the term of office of the retiring members is due to expire.
 

@@ -7,7 +7,7 @@ chapter: CHAPTER IV
 section_number: 33B
 title: Application of Chapter IVA
 temporal:
-  enacted_date: 1940-01-01
+  enacted_date: 1940-04-10
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,5 +17,5 @@ last_verified: 2026-11-28
 
 # Section 33B: Application of Chapter IVA
 
-—This Chapter shall apply only to 4[Ayurvedic, Siddha and
+This  Chapter  shall  apply  only  to  4[Ayurvedic,  Siddha  and
 Unani] drugs.

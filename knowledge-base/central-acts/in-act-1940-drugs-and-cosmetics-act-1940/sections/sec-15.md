@@ -7,7 +7,7 @@ chapter: CHAPTER IV
 section_number: '15'
 title: Jurisdiction
 temporal:
-  enacted_date: 1940-01-01
+  enacted_date: 1940-04-10
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -19,6 +19,7 @@ last_verified: 2026-11-28
 
 # Section 15: Jurisdiction
 
-—No Court inferior to that 2[of a Metropolitan Magistrate or of a Judicial Magistrate
+No Court inferior to that 2[of a Metropolitan Magistrate or of a Judicial Magistrate
 of the first class] shall try an offence punishable under section 13.
-MANUFACTURE, SALE AND DISTRIBUTION OF 3[DRUGS AND COSMETICS]
+MANUFACTURE, SALE AND DISTRIBUTION OF
+3[DRUGS AND COSMETICS]

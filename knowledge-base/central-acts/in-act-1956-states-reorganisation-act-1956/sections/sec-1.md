@@ -5,7 +5,7 @@ act_id: IN-ACT-1956-states-reorganisation-act-1956
 act_title: The States Reorganisation Act, 1956
 chapter: General Provisions
 section_number: '1'
-title: Subs
+title: The States Reorganisation (Amendment) Act,1956 (67 of 1956)
 temporal:
   enacted_date: 1956-01-01
   status: in_force
@@ -15,6 +15,6 @@ classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 1: Subs
+# Section 1: The States Reorganisation (Amendment) Act,1956 (67 of 1956)
 
-by the Adaptation of Laws (No. 1) Order, 1956, for “Part C States”.
+

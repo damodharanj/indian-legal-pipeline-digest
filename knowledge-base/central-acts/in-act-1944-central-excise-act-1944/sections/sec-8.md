@@ -3,45 +3,53 @@ type: section
 id: in-act-1944-central-excise-act-1944-sec-8
 act_id: IN-ACT-1944-central-excise-act-1944
 act_title: The Central Excise Act, 1944
-chapter: CHAPTER II
+chapter: CHAPTER I
 section_number: '8'
-title: Renumbered as sub
+title: References to the expressions “duty”, “duties,” “duty of excise” and “duties of excise” shall, save as otherwise expressly provided in this Act and unless the context otherwise requires, be construed to include a reference to the special duty of excise specified in the Second Schedule to the Central Excise Tariff Act, 1985
 temporal:
-  enacted_date: 1944-01-01
+  enacted_date: 1944-02-24
   status: in_force
 jurisdiction: IN
-normative_type: Prohibition
+normative_type: Obligation
 classification: {}
 cross_references:
-- Section 11
+- Section 3
 last_verified: 2026-11-28
 ---
 
-# Section 8: Renumbered as sub
+# Section 8: References to the expressions “duty”, “duties,” “duty of excise” and “duties of excise” shall, save as otherwise expressly provided in this Act and unless the context otherwise requires, be construed to include a reference to the special duty of excise specified in the Second Schedule to the Central Excise Tariff Act, 1985
 
-sec. (1) and sub-sec. (2) inserted by Act 29 of 1988, s. 10 (w.e.f. 1-7-1988).
-on such goods, but for the said practice, shall not be required to be paid in respect of the goods on which
-the duty of excise was not, or is not being, levied, or was, or is being, short-levied, in accordance with the
-said practice.]
-1[(2) Where any notification under sub-section (1) in respect of any goods has been issued, the whole
-of the duty of excise paid on such goods or, as the case may be, the duty of excise paid in excess of that
-payable on such goods, which would not have been paid if the said notification had been in force, shall be
-dealt with in accordance with the provisions of sub-section (2) of Section 11-B:
-an application in this behalf to the Assistant 2[Principal Commissioner of Central Excise or
-Commissioner of Central Excise] 3[or Deputy 2[Principal Commissioner of Central Excise or
-Commissioner of Central Excise]], in the form referred to in sub-section (1) of Section 11-B, before
-the expiry of six months from the date of issue of the said notification.]
-4[11D. Duties of excise collected from the buyer to be deposited with the Central Government.—
-(1) Notwithstanding anything to the contrary contained in any order or direction of the Appellate Tribunal
-or any Court or in any other provision of this Act or the rules made thereunder, 5[every person who is liable
-to pay duty under this Act or the rules made thereunder, and has collected any amount in excess of the duty
-assessed or determined and paid on any excisable goods under this Act or the rules made thereunder from
-the buyer of such goods] in any manner as representing duty of excise, shall forthwith pay the amount so
-collected to the credit of the Central Government.
-6[(1A) Every person, who has collected any amount in excess of the duty assessed or determined and
-paid on any excisable goods or has collected any amount as representing duty of excise on any excisable
-goods which are wholly ex
-
-## Provisos
-> Provided that the person claiming the refund of such duty or, as the case may be, excess duty, makes
-
+9. Ins. by Act 18 of 2008, s. 78, (w.e.f. 10-5-2008).
+10. The word “other than salt” omitted by Act 18 of 2017, s. 5(b).
+11. Ins. by Act 40 of 1991, s. 2 (w.e.f. 20-2-1991). Earlier cl. (ee), ins. by Act 25 of 1950, s. 11 and Sch. IV, omitted by Act 41 of
+1954, s. 2 and Sch (w.e.f. 8-10-1954).
+12. Subs. by Act 5 of 1986, s. 4, for Sub-clause (f) (w.e.f. 28-2-1986).
+IndiaCode
+(i) incidental or ancillary to the completion of a manufactured product;
+(ii) which is specified in relation to any goods in the Section or Chapter Notes of
+1[the Fourth
+Schedule] as amounting to
+2[manufacture ;or],
+3[(iii)  which,  in  relation  to  the  goods  specified  in  the  Third  Schedule,  involves  packing  or
+repacking of such goods in a unit container or labelling or re-labelling of containers including the
+declaration or alteration of retail sale price on it or adoption of any other treatment on the goods to
+render the product marketable to the consumer;]
+and the word “manufacture” shall be construed accordingly and shall include not only a person
+who employs hired labour in the production or manufacture of excisable goods, but also any person
+who engages in their production or manufacture on his own account;]
+4[(ff) “National Tax Tribunal” means the National Tax Tribunal established under Section 3 of the
+National Tax Tribunal Act, 2005 (49 of 2005);]
+(g) “prescribed” means prescribed by rules made under this Act;
+(h) “sale” and “purchase”, with their grammatical variations and cognate expressions, mean any
+transfer of the possession of goods by one person to another in the ordinary course of trade or business
+for cash or deferred payment or other valuable consideration;
+(i)
+5[* * *]
+(j)
+6[* * *]
+(jj)
+7[* * *]
+(k) “wholesale dealer” means a person who buys or sells excisable goods wholesale for the purpose
+of  trade  or  manufacture,  and  includes  a  broker  or  commission  agent,  who,  in  addition  to  making
+contracts for the sale or purchase of excisable goods for others, stocks such goods belonging to others
+as an agent for the purpose of sale.

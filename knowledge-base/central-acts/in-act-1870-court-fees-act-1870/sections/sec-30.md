@@ -7,7 +7,7 @@ chapter: CHAPTER VI
 section_number: '30'
 title: Cancellation of stamp
 temporal:
-  enacted_date: 1870-01-01
+  enacted_date: 1870-03-11
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,9 +19,9 @@ last_verified: 2026-11-28
 
 # Section 30: Cancellation of stamp
 
-—No document requiring a stamp under this Act shall be filed or acted
+No  document requiring a stamp under this Act shall be filed or acted
 upon in any proceeding in any Court or office until the stamp has been cancelled.
-Such officer as the Court or the head of the office may from time to time appoint shall, on
+Such  officer  as  the  Court  or  the  head  of  the  office  may  from  time  to  time  appoint  shall,  on
 receiving any such document, forthwith effect such cancellation by punching out the figure -head
 so as to leave the amount designated on the stamp untouched, and the part removed by punching
 shall be burnt or otherwise destroyed.
@@ -40,8 +40,5 @@ Insertion of new Chapter V-A in Act VII of 1870.---After Chapter V of the Court-
 30-A. The fees leviable under the Act, shall be increased in each case by an additional surcharge
 at the rate of ten per centum of the amount of the Court Fees."
 [Vide Bihar Act 20 of 1977, s. 2]
+IndiaCode
 MISCELLANEOUS
-31. [Repayment of fees paid on applications to Criminal Courts.] Rep. by the Code of Criminal
-Procedure (Amendment) Act, 1923 (18 of 1923), s. 163.
-32. [Amendment of Act 8 of 1859 and Act 9 of 1869.] Rep. by the Repealing and Amending Act, 1891
-(12 of 1891).

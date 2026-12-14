@@ -7,7 +7,7 @@ chapter: CHAPTER III
 section_number: '14'
 title: Confiscation
 temporal:
-  enacted_date: 1940-01-01
+  enacted_date: 1940-04-10
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -19,6 +19,6 @@ last_verified: 2026-11-28
 
 # Section 14: Confiscation
 
-—Where any offence punishable under section 13 has been committed, the
-consignment of the drugs 1[or cosmetics] in respect of which the offence has been committed shall be
+Where  any  offence  punishable  under  section  13  has  been  committed,  the
+consignment  of  the  drugs  1[or  cosmetics]  in  respect  of  which  the  offence  has  been  committed  shall  be
 liable to confiscation.

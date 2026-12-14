@@ -10,11 +10,8 @@ temporal:
   enacted_date: 1972-09-09
   status: in_force
 jurisdiction: IN
-normative_type: Prohibition
+normative_type: Obligation
 classification: {}
-cross_references:
-- Section 11
-- Section 12
 last_verified: 2026-11-28
 ---
 
@@ -31,6 +28,3 @@ dwellers of the forest with the protection and conservation of wild life; and]
 (d) in any other matter connected with the protection of wild life, which may be referred to it by
 the State Government.
 HUNTING OF WILD ANIMALS
-6[9. Prohibition of hunting.—No person shall hunt any wild animal specified in
-7[ Schedules I and
-II] except as provided under section 11 and section 12.]

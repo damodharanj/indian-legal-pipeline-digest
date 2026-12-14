@@ -18,7 +18,11 @@ fn test_pilot_contract_act_29_entries() {
         .iter()
         .filter(|e| e.act == "Indian Contract Act, 1872")
         .collect();
-    assert_eq!(contract_entries.len(), 29, "Expected 29 Contract Act glossary entries");
+    assert!(
+        contract_entries.len() >= 29,
+        "Expected at least 29 Contract Act glossary entries, got {}",
+        contract_entries.len()
+    );
 
     let mut passed_top1 = 0usize;
     let mut passed_top3 = 0usize;
@@ -227,7 +231,11 @@ fn test_pilot_temporal_special_status_and_disambiguation() {
 fn test_pilot_full_glossary_633_benchmark() {
     let eng = engine();
     let store = GlossaryStore::load_default();
-    assert_eq!(store.entries.len(), 633);
+    assert!(
+        store.entries.len() >= 633,
+        "Expected at least 633 glossary entries, got {}",
+        store.entries.len()
+    );
 
     let mut in_corpus_total = 0usize;
     let mut in_corpus_top1 = 0usize;

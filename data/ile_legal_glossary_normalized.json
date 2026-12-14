@@ -32313,11 +32313,35 @@
       "id": "G761",
       "term": "25 percent reservation in private schools",
       "aliases": [
-        "EWS quota school admission"
+        "EWS quota school admission",
+        "RTE 25% quota",
+        "RTE 25 percent quota",
+        "25% quota",
+        "25 percent quota"
       ],
       "guarded_aliases": [
         {
           "text": "EWS quota school admission",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "RTE 25% quota",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "RTE 25 percent quota",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "25% quota",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "25 percent quota",
           "require_word_boundary": false,
           "case_sensitive": false
         }

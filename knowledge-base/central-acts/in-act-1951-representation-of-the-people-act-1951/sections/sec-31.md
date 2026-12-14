@@ -7,7 +7,7 @@ chapter: CHAPTER I.—Nomination of Candidates
 section_number: '31'
 title: Public notice of election
 temporal:
-  enacted_date: 1951-01-01
+  enacted_date: 1951-07-17
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,7 +19,7 @@ last_verified: 2026-11-28
 
 # Section 31: Public notice of election
 
-—On the issue of a notification under section 30, the returning
-officer 4*** shall give public notice of the intended election in such form and manner as may be
-prescribed, inviting nominations of candidates for such election and specifying the place at which the
+On  the  issue  of  a  notification  under  section  30,  the  returning
+officer  4***  shall  give  public  notice  of  the  intended  election  in  such  form  and  manner  as  may  be
+prescribed,  inviting  nominations  of  candidates  for  such  election  and  specifying  the  place  at  which  the
 nomination papers are to be delivered.

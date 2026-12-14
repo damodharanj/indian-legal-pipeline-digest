@@ -3,58 +3,78 @@ type: section
 id: in-act-1870-court-fees-act-1870-sec-7
 act_id: IN-ACT-1870-court-fees-act-1870
 act_title: The Court-Fees Act, 1870
-chapter: General Provisions
+chapter: CHAPTER III
 section_number: '7'
-title: Subs
+title: Computation of fees payable in certain suits
 temporal:
-  enacted_date: 1870-01-01
+  enacted_date: 1870-03-11
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
-cross_references:
-- Section 19
 last_verified: 2026-11-28
 ---
 
-# Section 7: Subs
+# Section 7: Computation of fees payable in certain suits
 
-by Act 7 of 1889, s. 13, for “and certificate mentioned in the first schedule to this Act annexed, No. 12”.
-assessment of land or the ascertainment of rights thereto or interests therein, if presented previous to
-the final confirmation of such settlement.
-(x) Application relating to a supply for irrigation of water belonging to Government.
-(xi) Application for leave to extend cultivation, or to relinquish land, when presented to an officer
-of land-revenue by a person holding, under direct engagement with Government, land of which the
-revenue is settled, but not permanently.
-(xii) Application for service of notice of relinquishment of land or of enhancement of rent.
-(xiii) Written authority to an agent to distrain.
-(xiv) First application (other than a petition containing a criminal charge or information)
-for the summons of a witness or other person to attend either to give evidence or to produce a
-document or in respect of the production or filing of an exhibit not being an affidavit made for
-the immediate purpose of being produced in Court.
-(xv) Bail-bonds in criminal cases, recognizances to prosecute or give evidence, and recognizances
-for personal appearance or otherwise.
-(xvi) Petition, application, charge or information respecting any offence when presented,
-made or laid to or before a police-officer, or to or before the 1Heads of Villages or the 2Village
-Police in the territories respectively subject to the Governors in Council of Madras and
-Bombay.
-(xvii) Petition by a prisoner, or other person in duress or under restraint of any Court or its
-officers.
-(xviii) Complaint of a public servant [as defined in the Indian Penal Code (45 of 1860)], a
-municipal officer, or an officer or servant of a Railway Company.
-(xix) Application for permission to cut timber in Government forests, or otherwise relating to
-such forests.
-(xx) Application for the payment of money due by Government to the applicant.
-(xxi) Petition of appeal against the chaukidari assessment under 3Act No. 20 of 1856, or against
-any municipal tax.
-(xxii) Applications for compensation under any law for the time being in force relating to the
-4acquisition of property for public purposes.
-(xxiii) Petitions presented to the Special Commissioner appointed under 5Bengal Act No. 2 of
-1869 (to ascertain, regulate and record certain tenures in Chota Nagpur.).
-[6(xxiv) (Petitions under the Indian Christian Marriage Act, 1872 (15 of 1872), sections 45 and
-48.]
-STATE AMENDMENT
-Orissa
-In section 19 of the Court-Fees Act, 1870 (7 of 1870) (hereinafter referred to as the principal Act) in
-clause (viii) for the words” one thousand rupees” the words “two thousand rupees” shall be substituted.
-[Vide Orissa Act 11 of 1967, s. 3]
+The amount of fee payable under this Act in the
+suits next hereinafter mentioned shall be computed as follows:—
+for  money.—(i) In suits for money (including suits for damages or compensation, or arrears of
+maintenance, of annuities, or of other sums payable periodically)—according to the amount claimed:
+for  maintenance  and  annuities.—(ii)  In  suits  for  maintenance  and  annuities  or  other  sums
+payable periodically—according to the value of the subject-matter of the suit, and such value shall be
+deemed to be ten times the amount claimed to be payable for one year:
+for other movable property having a market-value.—(iii) In suits for movable property other
+than  money,  where  the  subject-matter  has  a  market-value—according  to  such  value  at  the  date  of
+presenting the plaint:
+(iv) In suits—
+for  movable  property  of  no  market-value.—(a)  for  movable  property  where  the  subject-
+matter has no market-value, as, for instance, in the case of documents relating to title,
+to  enforce  a  right  to  share  in joint  family  property.—(b) to enforce the right to share in
+any property on the ground that it is joint family property,
+for  a  declaratory  decree  and  consequential  relief.—(c)  to  obtain  a  declaratory  decree or
+order, where consequential relief is prayed,
+for an injunction.—(d) to obtain an injunction,
+for  easements.—(e)  for a right to some benefit (not herein otherwise provided for) to arise
+out of land, and
+for accounts.—(f) for accounts—
+according to the amount at which the relief sought is valued in the plaint or memorandum
+of appeal:
+IndiaCode
+In all such suits the plaintiff shall state the amount at which he values the relief
+sought 1***:
+for  possession  of  land,  houses  and  gardens.—(v)  In  suits  for  the  possession  of  land,  houses  and
+gardens—according to the value of the subject-matter; and such value shall be deemed to be—
+where the subject-matter is land, and—
+(a)  where  the  land  forms  an  entire  estate,  or  a  definite  share  of  an  estate,  paying  annual
+revenue to Government,
+or  forms  part  of  such  an  estate  and  is  recorded  in  the  Collector’s  register  as  separately
+assessed with such revenue,
+and such revenue is permanently settled—
+ten times the revenue so payable:
+(b)  where  the  land  forms  an  entire  estate,  or  a  definite  share  of  an  estate,  paying  annual
+revenue to Government, or forms part of such estate and is recorded as aforesaid;
+and such revenue is settled, but not permanently—
+five times the revenue so payable:
+(c) where the land pays no such revenue, or has been partially exempted from such payment, or is
+charged with any fixed payment in lieu of such revenue,
+and nett profits have arisen from the land during the year next before the date of presenting the plaint—
+fifteen times such nett profits:
+but  where  no  such  nett  profits  have  arisen  therefrom—  the  amount  at  which  the  Court  shall
+estimate the land with reference to the value of similar land in the neighbourhood:
+(d) where the land forms part of an estate paying revenue to Government, but is not a definite
+share of such estate and is not separately assessed as above-mentioned—the market-value of the land:
+Proviso as to Bombay Presidency.—Provided that, in the
+2territories subject to the Governor of
+Bombay in Council, the value of the land shall be deemed to be—
+(1) where the land is held on settlement for a period not exceeding thirty years and pays the
+full assessment to Government—a sum equal to five times the survey-assessment;
+(2)  where  the  land  is  held  on  a  permanent  settlement,  or  on  a  settlement  for  any  period
+exceeding thirty years, and pays the full assessment to Government—a sum equal to ten times the
+survey-assessment; and
+(3)  where  the  whole  or  any  part  of  the  annual  survey-assessment  is  remitted—a  sum
+computed  under  paragraph  (1)  or  paragraph  (2)  of  this  proviso,  as  the  case  may  be,  in
+addition to ten times the assessment, or the portion of assessment, so remitted.
+
+## Explanations
+- **Explanation.—The  word  “estate”,  as  used  in  this  paragraph,  means  any  land  subject  to  the payment  of  revenue,  for  which  the  proprietor  or  a  farmer  or  raiyat  shall  have  executed  a  separate engagement to Government, or which, in the absence of such engagement, shall have been separately assessed with revenue: 1. The words “and the provisions of the Code of Civil Procedure, section thirty-one, shall apply as if, for the word ‘claim’, the words ‘relief sought’, were substituted” omitted by Act 12 of 1891, s. 3 and the First Schedule.**

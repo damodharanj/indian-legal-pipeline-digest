@@ -7,7 +7,7 @@ chapter: CHAPTER VI
 section_number: '69'
 title: European Community 28th June, 2004
 temporal:
-  enacted_date: 1972-01-01
+  enacted_date: 1972-12-19
   status: in_force
 jurisdiction: IN
 normative_type: Procedural
@@ -17,4 +17,4 @@ last_verified: 2026-11-28
 
 # Section 69: European Community 28th June, 2004
 
-]
+IndiaCode

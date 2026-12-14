@@ -201,9 +201,13 @@ impl StatuteParser {
                     .split_whitespace()
                     .collect::<Vec<_>>()
                     .join(" ");
-                // Reject footnote lines (e.g. "7. Omitted by G.S.R...", "1. Subs.", "2. Ins.")
-                // and invalid/garbage titles (e.g. "(1)", single letters).
-                if Self::is_footnote_header(&next_title) || !Self::is_valid_section_title(&next_title) {
+                // Reject footnote lines (e.g. "7. Omitted by G.S.R...", "1. Subs.", "2. Ins."),
+                // invalid/garbage titles (e.g. "(1)", single letters), and implausible section numbers
+                // (e.g. years like 2023, 1883, or tariff codes like 8542).
+                if Self::is_footnote_header(&next_title)
+                    || !Self::is_valid_section_title(&next_title)
+                    || !Self::is_plausible_section_number(&next_num)
+                {
                     if current_sec_num.is_some() && !Self::is_noise_line(&candidate_line) {
                         current_body_lines.push(Self::clean_line_artifacts(&candidate_line));
                     }
@@ -485,7 +489,11 @@ impl StatuteParser {
             if let Some(caps) = re_relaxed.captures(trimmed) {
                 let num = caps.get(1).unwrap().as_str().to_string();
                 let title = caps.get(2).unwrap().as_str().trim().to_string();
-                if Self::is_footnote_header(&title) || !Self::is_valid_section_title(&title) || seen_sections.contains(&num) {
+                if Self::is_footnote_header(&title)
+                    || !Self::is_valid_section_title(&title)
+                    || !Self::is_plausible_section_number(&num)
+                    || seen_sections.contains(&num)
+                {
                     if current_sec_num.is_some() && !Self::is_noise_line(trimmed) {
                         body_lines.push(Self::clean_line_artifacts(trimmed));
                     }
@@ -522,6 +530,17 @@ impl StatuteParser {
         alpha_count >= 3
     }
 
+    /// Rejects implausible section numbers parsed from years (e.g. 1883, 2023), tariff codes (8542),
+    /// or OCR/footnote artifacts. Largest Indian central codes are BNSS (531), IPC (511), CrPC (484),
+    /// Companies Act (470), and Constitution (395).
+    fn is_plausible_section_number(sec_num: &str) -> bool {
+        let digits: String = sec_num.chars().take_while(|c| c.is_ascii_digit()).collect();
+        match digits.parse::<u32>() {
+            Ok(n) => (1..=600).contains(&n),
+            Err(_) => false,
+        }
+    }
+
     fn is_footnote_header(title: &str) -> bool {
         let lower = title.trim().to_lowercase();
         let exact_abbrevs = ["subs", "ins", "rep", "omitted", "added", "ibid"];
@@ -539,19 +558,49 @@ impl StatuteParser {
             "added by",
             "rep.",
             "repealed by",
+            "re-numbered",
+            "renumbered",
+            "amended by",
+            "the word ",
+            "the word\u{201c}",
             "the words",
+            "the letter ",
+            "the letters ",
+            "the figure ",
+            "the figures ",
+            "the brackets ",
+            "the proviso omitted",
+            "cl. (",
+            "sub-s.",
+            "see s.",
+            "see section",
+            "vide notification",
             "s.r.",
             "g.s.r.",
             "s.o.",
             "w.e.f.",
             "prior to",
             "for \"",
+            "for \u{201c}",
             "certain words",
             "section ",
             "clause (",
             "sub-section (",
         ];
-        prefixes.iter().any(|p| lower.starts_with(p))
+        if prefixes.iter().any(|p| lower.starts_with(p)) {
+            return true;
+        }
+        let body_markers = [
+            " omitted by ",
+            " subs. by ",
+            " ins. by ",
+            " rep. by ",
+            " substituted by ",
+            " inserted by ",
+            " repealed by ",
+            " (w.e.f.",
+        ];
+        body_markers.iter().any(|m| lower.contains(m))
     }
 
     fn clean_line_artifacts(line: &str) -> String {
@@ -1047,5 +1096,19 @@ Summary Judgment
                 nums
             );
         }
+    }
+
+    #[test]
+    fn test_generic_footnote_and_section_number_guards() {
+        assert!(!StatuteParser::is_valid_section_title("The word “and” omitted by 44 of 1991, s"));
+        assert!(!StatuteParser::is_valid_section_title("The figures and words substituted by Act 10 of 2001"));
+        assert!(!StatuteParser::is_valid_section_title("Prohibition of foo (w.e.f. 1-4-2023)"));
+        assert!(StatuteParser::is_valid_section_title("Prohibition of hunting"));
+        assert!(StatuteParser::is_plausible_section_number("9"));
+        assert!(StatuteParser::is_plausible_section_number("531"));
+        assert!(!StatuteParser::is_plausible_section_number("0"));
+        assert!(!StatuteParser::is_plausible_section_number("1161"));
+        assert!(!StatuteParser::is_plausible_section_number("2023"));
+        assert!(!StatuteParser::is_plausible_section_number("8542"));
     }
 }
