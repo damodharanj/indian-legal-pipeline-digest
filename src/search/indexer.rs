@@ -1541,6 +1541,40 @@ impl LegalSearchEngine {
                 }
             }
 
+            // Backfill successor_citation and repealed status on legacy-code hits
+            // (e.g. results originating from vector_engine.rs where successor_citation is None).
+            let act_lower = res.act_id.to_lowercase();
+            let legacy_prefix = if act_lower.contains("indian-penal-code") || act_lower == "in-act-1860-45" {
+                Some("IPC")
+            } else if act_lower.contains("code-of-criminal-procedure") || act_lower == "in-act-1974-02" {
+                Some("CrPC")
+            } else if act_lower.contains("indian-evidence-act") || act_lower == "in-act-1872-01" {
+                Some("Evidence Act")
+            } else {
+                None
+            };
+            if let Some(prefix) = legacy_prefix {
+                if res.status == "in_force" {
+                    res.status = "repealed".to_string();
+                }
+                if res.successor_citation.is_none() {
+                    let q = format!("{} {}", prefix, res.section_number);
+                    if let Some(m) = self.resolver.resolve(&q) {
+                        if let Some(first_succ) = m.successor_citations.first() {
+                            let sub = first_succ
+                                .subsection
+                                .as_ref()
+                                .map(|s| format!("({})", s))
+                                .unwrap_or_default();
+                            res.successor_citation = Some(format!(
+                                "{} {}{}",
+                                first_succ.act_name, first_succ.section_number, sub
+                            ));
+                        }
+                    }
+                }
+            }
+
             if res.retrieval_signals.is_none() {
                 res.retrieval_signals = Some(RetrievalSignals {
                     semantic_score: None,

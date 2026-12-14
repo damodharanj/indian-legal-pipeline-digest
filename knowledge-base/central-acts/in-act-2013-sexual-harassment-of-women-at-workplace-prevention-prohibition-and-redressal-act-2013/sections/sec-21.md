@@ -7,7 +7,8 @@ chapter: CHAPTER VIII
 section_number: '21'
 title: Committee to submit annual report
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,7 +18,7 @@ last_verified: 2026-11-28
 
 # Section 21: Committee to submit annual report
 
-— (1) The Internal Committee or the Local Committee, as
+(1) The Internal Committee or the Local Committee, as
 the case may be, shall in each calendar year prepare, in such form and at such time as may be prescribed,
 an annual report and submit the same to the employer and the District Officer.
 (2) The District Officer shall forward a brief report on the annual reports received under sub-section

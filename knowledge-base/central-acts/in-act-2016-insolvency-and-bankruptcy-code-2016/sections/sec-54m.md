@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: 54M
 title: Appeal against order under section 54L
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -20,6 +21,6 @@ last_verified: 2026-11-28
 
 # Section 54M: Appeal against order under section 54L
 
-—Any appeal against an order approving the
+Any  appeal  against  an  order  approving  the
 resolution plan under sub-section (1) of section 54L, shall be on the grounds laid down in sub-section (3)
 of section 61.

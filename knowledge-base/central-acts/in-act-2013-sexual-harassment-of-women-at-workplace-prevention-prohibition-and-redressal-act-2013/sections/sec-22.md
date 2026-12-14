@@ -7,7 +7,8 @@ chapter: CHAPTER VIII
 section_number: '22'
 title: Employer to include information in annual report
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,7 +18,7 @@ last_verified: 2026-11-28
 
 # Section 22: Employer to include information in annual report
 
-—The employer shall include in its report
+The employer shall include in its report
 the number of cases filed, if any, and their disposal under this Act in the annual report of his organisation
 or where no such report is required to be prepared, intimate such number of cases, if any,  to the District
 Officer.

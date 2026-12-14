@@ -3,28 +3,34 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-54
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART II
 section_number: '54'
-title: Attachment of immovable property
+title: Partition of estate or separation of share
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
+cross_references:
+- Section 54
 last_verified: 2026-11-28
 ---
 
-# Section 54: Attachment of immovable property
+# Section 54: Partition of estate or separation of share
 
-—(1) Where the property is immovable, the attachment
-shall be made by an order prohibiting the judgment-debtor from transferring or charging the property in
-any way, and all persons from taking any benefit from such transfer of charge.
-2[(1A) The order shall also require the judgment-debtor to attend Court on a specified date to take
-notice of the date to be fixed for settling the terms of the proclamation of sale.]
-(2) The order shall be proclaimed at some place on or adjacent to such property by beat of drum or other
-customary mode, and a copy of the order shall be affixed on a conspicuous part of the property and then
-upon, a conspicuous part of the Court-house, and also, where the property is land paying revenue to the
-Government, in the office of the Collector of the district in which the land is situate 2[and, where the property
-is land situate in a village, also in the office of the Gram Panchayat, if any, having jurisdiction over that
-village.]
+Where the decree is for the partition of an undivided estate assessed to the
+payment of revenue to the Government, or for the separate possession of a share of such an estate, the partition of the estate or the
+separation of the share shall be made by the Collector or any gazetted subordinate of the Collector  deputed by him in this behalf, in
+accordance with the law (if any) for the time being in force relating to the  partition, or the separate possession of shares, of such
+estates.
+STATE AMENDMENT
+Karnataka.—
+For Section 54, the following Section shall be substituted, namely.—
+“54. Partition of estate or separation of share.—Where the decree is for the partition of an undivided estate assessed to the
+payment of revenue to the Government, or for the separate possession of a share of such an estate, the partition of the estate or the
+separation of the share of such an estate shall be made by the Court in accordance with the law if any, for the time being in force
+relating to the partition or the separate possession of shares, and if necessary on the report of a revenue officer, not below the
+rank of Tahsildar or such other person as the Court may appoint as Commissioner in that behalf.”
+[Vide Karnataka Act 36 of 1998, sec. 2.]
+Arrest and detention

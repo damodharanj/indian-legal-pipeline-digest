@@ -3,38 +3,24 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-83
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART IV
 section_number: '83'
-title: Postponement of sale to enable judgment
+title: When aliens may sue
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Prohibition
 classification: {}
-cross_references:
-- Section 64
 last_verified: 2026-11-28
 ---
 
-# Section 83: Postponement of sale to enable judgment
+# Section 83: When aliens may sue
 
-debtor to raise amount of decree.—(1) Where an
-order for the sale of immovable property has been made, if the judgment-debtor can satisfy the Court that
-there is reason to believe that the amount of the decree may be raised by the mortgage or lease or private
-sale of such property, or some part thereof, or of any other immovable property of the judgment-debtor,
-the Court may, on his application, postpone the sale of the property comprised in the order for sale on
-such terms and for such period as it thinks proper, to enable him to raise the amount.
-(2) In such case the Court shall grant a certificate to the judgment-debtor authorizing him within a
-period to be mentioned therein, and notwithstanding anything contained in section 64, to make the
-proposed mortgage, lease or sale:
-judgment-debtor, but, save in so far as a decree-holder is entitled to set-off such money under the
-provisions of rule 72, into Court:
-Provided also that not mortgage, lease or sale under this rule shall become absolute until it has been
-confirmed by the Court.
-(3) Nothing in this rule shall be deemed to apply to a sale of property directed to be sole in execution
-of a decree for sale in enforcement of a mortgage of, or charge on, such property.
+Alien  enemies  residing  in  India  with  the  permission  of  the  Central
+Government,  and  alien  friends,  may  sue  in  any  Court  otherwise  competent  to  try  the  suit,  as  if  they  were
+citizens of India, but alien enemies residing in India without such permission, or residing in a foreign country,
+shall not sue in any such Court.
 
-## Provisos
-> Provided that all moneys payable under such mortgage, lease or sale shall be paid, not to the
-
+## Explanations
+- **Explanation.—Every person residing in a foreign country, the Government of which is at war with India and carrying on business in that country without a licence in that behalf granted by the Central Government, shall, for the purpose of this section, be deemed to be an alien enemy residing in a foreign country.**

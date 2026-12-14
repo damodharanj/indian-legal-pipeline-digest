@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '5'
 title: Notification of District Officer
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Permission
@@ -17,6 +18,6 @@ last_verified: 2026-11-28
 
 # Section 5: Notification of District Officer
 
-—The appropriate Government may notify a District Magistrate
-or Additional District Magistrate or the Collector or Deputy Collector as a District Officer for every
+The appropriate Government may notify a District Magistrate
+or  Additional  District  Magistrate  or  the  Collector  or  Deputy  Collector  as  a  District  Officer  for  every
 District to exercise powers or discharge functions under this Act.

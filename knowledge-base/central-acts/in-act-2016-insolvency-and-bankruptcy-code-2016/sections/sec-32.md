@@ -7,7 +7,8 @@ chapter: Chapter III-A, twelve months preceding the date of making of the applic
 section_number: '32'
 title: Appeal
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,5 +20,5 @@ last_verified: 2026-11-28
 
 # Section 32: Appeal
 
-—Any appeal from an order approving the resolution plan shall be in the manner and on
+Any appeal from an order approving the resolution plan shall be in the manner and on
 the grounds laid down in sub-section (3) of section 61.

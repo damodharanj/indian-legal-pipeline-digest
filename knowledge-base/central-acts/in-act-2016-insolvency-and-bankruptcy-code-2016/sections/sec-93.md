@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '93'
 title: Standard of conduct
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,6 +20,6 @@ last_verified: 2026-11-28
 
 # Section 93: Standard of conduct
 
-—The resolution professional shall perform his functions and duties in
+The  resolution  professional  shall  perform  his  functions  and  duties  in
 compliance with the code of conduct provided under section 208.
 INSOLVENCY RESOLUTION PROCESS

@@ -3,11 +3,11 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-78
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART IV
 section_number: '78'
-title: Irregularity not to vitiate sale, but any person injured may sue
+title: Commissions issued by foreign Courts
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -15,10 +15,13 @@ classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 78: Irregularity not to vitiate sale, but any person injured may sue
+# Section 78: Commissions issued by foreign Courts
 
-—No irregularity in publishing
-or conducting the sale of movable property shall vitiate the sale; but any person sustaining any injury by
-reason of such irregularity at the hand of any other person may institute a suit against him for compensation
-or (if such other person is the purchaser) for the recovery of the specific property and for compensation in
-default of such recovery.
+Subject to such conditions and limitations as may be
+prescribed the provisions as to the execution and return of commissions for the examination of witnesses
+shall apply to commissions issued by or at the instance of—
+(a) Courts situate in any part of India to which the provisions of this Code do not extend; or
+(b) Courts established or continued by the authority of the Central Government outside India; or
+(c) Courts of any State or country outside India.]
+SUITS IN PARTICULAR CASES
+SUITS BY OR AGAINST THE GOVERNMENT OR PUBLIC OFFICERS IN THEIR OFFICIAL CAPACITY

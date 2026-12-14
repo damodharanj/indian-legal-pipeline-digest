@@ -7,7 +7,8 @@ chapter: CHAPTER VIII
 section_number: '24'
 title: Appropriate Government to take measures to publicise the Act
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Permission
@@ -17,9 +18,9 @@ last_verified: 2026-11-28
 
 # Section 24: Appropriate Government to take measures to publicise the Act
 
-—The appropriate
+The  appropriate
 Government may, subject to the availability of financial and other resources, —
 (a) develop relevant information, education, communication and training materials, and organise
-awareness programmes, to advance the understanding of the public of the provisions of this Act
+awareness  programmes,  to  advance  the  understanding  of  the  public  of  the  provisions  of  this  Act
 providing for protection against sexual harassment of woman at workplace;
 (b) formulate orientation and training programmes for the members of the 1[Local Committee].

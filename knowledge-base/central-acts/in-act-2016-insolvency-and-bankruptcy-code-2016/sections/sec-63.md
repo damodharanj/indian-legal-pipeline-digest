@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '63'
 title: Civil court not to have jurisdiction
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,6 +18,7 @@ last_verified: 2026-11-28
 
 # Section 63: Civil court not to have jurisdiction
 
-—No civil court or authority shall have jurisdiction to
+No  Civil  court  or  authority  shall  have  jurisdiction  to
 entertain any suit or proceedings in respect of any matter on which National Company Law Tribunal or
-the National Company Law Appellate Tribunal has jurisdiction under this Code.
+the National Company Law Appellate Tribunal has jurisdiction under this Code. Civil court not to have
+jurisdiction.

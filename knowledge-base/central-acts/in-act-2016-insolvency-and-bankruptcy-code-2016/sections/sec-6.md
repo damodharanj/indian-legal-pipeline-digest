@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '6'
 title: Persons who may initiate corporate insolvency resolution process
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Permission
@@ -17,7 +18,7 @@ last_verified: 2026-11-28
 
 # Section 6: Persons who may initiate corporate insolvency resolution process
 
-—Where any corporate
+Where  any  corporate
 debtor commits a default, a financial creditor, an operational creditor or the corporate debtor itself may
-initiate corporate insolvency resolution process in respect of such corporate debtor in the manner as
+initiate  corporate  insolvency  resolution  process  in  respect  of  such  corporate  debtor  in  the  manner  as
 provided under this Chapter.

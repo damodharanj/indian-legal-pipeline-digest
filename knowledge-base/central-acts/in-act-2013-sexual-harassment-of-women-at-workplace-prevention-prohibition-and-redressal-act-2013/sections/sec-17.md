@@ -7,7 +7,8 @@ chapter: CHAPTER V
 section_number: '17'
 title: Penalty for publication or making known contents of complaint and inquiry proceedings
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,8 +20,7 @@ last_verified: 2026-11-28
 
 # Section 17: Penalty for publication or making known contents of complaint and inquiry proceedings
 
-—
-Where any person entrusted with the duty to handle or deal with the complaint, inquiry or any
-recommendations or action to be taken under the provisions of this Act, contravenes the provisions of
+Where any person entrusted with the duty to handle or deal with the complaint, inquiry or
+any recommendations or action to be taken under the provisions of this Act, contravenes the provisions of
 section 16, he shall be liable for penalty in accordance with the provisions of the service rules applicable
 to the said person or where no such service rules exist, in such manner as may be prescribed.

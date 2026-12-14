@@ -3,11 +3,11 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-99
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART VII
 section_number: '99'
-title: Dispossession by decree
+title: No decree to be reversed or modified for error or irregularity not affecting merits or jurisdiction
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -15,11 +15,9 @@ classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 99: Dispossession by decree
+# Section 99: No decree to be reversed or modified for error or irregularity not affecting merits or jurisdiction
 
-holder or purchaser.—(1) Where any person other than the
-judgment-debtor is dispossessed of immovable property by the holder of a decree for the possession of
-such property or, where such property has been sold in execution of a decree, by the purchaser thereof, he
-may make an application to the Court complaining of such dispossession.
-(2) Where any such application is made, the Court shall proceed to adjudicate upon the application in
-accordance with the provisions herein contained.
+No decree shall be reversed or substantially varied, nor shall any case be remanded, in appeal
+on account of any misjoinder 5[or non-joinder] of parties or causes of action or any error, defect or irregularity
+in any proceedings in the suit, not affecting the merits of the case or the jurisdiction of the Court:
+6[Provided that nothing in this section shall apply to non-joinder of a necessary party.]

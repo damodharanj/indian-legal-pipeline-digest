@@ -3,99 +3,34 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-2
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: CHAPTER V
+chapter: General Provisions
 section_number: '2'
-title: The objection
+title: Definitions
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Definition
 classification: {}
+cross_references:
+- Section 144
+- Section 47
+- Section 122
+- Section 125
 last_verified: 2026-11-28
 ---
 
-# Section 2: The objection
+# Section 2: Definitions
 
-and as it appears to us the only objection of substance—that can be urged against this
-proposal is that until the scheme of distribution has become familiar to those who have to administer the
-Act the change may cause some confusion and familiar numerical references to the present sections will
-no longer apply. We are sensible that some inconvenience must arise from this cause in the first instance,
-but this is but a small disadvantage in comparison with the advantages to be obtained by the change, and
-we cannot think that anyone will seriously contened that such a slight and temporary drawback should
-stand in the way of a reform which appears to us in other respects to be wholly beneficial.
-3. The adoption of this principle has necessarily involved a departure from the arrangement of the
-present Code, but in other respects we have advisedly adhered as closely as possible to the existing
-language, the meaning of which is now well understood by Courts and by practitioners. Speaking
-generally, it may be said that we have only departed from the phraseology of the Code where experience
-has suggested improvements or competent authority has called for some change. We have refrained from
-altering the wording merely because it might be capable of improvement: for in any change, even of a
-verbal character, there is a risk of opening a door to fresh litigation. In the amendments that we have
-introduced we have endeavoured to state general rules of procedure rather than to provide in detail for
-every possible contingency; for we hold it to be a sound view that excessive elaboration of details of
-procedure tends to cramp the actions of the Court and in consequence to encourage technicalities. For this
-reason we have made no attempt to embody in the Code a digest of the very numerous decisions on the
-existing sections we have made amendments to meet case law only on points on which there is conflict of
-authority. And in this connection we desire to point out that at the present time there is even less
-justification for the enactment of elaborate provisions in regard to procedure than at the time when the
-code of 1882 was passed. Since then the standard of legal efficiency in the mofussil has been materially
-raised, and the Principles of procedure are now so well understood that the Courts may be trusted to apply
-them intelligently in cases for which no provision may be made in terms.
-But although we have made the present Code the basis of our draft we have carefully examined the
-Bill settled by the Select Committee in 1903, and we desire to express our acknowledgements to that
-Committee for the store of information it contains, and for the materials collected in there Report.
-Apart from the rearrangement to which reference has been made we have not introduced many
-changes of a radical character into the Code.
-4. The general nature of some of the amendments we recommend may be conveniently illustrated by a
-brief examination of the extent to which the various stages of a suit will be affected by them.
-A. To begin with it is hoped that the multiplicity of suits will be further curtailed by the new provisions
-we have inserted to remove limitations which we regard as needless on the comprehensiveness of a suit,
-and by the wider powers of amendment vested in the courts under the Bill. An adequate check is provided
-by the power of a Court to interfere where embarrassment is likely to result.
-B. Increased facilities have been given for the service of process to which further reference is made in
-the Notes of Clauses. It is hoped that in the gradual introduction of service by post may be found a
-solution of one of the principal defects in our legal system.
-C. In our opinion it is most necessary that litigants in this country should come to trial with all issues
-clearly defined, and that cases should not be expanded or grounds shifted without reference to the true
-facts. For this purpose we think that the present system of pleadings in the mofussil, which is notoriously
-lax, should be improved, and we have incorporated in the rules an Order on pleadings, which it is hoped
-will lead to sounder and fairer methods of arriving at the real points in dispute. The forms have been
-revised and we hope that they will be brought into more general use in the mofussil.
-We have not been able within the time at our disposal to make these forms, or the other forms in the
-Appendix to Schedule I complete: but this is a matter of detail which can be further considered before the
-Bill is passed into law.
-D. It is not possible to secure expedition in the disposal of suits, unless the questions of fact on which
-there is a real contest are narrowed down as far as possible. As a step towards this, we have incorporated
-in the rules an Order in which provision is made for the admission not only of documents, but also of
-facts. It must be left to litigants and their advisers to make adequate use of this Order: but it is hoped that
-the Courts will encourage the use of it, since it certainly affords a means whereby the two principal evils
-of litigation, delay and expense, can be materially diminished.
-E. We attach much importance to a proper use being made by Courts in the mofussil of the procedure
-prescribed for the first hearing. The Code as it stands makes provision for the examination of parties by
-the Court, and we have altered the language so as to compel the production of documents at the first
-hearing. In our opinion this will act as a substantial check on the fabrication of documentary evidence.
-F. The provisions relating to the hearing of suits do not call for material alteration, but we have
-thought it well to provide expressly for the cases where a party dies between conclusion of the hearing
-and delivery of judgement. It would obviously be wrong that such an accident should in any way interfere
-with the disposal of the case, and we have therefore inserted a provision to enable judgment to be
-pronounced notwithstanding the death.
-G. A change of importance has been made in regard to decrees. In the first place, we have inserted an
-express provision recognizing the distinction between preliminary and final decrees. We hope in this way
-to afford facilities for checking the delay that now results from the objectionable practice of leaving for
-determination in execution questions which should be decided by decree. This change should ensure the
-more expeditious disposal of a class of suits which at present are conspicuous for the delay to which they
-give rise. Another amendment of importance which we have introduced is in regard to mortgage suits.
-These are very numerous and involve complicated questions of law. Hitherto some confusion has been
-occasioned by the co-existence of the provisions of the Transfer of Property Act and of the Code in regard
-to execution in mortgage-suits. We think that the provisions regulating this matter should be dealt with in
-their entirety in the Code and we have therefore introduced rules in Order XXXIV to give effect to our
-view. We propose that the sections of the Transfer of Property Act affected by this change should be
-repealed. We desire to call the attention of those Provinces to which that Act does not apply to the effect
-of these changes.
-In our opinion it is expedient to give greater assistance to the Courts in the framing of decrees. The
-importance of this branch of procedure cannot be overrated; it is surrounded by difficulties which are a
-fruitful source of error and consequently of litigation. We have amplified the provisions of the Code to
-meet this defect, and have introduced some forms which can be adapted to meet the requirements of
-individual cases. We think that further forms might be added with advantage before the Bill becomes law.
-H. Amongst other matters we have removed limitations which at present exist on the power of
-appointing Receivers, and have conferred a power to appoint Receivers on Subordinate Courts.
+In this Act, unless there is anything repugnant in the subject or context,—
+(1) “Code” includes rules;
+(2)  “decree”  means  the  formal  expression  of  an  adjudication  which,  so  far  as  regards  the  Court
+expressing it, conclusively determines the rights of the parties with regard to all or any of the matters in
+controversy in the suit and may be either preliminary or final. It shall be deemed to include the rejection
+of a plaint and the determination of any question within
+3*** section 144, but shall not include—
+(a) any adjudication from which an appeal lies as an appeal from an order, or
+(b) any order of dismissal for default.
+
+## Explanations
+- **Explanation.—A decree is preliminary when further proceedings have to be taken before the suit can  be  completely  disposed  of.  It  is  final  when  such  adjudication  completely  disposes  of  the  suit. It may be partly preliminary and partly final; (3)  “decree-holder”  means  any  person  in  whose  favour  a  decree  has  been  passed  or  an  order capable of execution has been made; (4)  “district”  means  the  local  limits  of  the  jurisdiction  of  a  principal  Civil  Court  of  original jurisdiction  (hereinafter  called  a  “District  Court”),  and  includes  the  local  limits  of  the  ordinary original civil jurisdiction of a High Court; 4[(5) “foreign Court” means a Court situate outside India and not established or continued by the authority of the Central Government;] (6) “foreign judgment” means the judgment of a foreign Court; (7) “Government Pleader” includes any officer appointed by the State Government to perform all or  any  of  the  functions  expressly  imposed  by  this  Code  on  the  Government  Pleader  and  also  any pleader acting under the directions of the Government Pleader; 5[(7A)  “High  Court”  in relation  to the  Andaman and Nicobar  Islands, means the  High  Court in Calcutta; (7B) “India”, except in sections 1, 29, 43, 44, 6[44A,] 78, 79, 82, 83 and 87A, means the territory of India excluding the State of Jammu and Kashmir;] (8) “Judge” means the presiding officer of a Civil Court; 1. Subs. by Act 104 of 1976, s. 2, for sub -section (3) (w.e.f. 1-2-1977). 2. Clause (a) omitted by Act 34 of 2019, s. 95 and the Fifth Sch. (w.e.f. 31-10- 2019). 3. The words and figures “section 47 or” omitted by Act 104 of 1976, s. 3. (w.e.f. 1-2-1977). 4. Subs. by Act 2 of 1951, s. 4, for clause (5) (w.e.f. 1-4-1951). 5. Ins. by s. 4, ibid. (w.e.f. 1-4-1951). 6. Ins. by Act 42 of 1953, s. 4 and the Third Sch.  (w.e.f. 23-12-1953). IndiaCode (9) “judgment” means the statement given by the Judge of the grounds of a decree or order; (10)  “judgment-debtor”  means  any  person  against  whom  a  decree  has  been  passed  or  an  order capable of execution has been made; (11) “legal representative” means a person who in law represents the estate of a deceased person, and includes any person who intermeddles with the estate of the deceased and where a party sues or is sued in a representative character the person on whom the estate devolves on the death of the party so suing or sued; (12) “mesne profits” of property means those profits which the person in wrongful possession of such  property  actually  received  or  might  with  ordinary  diligence  have  received  therefrom,  together with interest on such profits, but shall not include profits due to improvements made by the person in wrongful possession; (13) “movable property” includes growing crops; (14) “order” means the formal expression of any decision of a Civil Court which is not a decree; (15) “pleader” means any person entitled to appear and plead for another in Court, and includes an advocate, a vakil and an attorney of a High Court; (16) “prescribed” means prescribed by rules; (17) “public officer” means a person falling under any of the following descriptions, namely:— (a) every Judge; (b) every member of 1[an All-India Service]; (c) every commissioned or gazetted officer in the military 2[naval or air] forces of 3[the Union] 4*** while serving under the Government; (d) every officer of a court of Justice whose duty it is, as such officer, to investigate or report on any  matter  of  law  or  fact,  or  to  make,  authenticate  or  keep  any  document,  or  to  take  charge  or dispose  of  any  property,  or  to  execute  any  judicial  process,  or  to  administer  any  oath,  or  to interpret, or to preserve order, in the Court, and every person especially authorised by a court of Justice to perform any of such duties; (e) every person who holds any office by virtue of which he is empowered to place or keep any person in confinement; (f) every officer of the Government whose duty it is, as such officer, to prevent offences, to give information  of  offences,  to  bring  offenders  to  justice,  or  to  protect  the  public  health,  safety  or convenience; (g) every officer whose duty it is, as such officer, to take, receive, keep or expend any property on  behalf  of  the  Government,  or  to  make  any  survey,  assessment  or  contract  on  behalf  of  the Government,  or  to  execute  any  revenue  process,  or  to  investigate,  or  to  report  on,  any  matter affecting the pecuniary interests of the Government, or to make, authenticate or keep any document relating to the pecuniary interests of the Government, or to prevent the infraction of any law for the protection of the pecuniary interests of the Government; and (h) every officer in the service or pay of the Government, or remunerated by fees or commission for the performance of any public duty; (18) “rules” means rules and forms contained in the First Schedule or made under section 122 or section 125; (19)  “share  in  a  corporation”  shall  be  deemed  to  include  stock,  debenture  stock,  debentures  or bonds; and (20) “signed”, save in the case of a judgment or decree, includes stamped. 1. Subs. by Act 104 of 1976, s. 3, for “the Indian Civil Service” (w.e.f. 1-2-1977). 2. Subs. by Act 35 of 1934, s. 2 and the Sch., for “or naval”. 3. Subs. by the A.O. 1950, for “his Majesty”. 4. The words “including His Majesty’s Indian Marine Service” omitted by Act 35 of 1934, s. 2 and the Sch. IndiaCode 1*       *      *      *      ***

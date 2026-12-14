@@ -3,11 +3,11 @@ type: section
 id: in-act-2003-electricity-act-2003-sec-12
 act_id: IN-ACT-2003-electricity-act-2003
 act_title: The Electricity Act, 2003
-chapter: General Provisions
+chapter: PART IV
 section_number: '12'
 title: Authorised persons to transmit, supply, etc
 temporal:
-  enacted_date: 2003-01-01
+  enacted_date: 2003-05-26
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition

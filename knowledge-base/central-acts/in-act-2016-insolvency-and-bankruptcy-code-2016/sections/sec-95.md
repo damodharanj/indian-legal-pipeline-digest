@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '95'
 title: Application by creditor to initiate insolvency resolution process
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,20 +18,20 @@ last_verified: 2026-11-28
 
 # Section 95: Application by creditor to initiate insolvency resolution process
 
-—(1) A creditor may apply
+(1)  A  creditor may  apply
 either by himself, or jointly with other creditors, or through a resolution professional to the Adjudicating
 Authority for initiating an insolvency resolution process under this section by submitting an application.
-(2) A creditor may apply under sub-section (1) in relation to any partnership debt owed to him for
+(2)  A  creditor may  apply under  sub-section  (1) in relation  to  any  partnership  debt owed to  him for
 initiating an insolvency resolution process against—
 (a) any one or more partners of the firm; or
 (b) the firm.
 (3) Where an application has been made against one partner in a firm, any other application against
-another partner in the same firm shall be presented in or transferred to the Adjudicating Authority in
+another  partner  in  the  same  firm  shall  be  presented  in  or  transferred  to  the  Adjudicating  Authority  in
 which the first mentioned application is pending for adjudication and such Adjudicating Authority may
 give such directions for consolidating the proceedings under the applications as it thinks just.
-(4) An application under sub-section (1) shall be accompanied with details and documents relating
+(4)  An  application  under  sub-section  (1)  shall  be  accompanied  with  details  and  documents  relating
 to—
-(a) the debts owed by the debtor to the creditor or creditors submitting the application for
+(a)  the  debts  owed  by  the  debtor  to  the  creditor  or  creditors  submitting  the  application  for
 insolvency resolution process as on the date of application;
 (b) the failure by the debtor to pay the debt within a period of fourteen days of the service of the
 notice of demand; and

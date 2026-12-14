@@ -481,7 +481,7 @@ mod tests {
         if store.entries.is_empty() {
             return;
         }
-        assert_eq!(store.entries.len(), 633);
+        assert_eq!(store.entries.len(), 790);
 
         // Multi-target alias collisions preserved
         let duress = store.alias_index.get("duress").expect("duress in alias_index");

@@ -12,6 +12,12 @@ temporal:
 jurisdiction: IN
 normative_type: Procedural
 classification: {}
+colloquial_queries:
+- applicability of Chapter II CIRP rules to fast track insolvency
+- offences and penalties in fast track CIRP
+- procedure for conducting fast track corporate insolvency
+- section 58 applicability to fast track resolution
+summary: Extends the CIRP process of Chapter II and the applicable offences and penalties provisions to fast track corporate insolvency resolution processes.
 last_verified: 2026-11-28
 ---
 

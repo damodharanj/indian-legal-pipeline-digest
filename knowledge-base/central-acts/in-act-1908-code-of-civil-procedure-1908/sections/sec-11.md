@@ -3,35 +3,36 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-11
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: CHAPTER V
+chapter: PART I
 section_number: '11'
-title: Appeals
+title: Res judicata
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
-cross_references:
-- Section 588
 last_verified: 2026-11-28
 ---
 
-# Section 11: Appeals
+# Section 11: Res judicata
 
-—As regards appeals from original decree we have departed but slightly from the existing
-Code. We have thought it advisable to give legislative sanction to the view that no appeal shall lie from a
-consent decree, or as to costs except by leave of the Court: but the most important change is that
-incorporated in clause 97 which renders it obligatory upon a party, who considers himself aggrieved by a
-preliminary decree, to appeal from that decree, at the risk of being precluded from disputing its
-correctness on an appeal from the final decree. We feel strongly that this is a most useful provision, as
-tending to that which is so desirable, viz., finality in litigation.
-As regards appeals from appellate decrees the only substantial departure from the existing Code is the
-insertion of clause 103. Experience has shown the desirability of this clause, the effect of which will be to
-avoid remands, with their consequent delay and expense.
-As regards appeals from orders a comparison of clause 104 of the Bill with section 588 of the existing
-Code would support a prima facie inference that the right of appeal from Orders had been materially
-curtailed. But this inference is dispelled on looking at sub-clause (h) of clause 104 which allows an appeal
-from any Order made under Rules from which an appeal is expressly allowed by Rules. We have gone
-carefully into the question of the cases in which an appeal should be allowed from these Orders and our
-conclusion is expressed in the Rules themselves.
+No Court shall try any suit or issue in which the matter directly and substantially
+in issue has been directly and substantially in issue in a former suit between the same parties, or between
+parties under whom they or any of them claim, litigating under the same title, in a Court competent to try
+such subsequent suit or the suit in which such issue has been subsequently raised, and has been heard and
+finally decided by such Court.
+1. Subs. by Act 2 of 1951, s. 3, for “the States” (w.e.f. 1-4-1951).
+2. Subs. by the A.O. 1937, for “the G.G. in C”.
+3. The words “or the Crown Representative” omitted by the A.O. 1948.
+4. Subs. by the A.O. 1950, for “His Majesty in Council”.
+IndiaCode
+
+## Explanations
+- **Explanation I.—The expression “former suit” shall denote a suit which has been decided prior to a suit in question whether or not it was instituted prior thereto.**
+- **Explanation  II.—For  the  purposes  of  this  section,  the  competence  of  a  Court  shall  be  determined irrespective of any provisions as to a right of appeal from the decision of such Court.**
+- **Explanation III.—The matter above referred to must in the former suit have been alleged by one party and either denied or admitted, expressly or impliedly, by the other.**
+- **Explanation IV.—Any matter which might and ought to have been made ground of defence or attack in such former suit shall be deemed to have been a matter directly and substantially in issue in such suit.**
+- **Explanation V.—Any relief claimed in the plaint, which is not expressly granted by the decree, shall for the purposes of this section, be deemed to have been refused.**
+- **Explanation  VI.—Where  persons  litigate  bona  fide  in  respect  of  a  public  right  or  of  a  private  right claimed in common for themselves and others, all persons interested in such right shall, for the purposes of this section, be deemed to claim under the persons so litigating. 1[Explanation VII.—The provisions of this section shall apply to a proceeding for the execution of a decree and references in this section to any suit, issue or former suit shall be construed as references, respectively, to a proceeding for the execution of the decree, question arising in such proceeding and a former proceeding for the execution of that decree.**
+- **Explanation VIII.—An issue heard and finally decided by a Court of limited jurisdiction, competent to decide such issue, shall operate as res judicata in a subsequent suit, notwithstanding that such Court of limited jurisdiction was not competent to try such subsequent suit or the suit in which such issue has been subsequently raised.]**

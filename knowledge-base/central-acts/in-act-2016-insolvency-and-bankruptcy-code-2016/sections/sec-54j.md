@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: 54J
 title: Vesting management of corporate debtor with resolution professional
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -23,9 +24,9 @@ last_verified: 2026-11-28
 
 # Section 54J: Vesting management of corporate debtor with resolution professional
 
-—(1) Where the
-committee of creditors, at any time during the pre-packaged insolvency resolution process period, by a
-vote of not less than sixty-six per cent. of the voting shares, resolves to vest the management of the
+(1)  Where  the
+committee  of  creditors,  at any  time  during the  pre-packaged  insolvency  resolution  process  period,  by  a
+vote  of  not  less  than  sixty-six  per  cent.  of  the  voting  shares,  resolves  to  vest  the  management  of  the
 corporate debtor with the resolution professional, the resolution professional shall make an application for
 this purpose to the Adjudicating Authority, in such form and manner as may be specified.
 (2) On an application made under sub-section (1), if the Adjudicating Authority is of the opinion that
@@ -41,5 +42,5 @@ it shall pass an order vesting the management of the corporate debtor with the r
 (e) sub-section (1) of section 25;
 (f) clauses (a) to (c) and clause (k) of sub-section (2) of section 25; and
 (g) section 28,
-shall, mutatis mutandis apply, to the proceedings under this Chapter, from the date of the order under
+shall,  mutatis  mutandis  apply,  to  the  proceedings  under  this  Chapter,  from  the  date  of  the  order  under
 sub-section (2), until the pre-packaged insolvency resolution process period comes to an end.

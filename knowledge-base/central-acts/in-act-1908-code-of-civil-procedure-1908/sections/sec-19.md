@@ -3,22 +3,25 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-19
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART I
 section_number: '19'
-title: Re
+title: Suits for compensation for wrongs to person or movables
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Permission
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 19: Re
+# Section 19: Suits for compensation for wrongs to person or movables
 
-admission of appeal dismissed for default. —Where an appeal is dismissed under rule 11,
-sub-rule (2) or rule 17 2[***] the appellant may apply to the Appellate Court for the re-admission of the
-appeal; and, where it is proved that he was prevented by any sufficient cause from appearing when the
-appeal was, called on for hearing or from depositing the sum so required, the Court shall re-admit the
-appeal on such terms as to costs or otherwise as it thinks fit.
+Where a suit is for compensation for
+wrong  done  to  the  person  or  to  movable  property,  if  the  wrong  was  done  within  the  local  limits  of  the
+jurisdiction of one Court and the defendant resides, or carries on business, or personally works for gain, within
+the local limits of the jurisdiction of another Court, the suit may be instituted at the option of the plaintiff in
+either of the said Courts.  Illustrations
+(a) A, residing in Delhi, beats B in Calcutta. B may sue A either in Calcutta or in Delhi.
+(b) A, residing in Delhi, publishes in Calcutta statements defamatory of B. B may sue A either in Calcutta or in
+Delhi.

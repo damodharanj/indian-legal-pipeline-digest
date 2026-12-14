@@ -7,7 +7,8 @@ chapter: CHAPTER VI
 section_number: '62'
 title: Appeal to Supreme Court
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Permission
@@ -17,9 +18,9 @@ last_verified: 2026-11-28
 
 # Section 62: Appeal to Supreme Court
 
-—(1) Any person aggrieved by an order of the National Company
+(1)  Any  person  aggrieved  by  an  order  of  the  National  Company
 Law Appellate Tribunal may file an appeal to the Supreme Court on a question of law arising out of such
 order under this Code within forty-five days from the date of receipt of such order.
-(2) The Supreme Court may, if it is satisfied that a person was prevented by sufficient cause from
+(2)  The  Supreme  Court  may,  if it  is  satisfied  that  a person  was  prevented  by  sufficient cause  from
 filing an appeal within forty-five days, allow the appeal to be filed within a further period not exceeding
 fifteen days.

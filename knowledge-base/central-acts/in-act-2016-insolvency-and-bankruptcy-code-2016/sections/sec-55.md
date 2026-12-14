@@ -12,6 +12,14 @@ temporal:
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
+doctrinal_names:
+- fast track insolvency resolution
+colloquial_queries:
+- what is fast track corporate insolvency resolution process
+- corporate debtors eligible for fast track CIRP
+- small companies and startups eligibility for fast track insolvency
+- notified assets and income threshold for fast track CIRP
+summary: Provides for fast track corporate insolvency resolution process applicable to corporate debtors meeting Central Government notifications regarding asset and income thresholds, creditor classes, debt amounts, or corporate categories.
 last_verified: 2026-11-28
 ---
 

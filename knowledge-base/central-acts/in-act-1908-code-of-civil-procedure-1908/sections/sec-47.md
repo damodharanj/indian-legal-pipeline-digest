@@ -3,48 +3,31 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-47
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART II
 section_number: '47'
-title: Attachment of share in movables
+title: Questions to be determined by the Court executing decree
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
 classification: {}
 cross_references:
-- Section 617
-- Section 60
+- Section 47
 last_verified: 2026-11-28
 ---
 
-# Section 47: Attachment of share in movables
+# Section 47: Questions to be determined by the Court executing decree
 
-—Where the property to be attached consists of the share or
-interest of the judgment-debtor in movable property belonging to him and another as co-owners, the
-attachment shall be made by a notice to the judgment-debtor prohibiting him from transferring the share
-or interest or charging it in any way.
-48. Attachment of salary or allowances of servant of the Government or railway company or
-local authority.—(1) Where the property to be attached is the salary or allowances of a 1[servant of the
-Government] or of a servant of a railway company or local authority 2[or of a servant of a corporation
-engaged in any trade or industry which is established by a Central, Provincial or State Act, or a
-Government company as defined in section 617 of the Companies Act, 1956 (1 of 1956)] the Court,
-whether the judgment-debtor or the disbursing officer is or is not within the local limits of the Court’s
-jurisdiction, may order that the amount shall, subject to the provisions of section 60, be withheld from
-such salary or allowances either in one payment or by monthly instalments as the Court may direct; and
-upon notice of the order to such officer as 3[the appropriate Government may by notification in the
-Official Gazette] appoint 4[in this behalf,—
-(a) where such salary or allowances are to be disbursed within the local limits to which this Code
-for the time being extends, the officer or other person whose duty it is to disburse the same shall
-withhold and remit to the Court the amount due under the order, or the monthly instalments, as the
-case may be;
-(b) where such salary or allowances are to be disbursed beyond the said limits, the officer or other
-person within those limits whose duty it is to instruct the disbursing authority regarding the amount of
-the salary or allowances to be disbursed shall remit to the Court the amount due under the order, or the
-monthly instalments, as the case may be, and shall direct the disbursing authority to reduce the
-aggregate of the amounts from time to time to be disbursed by the aggregate of the amounts from time
-to time remitted to the Court.]
-(2) Where the attachable proportion of such salary or allowances is already being withheld and
-remitted to a Court in pursuance of a previous and unsatisfied order of attachment, the officer appointed
-by 5[the appropriate Government] in this behalf shall forthwith return the subsequent order to the Court
-issuing it with a full statement of all the particulars of the existing attachment.
+(1) All questions arising between
+the  parties  to  the  suit  in  which  the  decree  was  passed,  or  their  representatives,  and  relating  to  the
+execution, discharge or satisfaction of the decree, shall be determined by the Court executing the decree
+and not by a separate suit.
+4*          *      *      *      *
+(3)  Where  a  question  arises  as  to  whether  any  person  is  or  is  not  the  representative  of  a  party,  such
+question shall, for the purposes of this section, be determined by the Court.
+5[Explanation  I.—For  the  purposes  of  this  section,  a  plaintiff  whose  suit  has  been  dismissed  and  a
+defendant against whom a suit has been dismissed are parties to the suit.
+
+## Explanations
+- **Explanation  II.—(a) For  the  purposes  of  this section,  a purchaser  of  property at  a sale in execution of a decree shall be deemed to be a party to the suit in which the decree is passed; and (b)  all  questions  relating  to  the  delivery  of  possession  of  such  property  to  such  purchaser  or  his representative shall be deemed to be questions relating to the execution, discharge or satisfaction of the decree within the meaning of this section.] STATE AMENDMENT Uttar Pradesh Amendment  of  section  47.—  In  section  47  of  the  principal  Act,  Explanation  II inserted by the U. P. Civil Laws (Reforms and Amendment) Act, 1954, shall be omitted. [Vide Uttar Pradesh Act 57 of 1976, s. 3] Limit of time for execution**

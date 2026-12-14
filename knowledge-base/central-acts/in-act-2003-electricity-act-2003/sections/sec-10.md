@@ -3,11 +3,11 @@ type: section
 id: in-act-2003-electricity-act-2003-sec-10
 act_id: IN-ACT-2003-electricity-act-2003
 act_title: The Electricity Act, 2003
-chapter: General Provisions
+chapter: PART III
 section_number: '10'
 title: Duties of generating companies
 temporal:
-  enacted_date: 2003-01-01
+  enacted_date: 2003-05-26
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,7 +19,7 @@ last_verified: 2026-11-28
 
 # Section 10: Duties of generating companies
 
-—(1) Subject to the provisions of this Act, the duties of a
+(1)  Subject  to  the  provisions  of  this  Act,  the  duties  of  a
 generating company shall be to establish, operate and maintain generating stations, tie-lines, sub-stations
 and dedicated transmission lines connected therewith in accordance with the provisions of this Act or the
 rules or regulations made thereunder.

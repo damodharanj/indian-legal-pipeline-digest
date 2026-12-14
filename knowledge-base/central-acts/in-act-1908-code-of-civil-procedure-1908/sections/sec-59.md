@@ -3,32 +3,29 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-59
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART II
 section_number: '59'
-title: Stay of sale
+title: Release on ground of illness
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
 classification: {}
+cross_references:
+- Section 58
 last_verified: 2026-11-28
 ---
 
-# Section 59: Stay of sale
+# Section 59: Release on ground of illness
 
-—Where before the claim was preferred or the objection was made, the property
-attached had already been advertised for sale, the Court may—
-(a) if the property is movable, make an order postponing the sale pending the adjudication of the
-claim or objection, or
-(b) if the property is immovable, make an order that, pending the adjudication of the claim or
-objection, the property shall not be sold, or that pending such adjudication, the property may be sold
-but the sale shall not be confirmed,
-and any such order may be made subject to such terms and conditions as to security or otherwise as the
-Court thinks fit.]
-60. [Release of property from attachment.] Omitted by the Code of Civil Procedure (Amendment)
-Act, 1976 (104 of 1976), s. 72 (w.e.f. 1-2-1977).
-61. [Disallowance of claim to property attached.] Omitted by s. 72, ibid. (w.e.f. 1-2-1977).
-62. [Continuance of attachment subject to claim of incumbrancer.] Omitted by s. 72, ibid.
-(w.e.f. 1-2-1977).
-63. [Saving of suits to establish right to attached property.] Omitted by s. 72, ibid. (w.e.f. 1-2-1977).]
+(1) At any time after a warrant for the arrest of a judgment-debtor has been issued the
+Court may cancel it on the ground of his serious illness.
+(2) Where a judgment-debtor has been arrested, the Court may release him if, in its opinion, he is not in a fit state of health
+to be detained in the civil prison.
+(3) Where a judgment-debtor has been committed to the civil prison, he may be released therefrom—
+(a) by the State Government, on the ground of the existence of any infectious or contagious disease, or
+(b) by the committing Court, or any Court to which that Court is subordinate, on the ground of his suffering from any
+serious illness.
+(4) A judgment-debtor released under this section may be re-arrested, but the period of his detention in civil prison shall not
+in the aggregate exceed that prescribed by section 58.  Attachment

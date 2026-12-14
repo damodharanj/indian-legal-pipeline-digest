@@ -3,33 +3,26 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-74
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART III
 section_number: '74'
-title: Sale of agricultural produce
+title: Resistance to execution
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Permission
 classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 74: Sale of agricultural produce
+# Section 74: Resistance to execution
 
-—(1) Where the property to be sold is agricultural produce, the sale
-shall be held,—
-(a) if such produce is a growing crop, on or near the land on which such crop has grown, or
-(b) if such produce has been cut or gathered, at or near-the threshing floor or place for trading out
-grain or the like or fodder-stack on or in which it is deposited:
-opinion that the produce is thereby likely to sell to greater advantage.
-(2) Where, on the produce being put up for sale,—
-(a) a fair price, in the estimation of the person holding the sale, is not offered for it, and
-(b) the owner of the produce or a person authorized to act in his behalf applies to have the sale
-postponed till next day or, if a market is held at the place of sale, the next market-day,
-the sale shall be postponed accordingly and shall be then completed, whatever price may be offered for
-the produce.
-
-## Provisos
-> Provided that the Court may direct the sale to be held at the nearest place of public resort, if it is of
-
+Where  the  Court  is  satisfied  that  the  holder  of  a  decree  for  the
+possession  of  immovable  property  or  that  the  purchaser  of  immovable  property  sold  in  execution  of  a
+decree has been resisted or obstructed in obtaining possession of the property by the judgment-debtor or
+some person on his behalf and that such resistance or obstruction was without any just cause, the Court
+may, at the instance of the decree-holder or purchaser, order the judgment-debtor or such other person to
+be detained in the civil prison for a term which may extend to thirty days and may further direct that the
+decree-holder or purchaser be put into possession of the property.
+INCIDENTAL PROCEEDINGS
+Commissions

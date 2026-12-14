@@ -7,17 +7,16 @@ chapter: CHAPTER III
 section_number: '41'
 title: Determination of valuation of claims
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Procedural
 classification: {}
-cross_references:
-- Section 40
 last_verified: 2026-11-28
 ---
 
 # Section 41: Determination of valuation of claims
 
-—The liquidator shall determine the value of claims
-admitted under section 40 in such manner as may be specified by the Board.
+Omitted  by  the  Insolvency  and  Bankruptcy  Code
+(Amendment) Act, 2026 (6 of 2026), s. 25 (w.e.f. 26-05-2026).

@@ -62,10 +62,12 @@ impl StatuteParser {
         // Look for canonical Indian enacting formula:
         // "BE it enacted by Parliament ... as follows:—"
         // or "It is hereby enacted as follows:—"
-        let re_enacted = Regex::new(r"(?i)\bas\s+follows[:\s]*[—\-–\n]").unwrap();
+        let re_enacted = Regex::new(r"(?is)\benacted\b.{0,160}?\bas\s+follows[:\s]*[—\-–\n]").unwrap();
         if let Some(mat) = re_enacted.find(text) {
-            let (pre, sub) = text.split_at(mat.end());
-            return (pre.trim().to_string(), sub.trim().to_string());
+            if mat.end() < text.len() / 2 {
+                let (pre, sub) = text.split_at(mat.end());
+                return (pre.trim().to_string(), sub.trim().to_string());
+            }
         }
 
         // Fallback: look for the substantive Section 1
@@ -128,7 +130,16 @@ impl StatuteParser {
             }
 
             // Stop parsing main sections once we enter an end-of-Act Schedule (only after substantive sections
-            // and only if no further substantive section headers appear afterward)
+            // and only if no further substantive section headers appear afterward).
+            // For CPC, the First Schedule contains Orders whose Rules (e.g. "1. ...") match re_sec_header,
+            // so transition directly to extract_cpc_orders() once we've parsed the main body.
+            let is_cpc_first_sched = act_title.to_ascii_lowercase().contains("code of civil procedure")
+                && sections.len() >= 100
+                && trimmed.eq_ignore_ascii_case("THE FIRST SCHEDULE");
+            if is_cpc_first_sched {
+                schedule_start_idx = Some(idx);
+                break;
+            }
             if sections.len() >= 3 && re_schedule.is_match(trimmed) {
                 let has_more_sections = lines[idx..]
                     .iter()
@@ -269,11 +280,13 @@ impl StatuteParser {
     }
 
     fn extract_cpc_orders(act_title: &str, lines: &[&str]) -> Vec<ParsedSection> {
-        let re_order = Regex::new(r"^(?:\d*\*?\s*\[)?ORDER\s+([IVXLCDM]+)\b").unwrap();
-        let re_rule_13 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?13\.\s*([^\n]+?)(?:[—–]+|\.\s*[—–]+)").unwrap();
+        let re_order = Regex::new(r"^(?:\d*\*?\s*\[)?ORDER\s+([IVXLCDM]+(?:-[A-Z])?)\b").unwrap();
+        let re_rule_header = Regex::new(
+            r#"^\s*(?:\d*\*?\s*\[)?(\d+[A-Z]?)\.\s*(?:\d*\*?\s*\[)?([“"']?[A-Z][^—–\n]+?)(?:\.\s*\]|\](?:[—–]+|\.\s*[—\-–]+|\.\-|\.)|(?:[—–]+|\.\s*[—\-–]+|\.\-))(?:\s*)(.*)$"#,
+        )
+        .unwrap();
         let re_rule_1 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?1\.\s*([^\n]+?)(?:[—–]+|\.\s*[—–]+)").unwrap();
         let re_rule_3 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?3\.\s*").unwrap();
-        let re_rule_14 = Regex::new(r"^\s*(?:\d*\*?\s*\[)?14\.\s*").unwrap();
 
         let mut out = Vec::new();
         let mut seen = std::collections::HashSet::new();
@@ -287,6 +300,7 @@ impl StatuteParser {
                            out: &mut Vec<ParsedSection>,
                            seen: &mut std::collections::HashSet<String>| {
             let sec_num = format!("Order {}", roman);
+            let order_chapter = format!("ORDER {}", roman);
             let body_joined = body_lines.join("\n");
             if seen.insert(sec_num.clone()) {
                 out.push(Self::build_section(
@@ -297,30 +311,62 @@ impl StatuteParser {
                     act_title,
                 ));
             }
-            if roman == "IX" {
-                let mut r13_lines = Vec::new();
-                let mut in_r13 = false;
-                for l in &body_lines {
-                    if !in_r13 && re_rule_13.is_match(l) {
-                        in_r13 = true;
-                        r13_lines.push(l.clone());
-                    } else if in_r13 {
-                        if re_rule_14.is_match(l) {
-                            break;
-                        }
-                        r13_lines.push(l.clone());
-                    }
-                }
-                if !r13_lines.is_empty() && seen.insert("Order IX Rule 13".to_string()) {
+
+            // Generically extract every individual Rule inside this Order as its own unit
+            // (e.g. "Order VI Rule 17", "Order VII Rule 11", "Order VIII Rule 6A").
+            let mut r_num: Option<String> = None;
+            let mut r_title: Option<String> = None;
+            let mut r_lines: Vec<String> = Vec::new();
+            let flush_rule = |rn: String,
+                              rt: String,
+                              rl: Vec<String>,
+                              out: &mut Vec<ParsedSection>,
+                              seen: &mut std::collections::HashSet<String>| {
+                let unit_id = format!("Order {} Rule {}", roman, rn);
+                if seen.insert(unit_id.clone()) {
                     out.push(Self::build_section(
-                        "Order IX Rule 13".to_string(),
-                        "Setting aside decree ex parte against defendant".to_string(),
-                        "ORDER IX",
-                        &r13_lines.join("\n"),
+                        unit_id,
+                        rt,
+                        &order_chapter,
+                        &rl.join("\n"),
                         act_title,
                     ));
                 }
-            } else if roman == "XXXIX" {
+            };
+
+            for l in &body_lines {
+                if let Some(caps) = re_rule_header.captures(l) {
+                    let cand_num = caps[1].trim().to_string();
+                    let cand_title = caps[2]
+                        .trim_end_matches(']')
+                        .split_whitespace()
+                        .collect::<Vec<_>>()
+                        .join(" ");
+                    let cand_rem = caps.get(3).map(|m| m.as_str().trim()).unwrap_or("");
+                    if !Self::is_footnote_header(&cand_title)
+                        && Self::is_valid_section_title(&cand_title)
+                    {
+                        if let (Some(rn), Some(rt)) = (r_num.take(), r_title.take()) {
+                            flush_rule(rn, rt, std::mem::take(&mut r_lines), out, seen);
+                        }
+                        r_num = Some(cand_num);
+                        r_title = Some(cand_title);
+                        if !cand_rem.is_empty() {
+                            r_lines.push(cand_rem.to_string());
+                        }
+                        continue;
+                    }
+                }
+                if r_num.is_some() {
+                    r_lines.push(l.clone());
+                }
+            }
+            if let (Some(rn), Some(rt)) = (r_num, r_title) {
+                flush_rule(rn, rt, r_lines, out, seen);
+            }
+
+            // Preserve composite "Order XXXIX Rules 1-2" for backward compatibility with glossary G337.
+            if roman == "XXXIX" {
                 let mut r12_lines = Vec::new();
                 let mut in_r12 = false;
                 for l in &body_lines {
@@ -963,5 +1009,43 @@ THE FIRST SCHEDULE
         let nums: Vec<&str> = parsed.sections.iter().map(|s| s.section_number.as_str()).collect();
         assert!(nums.contains(&"37"), "Inline 2[37. should be parsed, got {:?}", nums);
         assert!(nums.contains(&"368"), "Wrapped 368.\\n1[Power... should be parsed, got {:?}", nums);
+    }
+
+    #[test]
+    fn test_cpc_orders_extract_individual_rules() {
+        let sample = "\
+ORDER VI
+Pleadings generally
+1. Pleading.—“Pleading” shall mean plaint or written statement.
+16. Striking out pleadings.—The Court may at any stage strike out.
+3[17. Amendment of pleadings.—The Court may at any stage allow either party to alter or amend his pleadings.
+ORDER VII
+Plaint
+10. Return of plaint.—Subject to the provisions of rule 10A, the plaint shall be returned.
+11. Rejection of plaint.—The plaint shall be rejected in the following cases:—
+(a) where it does not disclose a cause of action;
+ORDER XIII-A
+Summary Judgment
+1. Scope of and classes of suits to which this Order applies.—This Order sets out the procedure.
+";
+        let lines: Vec<&str> = sample.lines().collect();
+        let parsed = StatuteParser::extract_cpc_orders("The Code of Civil Procedure, 1908", &lines);
+        let nums: Vec<&str> = parsed.iter().map(|s| s.section_number.as_str()).collect();
+        for expected in [
+            "Order VI",
+            "Order VI Rule 16",
+            "Order VI Rule 17",
+            "Order VII",
+            "Order VII Rule 10",
+            "Order VII Rule 11",
+            "Order XIII-A",
+        ] {
+            assert!(
+                nums.contains(&expected),
+                "expected '{}' in CPC extracted units, got {:?}",
+                expected,
+                nums
+            );
+        }
     }
 }

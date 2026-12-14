@@ -7,28 +7,16 @@ chapter: CHAPTER III
 section_number: '38'
 title: Consolidation of claims
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
-normative_type: Obligation
+normative_type: Procedural
 classification: {}
 last_verified: 2026-11-28
 ---
 
 # Section 38: Consolidation of claims
 
-—(1) The liquidator shall receive or collect the claims of creditors
-within a period of thirty days from the date of the commencement of the liquidation process.
-(2) A financial creditor may submit a claim to the liquidator by providing a record of such claim with
-an information utility:
-(3) An operational creditor may submit a claim to the liquidator in such form and in such manner and
-along with such supporting documents required to prove the claim as may be specified by the Board.
-(4) A creditor who is partly a financial creditor and partly an operational creditor shall submit claims
-to the liquidator to the extent of his financial debt in the manner as provided in sub-section (2) and to the
-extent of his operational debt under sub-section (3).
-(5) A creditor may withdraw or vary his claim under this section within fourteen days of its
-submission.
-
-## Provisos
-> Provided that where the information relating to the claim is not recorded in the information utility, the financial creditor may submit the claim in the same manner as provided for the submission of claims for the operational creditor under sub-section (3).
-
+Omitted by the Insolvency and Bankruptcy Code (Amendment) Act,
+2026 (6 of 2026), s. 25 (w.e.f. 26-05-2026).

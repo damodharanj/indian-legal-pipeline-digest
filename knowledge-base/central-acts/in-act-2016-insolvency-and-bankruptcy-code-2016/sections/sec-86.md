@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '86'
 title: Objections by creditor and their examination by resolution professional
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -21,7 +22,7 @@ last_verified: 2026-11-28
 
 # Section 86: Objections by creditor and their examination by resolution professional
 
-—(1) Any creditor
+(1) Any creditor
 mentioned in the order of the Adjudicating Authority under section 84 to whom a qualifying debt is owed
 may, within a period of ten days from the date of receipt of the order under section 84, object only on the
 following grounds, namely:—
@@ -34,9 +35,9 @@ may be prescribed.
 (4) The resolution professional shall consider every objection made under this section.
 (5) The resolution professional shall examine the objections under sub-section (2) and either accept or
 reject the objections, within ten days of the date of the application.
-(6) The resolution professional may examine any matter that appears to him to be relevant to the
+(6)  The  resolution  professional  may  examine  any  matter  that  appears  to  him  to  be  relevant  to  the
 making of a final list of qualifying debts for the purposes of section 92.
-(7) On the basis of the examination under sub-section (5) or sub-section (6), the resolution
+(7)  On  the  basis  of  the  examination  under  sub-section  (5)  or  sub-section  (6),  the  resolution
 professional shall—
 (a) prepare an amended list of qualifying debts for the purpose of the discharge order;
 (b) make an application to the Adjudicating Authority for directions under section 90; or

@@ -12,6 +12,12 @@ temporal:
 jurisdiction: IN
 normative_type: Permission
 classification: {}
+colloquial_queries:
+- how to file fast track CIRP application
+- proof of default and eligibility documents for fast track insolvency
+- creditor or corporate debtor filing fast track resolution petition
+- information utility record for fast track CIRP
+summary: Permits a creditor or corporate debtor to file a fast track CIRP application supported by proof of default from an information utility or Board-specified means and evidence of fast track eligibility.
 last_verified: 2026-11-28
 ---
 

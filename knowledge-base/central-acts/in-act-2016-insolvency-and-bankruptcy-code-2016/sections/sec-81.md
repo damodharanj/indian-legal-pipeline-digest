@@ -7,7 +7,8 @@ chapter: CHAPTER II
 section_number: '81'
 title: Application for fresh start order
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,7 +20,7 @@ last_verified: 2026-11-28
 
 # Section 81: Application for fresh start order
 
-—(1) When an application is filed under section 80 by a
+(1)  When  an  application  is  filed  under  section  80  by  a
 debtor, an interim-moratorium shall commence on the date of filing of said application in relation to all
 the debts and shall cease to have effect on the date of admission or rejection of such application, as the
 case may be.
@@ -29,7 +30,7 @@ have been stayed; and
 (ii) no creditor shall initiate any legal action or proceedings in respect of such debt.
 (3) The application under section 80 shall be in such form and manner and accompanied by such fee,
 as may be prescribed.
-(4) The application under sub-section (3) shall contain the following information supported by an
+(4)  The  application  under  sub-section  (3)  shall  contain  the  following  information  supported  by  an
 affidavit, namely:—
 (a) a list of all debts owed by the debtor as on the date of the said application along with details
 relating to the amount of each debt, interest payable thereon and the names of the creditors to whom
@@ -40,7 +41,8 @@ each debt is owed;
 date of the application;
 (e) the particulars of the debtor’s personal details, as may be prescribed;
 (f) the reasons for making the application;
-(g) the particulars of any legal proceedings which, to the debtor’s knowledge has been
+(g)  the  particulars  of  any  legal  proceedings  which,  to  the  debtor’s  knowledge  has  been
 commenced against him;
+IndiaCode
 (h) the confirmation that no previous fresh start order under this Chapter has been made in respect
 of the qualifying debts of the debtor in the preceding twelve months of the date of the application.

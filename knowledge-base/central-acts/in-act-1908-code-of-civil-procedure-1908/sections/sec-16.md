@@ -3,11 +3,11 @@ type: section
 id: in-act-1908-code-of-civil-procedure-1908-sec-16
 act_id: IN-ACT-1908-code-of-civil-procedure-1908
 act_title: The Code of Civil Procedure, 1908
-chapter: General Provisions
+chapter: PART I
 section_number: '16'
-title: Appeal from order relating to execution
+title: Suits to be instituted where subject-matter situate
 temporal:
-  enacted_date: 1908-01-01
+  enacted_date: 1908-03-21
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -15,28 +15,26 @@ classification: {}
 last_verified: 2026-11-28
 ---
 
-# Section 16: Appeal from order relating to execution
+# Section 16: Suits to be instituted where subject-matter situate
 
-—The orders made by the Court which executes the
-3[decree or order] of 4[the Supreme Court], relating to such execution, shall be appealable in the same
-manner and subject to the same rules as the orders of such Court relating to the execution of its own
-decrees.
-17. [Appeals to Federal Court.] Rep. by the Federal Act, 1941 (21 of 1941), s. 2.
-STATE AMENDMENT
-Uttar Pradesh
-Amendment of Order XLV. In the First Schedule, in Order XLV,  in rule  2,
-after sub- rule (2), the following sub-rule shall be inserted, namely :—
-“(3) Notwithstanding anything contained  in  sub-rule  (1), whoever desires to appeal
-to the  Supreme  Court,  may  apply  orally  to the Court whose decree is to be
-complained of, immediately before or
-after the pronouncement of the judgment by the Court, for a certificate contemplated
-in sub-rule (1) of rule 3, and the Court may either grant or refuse the certificate, or
-direct the applicant to file a petition  as required by sub-rule (1) ;
-under sub-rule (1) shall lie.”
-[Vide Uttar Pradesh Act 56 of 1957, s. 14]
-ORDER XLVI
-REFERENCE
+Subject  to  the  pecuniary  or  other
+limitations prescribed by any law, suits—
+(a) for the recovery of immovable property with or without rent or profits,
+(b) for the partition of immovable property,
+1. Ins. by Act 104 of 1976, s. 6 (w.e.f. 1-2-1977).
+2. Subs. by Act 2 of 1951, s. 3, for “the States” (w.e.f. 1-4-1951).
+IndiaCode
+(c)  for foreclosure, sale or redemption in the case of a mortgage of or charge upon immovable
+property,
+(d) or the determination of any other right to or interest in immovable property,
+(e) for compensation for wrong to immovable property,
+(f) for the recovery of movable property actually under distraint or attachment,
+shall be instituted in the Court within the local limits of whose jurisdiction the property is situate:
+Provided  that  a  suit  to  obtain  relief  respecting,  or  compensation  for  wrong  to,  immovable  property
+held by or on behalf of the defendant may, where the relief sought can be entirely obtained through his
+personal  obedience,  be  instituted  either  in  the  Court  within  the  local  limits  of  whose  jurisdiction  the
+property is situate, or in the Court within the local limits of whose jurisdiction the defendant actually and
+voluntarily resides, or carries on business, or personally works for gain.
 
-## Provisos
-> Provided that if an oral application is  entertained  and  rejected, no written petition
-
+## Explanations
+- **Explanation.—In this section “property” means property situate in 1[India].**

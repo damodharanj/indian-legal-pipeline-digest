@@ -7,7 +7,8 @@ chapter: CHAPTER I
 section_number: '78'
 title: Application
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Prohibition
@@ -17,7 +18,7 @@ last_verified: 2026-11-28
 
 # Section 78: Application
 
-—This Part shall apply to matters relating to fresh start, insolvency and bankruptcy
+This Part shall apply to matters relating to fresh start, insolvency and bankruptcy
 of individuals and partnership firms where the amount of the default is not less than one thousand rupees:
 
 ## Provisos

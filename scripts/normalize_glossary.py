@@ -308,7 +308,7 @@ def main():
         raise FileNotFoundError(f"Raw glossary not found at {RAW_CSV_PATH}")
 
     db_info = build_act_canonical_map(DB_PATH)
-    with open(RAW_CSV_PATH, newline="", encoding="utf-8") as f:
+    with open(RAW_CSV_PATH, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
 
     entries = []

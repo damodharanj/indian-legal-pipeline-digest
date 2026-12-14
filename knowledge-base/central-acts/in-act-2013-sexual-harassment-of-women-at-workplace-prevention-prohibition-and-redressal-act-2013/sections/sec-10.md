@@ -7,7 +7,8 @@ chapter: CHAPTER IV
 section_number: '10'
 title: Conciliation
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,11 +20,11 @@ last_verified: 2026-11-28
 
 # Section 10: Conciliation
 
-—(1) The Internal Committee or, as the case may be, the Local Committee, may,
+(1)  The  Internal  Committee  or,  as  the  case  may  be, the  Local  Committee, may,
 before initiating an inquiry under section 11 and at the request of the aggrieved woman take steps to settle
 the matter between her and the respondent through conciliation:
 (2) Where settlement has been arrived at under sub-section (1), the Internal Committee or the Local
-Committee, as the case may be, shall record the settlement so arrived and forward the same to the
+Committee,  as  the  case  may  be,  shall  record  the  settlement  so  arrived  and  forward  the  same  to  the
 employer or the District Officer to take action as specified in the recommendation.
 (3) The Internal Committee or the Local Committee, as the case may be, shall provide the copies of
 the settlement as recorded under sub-section (2) to the aggrieved woman and the respondent.

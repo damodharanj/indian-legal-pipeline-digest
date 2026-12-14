@@ -7,7 +7,8 @@ chapter: CHAPTER VIII
 section_number: '20'
 title: Duties and powers of District Officer
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,8 +18,8 @@ last_verified: 2026-11-28
 
 # Section 20: Duties and powers of District Officer
 
-—The District Officer shall, —
+The District Officer shall, —
 (a) monitor the timely submission of report furnished by the Local Committee;
-(b) take such measures as may be necessary for engaging non-governmental organisations for
+(b)  take  such  measures  as  may  be  necessary  for  engaging  non-governmental  organisations  for
 creation of awareness on sexual harassment and the rights of the women.
 MISCELLANEOUS

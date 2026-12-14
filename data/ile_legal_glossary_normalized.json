@@ -2,14 +2,14 @@
   "version": 2,
   "source_file": "data/legal_glossary.csv",
   "stats": {
-    "total_entries": 633,
-    "distinct_acts": 64,
-    "acts_mapped_to_corpus": 64,
+    "total_entries": 790,
+    "distinct_acts": 80,
+    "acts_mapped_to_corpus": 80,
     "typos_separated": 6,
     "space_joined_splits": 6,
-    "exact_section_matches": 557,
-    "base_section_matches": 74,
-    "unmatched_sections": 0,
+    "exact_section_matches": 682,
+    "base_section_matches": 96,
+    "unmatched_sections": 10,
     "special_law_overrides": 10,
     "old_law_keys": 187
   },
@@ -77,7 +77,23 @@
     "Contempt of Courts Act, 1971": "IN-ACT-1971-contempt-of-courts-act-1971",
     "Advocates Act, 1961": "IN-ACT-1961-advocates-act-1961",
     "Sale of Goods Act, 1930": "IN-ACT-1930-sale-of-goods-act-1930",
-    "Indian Partnership Act, 1932": "IN-ACT-1932-indian-partnership-act-1932"
+    "Indian Partnership Act, 1932": "IN-ACT-1932-indian-partnership-act-1932",
+    "Electricity Act, 2003": "IN-ACT-2003-electricity-act-2003",
+    "Rights of Persons with Disabilities Act, 2016": "IN-ACT-2016-rights-of-persons-with-disabilities-act-2016",
+    "Right of Children to Free and Compulsory Education Act, 2009": "IN-ACT-2009-right-of-children-to-free-and-compulsory-education-act-2009",
+    "Environment (Protection) Act, 1986": "IN-ACT-1986-environment-protection-act-1986",
+    "Wild Life (Protection) Act, 1972": "IN-ACT-1972-wild-life-protection-act-1972",
+    "Water (Prevention and Control of Pollution) Act, 1974": "IN-ACT-1974-water-prevention-and-control-of-pollution-act-1974",
+    "Air (Prevention and Control of Pollution) Act, 1981": "IN-ACT-1981-air-prevention-and-control-of-pollution-act-1981",
+    "National Green Tribunal Act, 2010": "IN-ACT-2010-national-green-tribunal-act-2010",
+    "Food Safety and Standards Act, 2006": "IN-ACT-2006-food-safety-and-standards-act-2006",
+    "Drugs and Cosmetics Act, 1940": "IN-ACT-1940-drugs-and-cosmetics-act-1940",
+    "Mental Healthcare Act, 2017": "IN-ACT-2017-mental-healthcare-act-2017",
+    "Medical Termination of Pregnancy Act, 1971": "IN-ACT-1971-medical-termination-of-pregnancy-act-1971",
+    "Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994": "IN-ACT-1994-pre-conception-and-pre-natal-diagnostic-techniques-prohibition-of-sex-selection-act-1994",
+    "Representation of the People Act, 1951": "IN-ACT-1951-representation-of-the-people-act-1951",
+    "Indian Easements Act, 1882": "IN-ACT-1882-indian-easements-act-1882",
+    "Muslim Personal Law (Shariat) Application Act, 1937": "IN-ACT-1937-muslim-personal-law-shariat-application-act-1937"
   },
   "old_law_map": {
     "indian penal code, 1860::302": [
@@ -27466,6 +27482,5947 @@
             "range_end": null
           }
         ]
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G634",
+      "term": "representative suit",
+      "aliases": [
+        "suit on behalf of numerous persons"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "suit on behalf of numerous persons",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order I Rule 8",
+      "parsed_section": {
+        "raw": "Order I Rule 8",
+        "base_section": "Order I Rule 8",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G635",
+      "term": "adding or striking out parties",
+      "aliases": [
+        "non-joinder of parties",
+        "misjoinder",
+        "impleadment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "non-joinder of parties",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "misjoinder",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "impleadment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order I Rule 10",
+      "parsed_section": {
+        "raw": "Order I Rule 10",
+        "base_section": "Order I Rule 10",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G636",
+      "term": "striking out pleadings",
+      "aliases": [
+        "unnecessary or scandalous pleadings"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "unnecessary or scandalous pleadings",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order VI Rule 16",
+      "parsed_section": {
+        "raw": "Order VI Rule 16",
+        "base_section": "Order VI Rule 16",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G637",
+      "term": "amendment of pleadings",
+      "aliases": [
+        "amendment of plaint",
+        "amendment of written statement"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "amendment of plaint",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "amendment of written statement",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order VI Rule 17",
+      "parsed_section": {
+        "raw": "Order VI Rule 17",
+        "base_section": "Order VI Rule 17",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "proviso bars amendment after trial begins unless due diligence shown",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G638",
+      "term": "return of plaint",
+      "aliases": [
+        "plaint returned for wrong court"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "plaint returned for wrong court",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order VII Rule 10",
+      "parsed_section": {
+        "raw": "Order VII Rule 10",
+        "base_section": "Order VII Rule 10",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G639",
+      "term": "rejection of plaint",
+      "aliases": [
+        "plaint rejection",
+        "no cause of action",
+        "suit barred by law"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "plaint rejection",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "no cause of action",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "suit barred by law",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order VII Rule 11",
+      "parsed_section": {
+        "raw": "Order VII Rule 11",
+        "base_section": "Order VII Rule 11",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G640",
+      "term": "written statement time limit",
+      "aliases": [
+        "filing written statement",
+        "30 days written statement",
+        "120 days commercial suit"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "filing written statement",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "30 days written statement",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "120 days commercial suit",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order VIII Rule 1",
+      "parsed_section": {
+        "raw": "Order VIII Rule 1",
+        "base_section": "Order VIII Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G641",
+      "term": "set-off and counter-claim",
+      "aliases": [
+        "counter claim"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "counter claim",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order VIII Rule 6A",
+      "parsed_section": {
+        "raw": "Order VIII Rule 6A",
+        "base_section": "Order VIII Rule 6A",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "set-off in Order VIII Rule 6",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G642",
+      "term": "restoration of suit dismissed for default",
+      "aliases": [
+        "dismissal for non-appearance"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "dismissal for non-appearance",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order IX Rule 9",
+      "parsed_section": {
+        "raw": "Order IX Rule 9",
+        "base_section": "Order IX Rule 9",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G643",
+      "term": "examination of parties at first hearing",
+      "aliases": [
+        "first hearing"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "first hearing",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order X",
+      "parsed_section": {
+        "raw": "Order X",
+        "base_section": "Order X",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G644",
+      "term": "discovery and inspection",
+      "aliases": [
+        "interrogatories",
+        "production of documents"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "interrogatories",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "production of documents",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XI",
+      "parsed_section": {
+        "raw": "Order XI",
+        "base_section": "Order XI",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G645",
+      "term": "judgment on admission",
+      "aliases": [
+        "admission in pleadings decree"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "admission in pleadings decree",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XII Rule 6",
+      "parsed_section": {
+        "raw": "Order XII Rule 6",
+        "base_section": "Order XII Rule 6",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G646",
+      "term": "summary judgment commercial suit",
+      "aliases": [
+        "commercial summary judgment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "commercial summary judgment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XIII-A",
+      "parsed_section": {
+        "raw": "Order XIII-A",
+        "base_section": "Order XIII-A",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "commercial disputes only",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G647",
+      "term": "framing of issues",
+      "aliases": [
+        "issues in civil suit"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "issues in civil suit",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XIV Rule 1",
+      "parsed_section": {
+        "raw": "Order XIV Rule 1",
+        "base_section": "Order XIV Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G648",
+      "term": "summoning of witnesses civil",
+      "aliases": [
+        "witness summons civil"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "witness summons civil",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XVI",
+      "parsed_section": {
+        "raw": "Order XVI",
+        "base_section": "Order XVI",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G649",
+      "term": "adjournments in civil suit",
+      "aliases": [
+        "three adjournments limit"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "three adjournments limit",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XVII Rule 1",
+      "parsed_section": {
+        "raw": "Order XVII Rule 1",
+        "base_section": "Order XVII Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G650",
+      "term": "substitution of legal representatives",
+      "aliases": [
+        "death of party abatement"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "death of party abatement",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXII",
+      "parsed_section": {
+        "raw": "Order XXII",
+        "base_section": "Order XXII",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G651",
+      "term": "withdrawal of suit",
+      "aliases": [
+        "withdrawal with liberty to file fresh suit"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "withdrawal with liberty to file fresh suit",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXIII Rule 1",
+      "parsed_section": {
+        "raw": "Order XXIII Rule 1",
+        "base_section": "Order XXIII Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G652",
+      "term": "compromise of suit",
+      "aliases": [
+        "compromise decree"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "compromise decree",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXIII Rule 3",
+      "parsed_section": {
+        "raw": "Order XXIII Rule 3",
+        "base_section": "Order XXIII Rule 3",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G653",
+      "term": "payment into court",
+      "aliases": [
+        "deposit in court"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "deposit in court",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXIV",
+      "parsed_section": {
+        "raw": "Order XXIV",
+        "base_section": "Order XXIV",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G654",
+      "term": "security for costs",
+      "aliases": [
+        "costs security"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "costs security",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXV",
+      "parsed_section": {
+        "raw": "Order XXV",
+        "base_section": "Order XXV",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G655",
+      "term": "appointment of commission",
+      "aliases": [
+        "local commissioner",
+        "commission to examine witnesses"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "local commissioner",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "commission to examine witnesses",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXVI",
+      "parsed_section": {
+        "raw": "Order XXVI",
+        "base_section": "Order XXVI",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G656",
+      "term": "suits by or against minors",
+      "aliases": [
+        "next friend",
+        "guardian ad litem"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "next friend",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "guardian ad litem",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXXII",
+      "parsed_section": {
+        "raw": "Order XXXII",
+        "base_section": "Order XXXII",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G657",
+      "term": "suits by indigent persons",
+      "aliases": [
+        "pauper suit",
+        "suit without court fee"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "pauper suit",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "suit without court fee",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXXIII",
+      "parsed_section": {
+        "raw": "Order XXXIII",
+        "base_section": "Order XXXIII",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G658",
+      "term": "interpleader suit",
+      "aliases": [
+        "interpleader"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "interpleader",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXXV",
+      "parsed_section": {
+        "raw": "Order XXXV",
+        "base_section": "Order XXXV",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G659",
+      "term": "arrest before judgment",
+      "aliases": [
+        "arrest of defendant before judgment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "arrest of defendant before judgment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXXVIII Rule 1",
+      "parsed_section": {
+        "raw": "Order XXXVIII Rule 1",
+        "base_section": "Order XXXVIII Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G660",
+      "term": "attachment before judgment",
+      "aliases": [
+        "attachment of property before decree"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "attachment of property before decree",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXXVIII Rule 5",
+      "parsed_section": {
+        "raw": "Order XXXVIII Rule 5",
+        "base_section": "Order XXXVIII Rule 5",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G661",
+      "term": "disobedience of injunction",
+      "aliases": [
+        "breach of injunction consequences"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "breach of injunction consequences",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXXIX Rule 2A",
+      "parsed_section": {
+        "raw": "Order XXXIX Rule 2A",
+        "base_section": "Order XXXIX Rule 2A",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G662",
+      "term": "appointment of receiver",
+      "aliases": [
+        "court receiver"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "court receiver",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XL Rule 1",
+      "parsed_section": {
+        "raw": "Order XL Rule 1",
+        "base_section": "Order XL Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G663",
+      "term": "appeals from orders",
+      "aliases": [
+        "appealable orders civil",
+        "miscellaneous appeal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "appealable orders civil",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "miscellaneous appeal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XLIII Rule 1",
+      "parsed_section": {
+        "raw": "Order XLIII Rule 1",
+        "base_section": "Order XLIII Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G664",
+      "term": "review procedure",
+      "aliases": [
+        "grounds for review civil"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "grounds for review civil",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XLVII Rule 1",
+      "parsed_section": {
+        "raw": "Order XLVII Rule 1",
+        "base_section": "Order XLVII Rule 1",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G665",
+      "term": "execution of decree",
+      "aliases": [
+        "execution petition"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "execution petition",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXI",
+      "parsed_section": {
+        "raw": "Order XXI",
+        "base_section": "Order XXI",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G666",
+      "term": "claims and objections to attachment",
+      "aliases": [
+        "third party objection attachment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "third party objection attachment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXI Rule 58",
+      "parsed_section": {
+        "raw": "Order XXI Rule 58",
+        "base_section": "Order XXI Rule 58",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G667",
+      "term": "resistance to delivery of possession",
+      "aliases": [
+        "obstruction in execution"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "obstruction in execution",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "Order XXI Rule 97",
+      "parsed_section": {
+        "raw": "Order XXI Rule 97",
+        "base_section": "Order XXI Rule 97",
+        "subsection": null,
+        "kind": "order_rule"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G668",
+      "term": "suits of civil nature",
+      "aliases": [
+        "civil court jurisdiction"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "civil court jurisdiction",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "9",
+      "parsed_section": {
+        "raw": "9",
+        "base_section": "9",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G669",
+      "term": "stay of suit",
+      "aliases": [
+        "res sub judice"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "res sub judice",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "10",
+      "parsed_section": {
+        "raw": "10",
+        "base_section": "10",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G670",
+      "term": "foreign judgment conclusive",
+      "aliases": [
+        "foreign judgment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "foreign judgment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "13",
+      "parsed_section": {
+        "raw": "13",
+        "base_section": "13",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G671",
+      "term": "suits relating to immovable property place",
+      "aliases": [
+        "suit where property situated"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "suit where property situated",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "16",
+      "parsed_section": {
+        "raw": "16",
+        "base_section": "16",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G672",
+      "term": "objection to jurisdiction",
+      "aliases": [
+        "territorial jurisdiction objection"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "territorial jurisdiction objection",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "21",
+      "parsed_section": {
+        "raw": "21",
+        "base_section": "21",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G673",
+      "term": "costs",
+      "aliases": [
+        "award of costs"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "award of costs",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "35",
+      "parsed_section": {
+        "raw": "35",
+        "base_section": "35",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G674",
+      "term": "compensatory costs",
+      "aliases": [
+        "false or vexatious claims costs"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "false or vexatious claims costs",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "35A",
+      "parsed_section": {
+        "raw": "35A",
+        "base_section": "35A",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G675",
+      "term": "execution of foreign decree",
+      "aliases": [
+        "reciprocating territory decree"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "reciprocating territory decree",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "44A",
+      "parsed_section": {
+        "raw": "44A",
+        "base_section": "44A",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G676",
+      "term": "notice before suing government",
+      "aliases": [
+        "section 80 notice",
+        "suit against government"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "section 80 notice",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "suit against government",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "80",
+      "parsed_section": {
+        "raw": "80",
+        "base_section": "80",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G677",
+      "term": "revision by High Court civil",
+      "aliases": [
+        "civil revision"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "civil revision",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "115",
+      "parsed_section": {
+        "raw": "115",
+        "base_section": "115",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G678",
+      "term": "exemption of women from personal appearance",
+      "aliases": [
+        "pardanashin women"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "pardanashin women",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "132",
+      "parsed_section": {
+        "raw": "132",
+        "base_section": "132",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G679",
+      "term": "restitution",
+      "aliases": [
+        "restitution after reversal of decree"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "restitution after reversal of decree",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "144",
+      "parsed_section": {
+        "raw": "144",
+        "base_section": "144",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G680",
+      "term": "inherent powers of civil court",
+      "aliases": [
+        "section 151"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "section 151",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "151",
+      "parsed_section": {
+        "raw": "151",
+        "base_section": "151",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G681",
+      "term": "correction of clerical errors in judgment",
+      "aliases": [
+        "amendment of judgment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "amendment of judgment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Code of Civil Procedure, 1908",
+      "corpus_act_id": "IN-ACT-1908-code-of-civil-procedure-1908",
+      "section": "152",
+      "parsed_section": {
+        "raw": "152",
+        "base_section": "152",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G682",
+      "term": "legal disability limitation",
+      "aliases": [
+        "minor insanity limitation"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "minor insanity limitation",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "6",
+      "parsed_section": {
+        "raw": "6",
+        "base_section": "6",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G683",
+      "term": "computation of limitation period",
+      "aliases": [
+        "excluding first day"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "excluding first day",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "12",
+      "parsed_section": {
+        "raw": "12",
+        "base_section": "12",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G684",
+      "term": "exclusion of time in wrong court",
+      "aliases": [
+        "bona fide proceeding in wrong court"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "bona fide proceeding in wrong court",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "14",
+      "parsed_section": {
+        "raw": "14",
+        "base_section": "14",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G685",
+      "term": "effect of fraud on limitation",
+      "aliases": [
+        "fraud discovery limitation"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "fraud discovery limitation",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "17",
+      "parsed_section": {
+        "raw": "17",
+        "base_section": "17",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G686",
+      "term": "continuing breach",
+      "aliases": [
+        "continuing wrong limitation"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "continuing wrong limitation",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "22",
+      "parsed_section": {
+        "raw": "22",
+        "base_section": "22",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G687",
+      "term": "limitation for money lent",
+      "aliases": [
+        "recovery of loan three years"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "recovery of loan three years",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "Schedule Art. 19",
+      "parsed_section": {
+        "raw": "Schedule Art. 19",
+        "base_section": "19",
+        "subsection": null,
+        "kind": "schedule_article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G688",
+      "term": "limitation for specific performance",
+      "aliases": [
+        "specific performance three years"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "specific performance three years",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "Schedule Art. 54",
+      "parsed_section": {
+        "raw": "Schedule Art. 54",
+        "base_section": "54",
+        "subsection": null,
+        "kind": "schedule_article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G689",
+      "term": "limitation for declaration suit",
+      "aliases": [
+        "declaration three years"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "declaration three years",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "Schedule Art. 58",
+      "parsed_section": {
+        "raw": "Schedule Art. 58",
+        "base_section": "58",
+        "subsection": null,
+        "kind": "schedule_article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G690",
+      "term": "residuary limitation for suits",
+      "aliases": [
+        "three years residuary"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "three years residuary",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "Schedule Art. 113",
+      "parsed_section": {
+        "raw": "Schedule Art. 113",
+        "base_section": "113",
+        "subsection": null,
+        "kind": "schedule_article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G691",
+      "term": "limitation for execution of decree",
+      "aliases": [
+        "12 years execution"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "12 years execution",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Limitation Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-limitation-act-1963",
+      "section": "Schedule Art. 136",
+      "parsed_section": {
+        "raw": "Schedule Art. 136",
+        "base_section": "136",
+        "subsection": null,
+        "kind": "schedule_article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G692",
+      "term": "contracts not specifically enforceable",
+      "aliases": [
+        "specific performance barred"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "specific performance barred",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Specific Relief Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-specific-relief-act-1963",
+      "section": "14",
+      "parsed_section": {
+        "raw": "14",
+        "base_section": "14",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G693",
+      "term": "personal bars to specific performance",
+      "aliases": [
+        "readiness and willingness"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "readiness and willingness",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Specific Relief Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-specific-relief-act-1963",
+      "section": "16",
+      "parsed_section": {
+        "raw": "16",
+        "base_section": "16",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G694",
+      "term": "injunction when refused",
+      "aliases": [
+        "grounds for refusing injunction"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "grounds for refusing injunction",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Specific Relief Act, 1963",
+      "corpus_act_id": "IN-ACT-1963-specific-relief-act-1963",
+      "section": "41",
+      "parsed_section": {
+        "raw": "41",
+        "base_section": "41",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G695",
+      "term": "time as essence of contract",
+      "aliases": [
+        "time of performance"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "time of performance",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "55",
+      "parsed_section": {
+        "raw": "55",
+        "base_section": "55",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G696",
+      "term": "novation",
+      "aliases": [
+        "substituted contract"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "substituted contract",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "62",
+      "parsed_section": {
+        "raw": "62",
+        "base_section": "62",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G697",
+      "term": "finder of goods",
+      "aliases": [
+        "finder's responsibility"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "finder's responsibility",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "71",
+      "parsed_section": {
+        "raw": "71",
+        "base_section": "71",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G698",
+      "term": "particular lien of bailee",
+      "aliases": [
+        "bailee's lien"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "bailee's lien",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "170",
+      "parsed_section": {
+        "raw": "170",
+        "base_section": "170",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G699",
+      "term": "general lien",
+      "aliases": [
+        "bankers' and lawyers' lien"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "bankers' and lawyers' lien",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "171",
+      "parsed_section": {
+        "raw": "171",
+        "base_section": "171",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G700",
+      "term": "ratification by principal",
+      "aliases": [
+        "agent ratification"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "agent ratification",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "196",
+      "parsed_section": {
+        "raw": "196",
+        "base_section": "196",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G701",
+      "term": "termination of agency",
+      "aliases": [
+        "revocation of agency"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "revocation of agency",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Contract Act, 1872",
+      "corpus_act_id": "IN-ACT-1872-indian-contract-act-1872",
+      "section": "201",
+      "parsed_section": {
+        "raw": "201",
+        "base_section": "201",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G702",
+      "term": "one person company",
+      "aliases": [
+        "OPC"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "OPC",
+          "require_word_boundary": true,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "2(62)",
+      "parsed_section": {
+        "raw": "2(62)",
+        "base_section": "2",
+        "subsection": "62",
+        "kind": "subsection"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G703",
+      "term": "small company",
+      "aliases": [
+        "small company definition"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "small company definition",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "2(85)",
+      "parsed_section": {
+        "raw": "2(85)",
+        "base_section": "2",
+        "subsection": "85",
+        "kind": "subsection"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G704",
+      "term": "acceptance of deposits by company",
+      "aliases": [
+        "public deposits"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "public deposits",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "73",
+      "parsed_section": {
+        "raw": "73",
+        "base_section": "73",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G705",
+      "term": "registration of charges",
+      "aliases": [
+        "company charge registration"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "company charge registration",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "77",
+      "parsed_section": {
+        "raw": "77",
+        "base_section": "77",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G706",
+      "term": "disqualification of directors",
+      "aliases": [
+        "director disqualification"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "director disqualification",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "164",
+      "parsed_section": {
+        "raw": "164",
+        "base_section": "164",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G707",
+      "term": "managerial remuneration",
+      "aliases": [
+        "director remuneration limit"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "director remuneration limit",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "197",
+      "parsed_section": {
+        "raw": "197",
+        "base_section": "197",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G708",
+      "term": "investigation by SFIO",
+      "aliases": [
+        "Serious Fraud Investigation Office"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "Serious Fraud Investigation Office",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "212",
+      "parsed_section": {
+        "raw": "212",
+        "base_section": "212",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G709",
+      "term": "striking off company name",
+      "aliases": [
+        "company strike off"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "company strike off",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "248",
+      "parsed_section": {
+        "raw": "248",
+        "base_section": "248",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G710",
+      "term": "appeal to NCLAT",
+      "aliases": [
+        "NCLT appeal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "NCLT appeal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "421",
+      "parsed_section": {
+        "raw": "421",
+        "base_section": "421",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G711",
+      "term": "compounding of company offences",
+      "aliases": [
+        "compounding"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "compounding",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "441",
+      "parsed_section": {
+        "raw": "441",
+        "base_section": "441",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G712",
+      "term": "punishment for fraud company",
+      "aliases": [
+        "corporate fraud"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "corporate fraud",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "447",
+      "parsed_section": {
+        "raw": "447",
+        "base_section": "447",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G713",
+      "term": "dormant company",
+      "aliases": [
+        "inactive company"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "inactive company",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Companies Act, 2013",
+      "corpus_act_id": "IN-ACT-2013-companies-act-2013",
+      "section": "455",
+      "parsed_section": {
+        "raw": "455",
+        "base_section": "455",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G714",
+      "term": "voluntary liquidation",
+      "aliases": [
+        "solvent liquidation"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "solvent liquidation",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Insolvency and Bankruptcy Code, 2016",
+      "corpus_act_id": "IN-ACT-2016-insolvency-and-bankruptcy-code-2016",
+      "section": "59",
+      "parsed_section": {
+        "raw": "59",
+        "base_section": "59",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G715",
+      "term": "appeal to NCLAT insolvency",
+      "aliases": [
+        "IBC appeal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "IBC appeal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Insolvency and Bankruptcy Code, 2016",
+      "corpus_act_id": "IN-ACT-2016-insolvency-and-bankruptcy-code-2016",
+      "section": "61",
+      "parsed_section": {
+        "raw": "61",
+        "base_section": "61",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G716",
+      "term": "fresh start process",
+      "aliases": [
+        "debt relief individuals"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "debt relief individuals",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Insolvency and Bankruptcy Code, 2016",
+      "corpus_act_id": "IN-ACT-2016-insolvency-and-bankruptcy-code-2016",
+      "section": "80",
+      "parsed_section": {
+        "raw": "80",
+        "base_section": "80",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G717",
+      "term": "personal guarantor insolvency",
+      "aliases": [
+        "insolvency of personal guarantor"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "insolvency of personal guarantor",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Insolvency and Bankruptcy Code, 2016",
+      "corpus_act_id": "IN-ACT-2016-insolvency-and-bankruptcy-code-2016",
+      "section": "95",
+      "parsed_section": {
+        "raw": "95",
+        "base_section": "95",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "application by creditor; by debtor in IBC 94",
+      "law_status": "in_force",
+      "related_provisions": [
+        {
+          "act": "Insolvency and Bankruptcy Code, 2016",
+          "section": "94",
+          "relation": "cross_reference"
+        }
+      ],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G718",
+      "term": "competence of arbitral tribunal",
+      "aliases": [
+        "kompetenz-kompetenz",
+        "tribunal ruling on jurisdiction"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "kompetenz-kompetenz",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "tribunal ruling on jurisdiction",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Arbitration and Conciliation Act, 1996",
+      "corpus_act_id": "IN-ACT-1996-arbitration-and-conciliation-act-1996",
+      "section": "16",
+      "parsed_section": {
+        "raw": "16",
+        "base_section": "16",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G719",
+      "term": "settlement during arbitration",
+      "aliases": [
+        "arbitral settlement award"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "arbitral settlement award",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Arbitration and Conciliation Act, 1996",
+      "corpus_act_id": "IN-ACT-1996-arbitration-and-conciliation-act-1996",
+      "section": "30",
+      "parsed_section": {
+        "raw": "30",
+        "base_section": "30",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G720",
+      "term": "costs in arbitration",
+      "aliases": [
+        "arbitration costs"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "arbitration costs",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Arbitration and Conciliation Act, 1996",
+      "corpus_act_id": "IN-ACT-1996-arbitration-and-conciliation-act-1996",
+      "section": "31A",
+      "parsed_section": {
+        "raw": "31A",
+        "base_section": "31A",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G721",
+      "term": "correction and interpretation of award",
+      "aliases": [
+        "additional award"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "additional award",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Arbitration and Conciliation Act, 1996",
+      "corpus_act_id": "IN-ACT-1996-arbitration-and-conciliation-act-1996",
+      "section": "33",
+      "parsed_section": {
+        "raw": "33",
+        "base_section": "33",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G722",
+      "term": "confidentiality of arbitral proceedings",
+      "aliases": [
+        "arbitration confidentiality"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "arbitration confidentiality",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Arbitration and Conciliation Act, 1996",
+      "corpus_act_id": "IN-ACT-1996-arbitration-and-conciliation-act-1996",
+      "section": "42A",
+      "parsed_section": {
+        "raw": "42A",
+        "base_section": "42A",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G723",
+      "term": "limitation in arbitration",
+      "aliases": [
+        "arbitration limitation"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "arbitration limitation",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Arbitration and Conciliation Act, 1996",
+      "corpus_act_id": "IN-ACT-1996-arbitration-and-conciliation-act-1996",
+      "section": "43",
+      "parsed_section": {
+        "raw": "43",
+        "base_section": "43",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G724",
+      "term": "definition of State",
+      "aliases": [
+        "article 12"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 12",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 12",
+      "parsed_section": {
+        "raw": "Art. 12",
+        "base_section": "12",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G725",
+      "term": "laws inconsistent with fundamental rights",
+      "aliases": [
+        "article 13",
+        "judicial review"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 13",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "judicial review",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 13",
+      "parsed_section": {
+        "raw": "Art. 13",
+        "base_section": "13",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G726",
+      "term": "right against exploitation",
+      "aliases": [
+        "forced labour",
+        "begar"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "forced labour",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "begar",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 23",
+      "parsed_section": {
+        "raw": "Art. 23",
+        "base_section": "23",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G727",
+      "term": "prohibition of child labour in factories",
+      "aliases": [
+        "child labour constitution"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "child labour constitution",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 24",
+      "parsed_section": {
+        "raw": "Art. 24",
+        "base_section": "24",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G728",
+      "term": "cultural and educational rights",
+      "aliases": [
+        "protection of minority culture"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "protection of minority culture",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 29",
+      "parsed_section": {
+        "raw": "Art. 29",
+        "base_section": "29",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G729",
+      "term": "uniform civil code",
+      "aliases": [
+        "article 44"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 44",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 44",
+      "parsed_section": {
+        "raw": "Art. 44",
+        "base_section": "44",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G730",
+      "term": "fundamental duties",
+      "aliases": [
+        "article 51A"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 51A",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 51A",
+      "parsed_section": {
+        "raw": "Art. 51A",
+        "base_section": "51A",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G731",
+      "term": "pardoning power of President",
+      "aliases": [
+        "mercy President"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "mercy President",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 72",
+      "parsed_section": {
+        "raw": "Art. 72",
+        "base_section": "72",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G732",
+      "term": "pardoning power of Governor",
+      "aliases": [
+        "mercy Governor"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "mercy Governor",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 161",
+      "parsed_section": {
+        "raw": "Art. 161",
+        "base_section": "161",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G733",
+      "term": "assent to bills by Governor",
+      "aliases": [
+        "governor's assent"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "governor's assent",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 200",
+      "parsed_section": {
+        "raw": "Art. 200",
+        "base_section": "200",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G734",
+      "term": "distribution of legislative powers",
+      "aliases": [
+        "Seventh Schedule",
+        "union list state list"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "Seventh Schedule",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "union list state list",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 246",
+      "parsed_section": {
+        "raw": "Art. 246",
+        "base_section": "246",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G735",
+      "term": "repugnancy between central and state laws",
+      "aliases": [
+        "article 254"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 254",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 254",
+      "parsed_section": {
+        "raw": "Art. 254",
+        "base_section": "254",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G736",
+      "term": "inter-state water disputes",
+      "aliases": [
+        "water dispute tribunal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "water dispute tribunal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 262",
+      "parsed_section": {
+        "raw": "Art. 262",
+        "base_section": "262",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G737",
+      "term": "no tax without authority of law",
+      "aliases": [
+        "article 265"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 265",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 265",
+      "parsed_section": {
+        "raw": "Art. 265",
+        "base_section": "265",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G738",
+      "term": "freedom of trade and commerce",
+      "aliases": [
+        "article 301"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 301",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 301",
+      "parsed_section": {
+        "raw": "Art. 301",
+        "base_section": "301",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G739",
+      "term": "Election Commission",
+      "aliases": [
+        "article 324"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 324",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 324",
+      "parsed_section": {
+        "raw": "Art. 324",
+        "base_section": "324",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G740",
+      "term": "proclamation of emergency",
+      "aliases": [
+        "national emergency"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "national emergency",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 352",
+      "parsed_section": {
+        "raw": "Art. 352",
+        "base_section": "352",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G741",
+      "term": "financial emergency",
+      "aliases": [
+        "article 360"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "article 360",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Constitution of India",
+      "corpus_act_id": "IN-ACT-1950-constitution-of-india",
+      "section": "Art. 360",
+      "parsed_section": {
+        "raw": "Art. 360",
+        "base_section": "360",
+        "subsection": null,
+        "kind": "article"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G742",
+      "term": "composition scheme GST",
+      "aliases": [
+        "composition levy"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "composition levy",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "10",
+      "parsed_section": {
+        "raw": "10",
+        "base_section": "10",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G743",
+      "term": "time of supply",
+      "aliases": [
+        "time of supply of goods"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "time of supply of goods",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "12",
+      "parsed_section": {
+        "raw": "12",
+        "base_section": "12",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G744",
+      "term": "refund of GST",
+      "aliases": [
+        "GST refund"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "GST refund",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "54",
+      "parsed_section": {
+        "raw": "54",
+        "base_section": "54",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G745",
+      "term": "search and seizure GST",
+      "aliases": [
+        "GST search"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "GST search",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "67",
+      "parsed_section": {
+        "raw": "67",
+        "base_section": "67",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G746",
+      "term": "power to arrest under GST",
+      "aliases": [
+        "GST arrest"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "GST arrest",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "69",
+      "parsed_section": {
+        "raw": "69",
+        "base_section": "69",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G747",
+      "term": "summons under GST",
+      "aliases": [
+        "GST summons"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "GST summons",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "70",
+      "parsed_section": {
+        "raw": "70",
+        "base_section": "70",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G748",
+      "term": "demand from FY 2024-25 GST",
+      "aliases": [
+        "74A notice"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "74A notice",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "74A",
+      "parsed_section": {
+        "raw": "74A",
+        "base_section": "74A",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "replaces 73/74 for FY 2024-25 onwards",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G749",
+      "term": "advance ruling GST",
+      "aliases": [
+        "GST advance ruling"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "GST advance ruling",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "97",
+      "parsed_section": {
+        "raw": "97",
+        "base_section": "97",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G750",
+      "term": "appeal to GST appellate authority",
+      "aliases": [
+        "first appeal GST"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "first appeal GST",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "107",
+      "parsed_section": {
+        "raw": "107",
+        "base_section": "107",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G751",
+      "term": "appeal to GST tribunal",
+      "aliases": [
+        "GSTAT appeal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "GSTAT appeal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Central Goods and Services Tax Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-central-goods-and-services-tax-act-2017",
+      "section": "112",
+      "parsed_section": {
+        "raw": "112",
+        "base_section": "112",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G752",
+      "term": "electricity theft",
+      "aliases": [
+        "power theft",
+        "meter tampering",
+        "direct hooking"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "power theft",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "meter tampering",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "direct hooking",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Electricity Act, 2003",
+      "corpus_act_id": "IN-ACT-2003-electricity-act-2003",
+      "section": "135",
+      "parsed_section": {
+        "raw": "135",
+        "base_section": "135",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G753",
+      "term": "unauthorised use of electricity",
+      "aliases": [
+        "unauthorised use assessment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "unauthorised use assessment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Electricity Act, 2003",
+      "corpus_act_id": "IN-ACT-2003-electricity-act-2003",
+      "section": "126",
+      "parsed_section": {
+        "raw": "126",
+        "base_section": "126",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G754",
+      "term": "consumer grievance forum electricity",
+      "aliases": [
+        "electricity ombudsman"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "electricity ombudsman",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Electricity Act, 2003",
+      "corpus_act_id": "IN-ACT-2003-electricity-act-2003",
+      "section": "42(5)",
+      "parsed_section": {
+        "raw": "42(5)",
+        "base_section": "42",
+        "subsection": "5",
+        "kind": "subsection"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "ombudsman under ELEC 42(6)",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G755",
+      "term": "appeal to APTEL",
+      "aliases": [
+        "electricity appellate tribunal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "electricity appellate tribunal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Electricity Act, 2003",
+      "corpus_act_id": "IN-ACT-2003-electricity-act-2003",
+      "section": "111",
+      "parsed_section": {
+        "raw": "111",
+        "base_section": "111",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G756",
+      "term": "discrimination against persons with disabilities",
+      "aliases": [
+        "disability equality"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "disability equality",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Rights of Persons with Disabilities Act, 2016",
+      "corpus_act_id": "IN-ACT-2016-rights-of-persons-with-disabilities-act-2016",
+      "section": "3",
+      "parsed_section": {
+        "raw": "3",
+        "base_section": "3",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G757",
+      "term": "reservation in higher education for disabled",
+      "aliases": [
+        "5 percent reservation disability education"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "5 percent reservation disability education",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Rights of Persons with Disabilities Act, 2016",
+      "corpus_act_id": "IN-ACT-2016-rights-of-persons-with-disabilities-act-2016",
+      "section": "32",
+      "parsed_section": {
+        "raw": "32",
+        "base_section": "32",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G758",
+      "term": "reservation in government jobs for disabled",
+      "aliases": [
+        "4 percent reservation disability jobs"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "4 percent reservation disability jobs",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Rights of Persons with Disabilities Act, 2016",
+      "corpus_act_id": "IN-ACT-2016-rights-of-persons-with-disabilities-act-2016",
+      "section": "34",
+      "parsed_section": {
+        "raw": "34",
+        "base_section": "34",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G759",
+      "term": "offences against persons with disabilities",
+      "aliases": [
+        "disability atrocities"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "disability atrocities",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Rights of Persons with Disabilities Act, 2016",
+      "corpus_act_id": "IN-ACT-2016-rights-of-persons-with-disabilities-act-2016",
+      "section": "92",
+      "parsed_section": {
+        "raw": "92",
+        "base_section": "92",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G760",
+      "term": "right to free and compulsory education",
+      "aliases": [
+        "free education 6 to 14"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "free education 6 to 14",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Right of Children to Free and Compulsory Education Act, 2009",
+      "corpus_act_id": "IN-ACT-2009-right-of-children-to-free-and-compulsory-education-act-2009",
+      "section": "3",
+      "parsed_section": {
+        "raw": "3",
+        "base_section": "3",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G761",
+      "term": "25 percent reservation in private schools",
+      "aliases": [
+        "EWS quota school admission"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "EWS quota school admission",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Right of Children to Free and Compulsory Education Act, 2009",
+      "corpus_act_id": "IN-ACT-2009-right-of-children-to-free-and-compulsory-education-act-2009",
+      "section": "12(1)(c)",
+      "parsed_section": {
+        "raw": "12(1)(c)",
+        "base_section": "12",
+        "subsection": "1)(c",
+        "kind": "subsection"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G762",
+      "term": "no capitation fee or screening",
+      "aliases": [
+        "admission screening ban"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "admission screening ban",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Right of Children to Free and Compulsory Education Act, 2009",
+      "corpus_act_id": "IN-ACT-2009-right-of-children-to-free-and-compulsory-education-act-2009",
+      "section": "13",
+      "parsed_section": {
+        "raw": "13",
+        "base_section": "13",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G763",
+      "term": "prohibition of corporal punishment",
+      "aliases": [
+        "physical punishment school"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "physical punishment school",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Right of Children to Free and Compulsory Education Act, 2009",
+      "corpus_act_id": "IN-ACT-2009-right-of-children-to-free-and-compulsory-education-act-2009",
+      "section": "17",
+      "parsed_section": {
+        "raw": "17",
+        "base_section": "17",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G764",
+      "term": "recognition of school",
+      "aliases": [
+        "unrecognised school"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "unrecognised school",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Right of Children to Free and Compulsory Education Act, 2009",
+      "corpus_act_id": "IN-ACT-2009-right-of-children-to-free-and-compulsory-education-act-2009",
+      "section": "18",
+      "parsed_section": {
+        "raw": "18",
+        "base_section": "18",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G765",
+      "term": "power of central government environment",
+      "aliases": [
+        "environment protection measures"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "environment protection measures",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Environment (Protection) Act, 1986",
+      "corpus_act_id": "IN-ACT-1986-environment-protection-act-1986",
+      "section": "3",
+      "parsed_section": {
+        "raw": "3",
+        "base_section": "3",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G766",
+      "term": "directions for closure of industry",
+      "aliases": [
+        "environment closure order"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "environment closure order",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Environment (Protection) Act, 1986",
+      "corpus_act_id": "IN-ACT-1986-environment-protection-act-1986",
+      "section": "5",
+      "parsed_section": {
+        "raw": "5",
+        "base_section": "5",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G767",
+      "term": "hunting of wild animals prohibited",
+      "aliases": [
+        "hunting ban"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "hunting ban",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Wild Life (Protection) Act, 1972",
+      "corpus_act_id": "IN-ACT-1972-wild-life-protection-act-1972",
+      "section": "9",
+      "parsed_section": {
+        "raw": "9",
+        "base_section": "9",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G768",
+      "term": "wildlife sanctuary",
+      "aliases": [
+        "sanctuary declaration"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "sanctuary declaration",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Wild Life (Protection) Act, 1972",
+      "corpus_act_id": "IN-ACT-1972-wild-life-protection-act-1972",
+      "section": "18",
+      "parsed_section": {
+        "raw": "18",
+        "base_section": "18",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G769",
+      "term": "national park",
+      "aliases": [
+        "national park declaration"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "national park declaration",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Wild Life (Protection) Act, 1972",
+      "corpus_act_id": "IN-ACT-1972-wild-life-protection-act-1972",
+      "section": "35",
+      "parsed_section": {
+        "raw": "35",
+        "base_section": "35",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G770",
+      "term": "trade in wild animal articles prohibited",
+      "aliases": [
+        "wildlife trade"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "wildlife trade",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Wild Life (Protection) Act, 1972",
+      "corpus_act_id": "IN-ACT-1972-wild-life-protection-act-1972",
+      "section": "49B",
+      "parsed_section": {
+        "raw": "49B",
+        "base_section": "49B",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G771",
+      "term": "penalty for wildlife offences",
+      "aliases": [
+        "wildlife offence punishment"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "wildlife offence punishment",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Wild Life (Protection) Act, 1972",
+      "corpus_act_id": "IN-ACT-1972-wild-life-protection-act-1972",
+      "section": "51",
+      "parsed_section": {
+        "raw": "51",
+        "base_section": "51",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G772",
+      "term": "consent to establish water pollution",
+      "aliases": [
+        "water consent"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "water consent",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Water (Prevention and Control of Pollution) Act, 1974",
+      "corpus_act_id": "IN-ACT-1974-water-prevention-and-control-of-pollution-act-1974",
+      "section": "25",
+      "parsed_section": {
+        "raw": "25",
+        "base_section": "25",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G773",
+      "term": "consent for air pollution",
+      "aliases": [
+        "air consent"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "air consent",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Air (Prevention and Control of Pollution) Act, 1981",
+      "corpus_act_id": "IN-ACT-1981-air-prevention-and-control-of-pollution-act-1981",
+      "section": "21",
+      "parsed_section": {
+        "raw": "21",
+        "base_section": "21",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G774",
+      "term": "jurisdiction of National Green Tribunal",
+      "aliases": [
+        "NGT application"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "NGT application",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "National Green Tribunal Act, 2010",
+      "corpus_act_id": "IN-ACT-2010-national-green-tribunal-act-2010",
+      "section": "14",
+      "parsed_section": {
+        "raw": "14",
+        "base_section": "14",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G775",
+      "term": "appeal from NGT to Supreme Court",
+      "aliases": [
+        "NGT appeal"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "NGT appeal",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "National Green Tribunal Act, 2010",
+      "corpus_act_id": "IN-ACT-2010-national-green-tribunal-act-2010",
+      "section": "22",
+      "parsed_section": {
+        "raw": "22",
+        "base_section": "22",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G776",
+      "term": "food business licence",
+      "aliases": [
+        "FSSAI licence"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "FSSAI licence",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Food Safety and Standards Act, 2006",
+      "corpus_act_id": "IN-ACT-2006-food-safety-and-standards-act-2006",
+      "section": "31",
+      "parsed_section": {
+        "raw": "31",
+        "base_section": "31",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G777",
+      "term": "penalty for misbranded food",
+      "aliases": [
+        "misbranding food"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "misbranding food",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Food Safety and Standards Act, 2006",
+      "corpus_act_id": "IN-ACT-2006-food-safety-and-standards-act-2006",
+      "section": "52",
+      "parsed_section": {
+        "raw": "52",
+        "base_section": "52",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G778",
+      "term": "punishment for unsafe food",
+      "aliases": [
+        "unsafe food"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "unsafe food",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Food Safety and Standards Act, 2006",
+      "corpus_act_id": "IN-ACT-2006-food-safety-and-standards-act-2006",
+      "section": "59",
+      "parsed_section": {
+        "raw": "59",
+        "base_section": "59",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G779",
+      "term": "spurious drugs offence",
+      "aliases": [
+        "adulterated or spurious drugs"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "adulterated or spurious drugs",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Drugs and Cosmetics Act, 1940",
+      "corpus_act_id": "IN-ACT-1940-drugs-and-cosmetics-act-1940",
+      "section": "27",
+      "parsed_section": {
+        "raw": "27",
+        "base_section": "27",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G780",
+      "term": "presumption of severe stress in attempted suicide",
+      "aliases": [
+        "decriminalisation of suicide attempt"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "decriminalisation of suicide attempt",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Mental Healthcare Act, 2017",
+      "corpus_act_id": "IN-ACT-2017-mental-healthcare-act-2017",
+      "section": "115",
+      "parsed_section": {
+        "raw": "115",
+        "base_section": "115",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G781",
+      "term": "medical termination of pregnancy",
+      "aliases": [
+        "abortion 24 weeks",
+        "MTP"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "abortion 24 weeks",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "MTP",
+          "require_word_boundary": true,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Medical Termination of Pregnancy Act, 1971",
+      "corpus_act_id": "IN-ACT-1971-medical-termination-of-pregnancy-act-1971",
+      "section": "3",
+      "parsed_section": {
+        "raw": "3",
+        "base_section": "3",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G782",
+      "term": "prohibition of sex determination",
+      "aliases": [
+        "sex selection",
+        "prenatal sex test"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "sex selection",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        },
+        {
+          "text": "prenatal sex test",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994",
+      "corpus_act_id": "IN-ACT-1994-pre-conception-and-pre-natal-diagnostic-techniques-prohibition-of-sex-selection-act-1994",
+      "section": "6",
+      "parsed_section": {
+        "raw": "6",
+        "base_section": "6",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G783",
+      "term": "disqualification on conviction election",
+      "aliases": [
+        "disqualification of MP MLA"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "disqualification of MP MLA",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Representation of the People Act, 1951",
+      "corpus_act_id": "IN-ACT-1951-representation-of-the-people-act-1951",
+      "section": "8",
+      "parsed_section": {
+        "raw": "8",
+        "base_section": "8",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G784",
+      "term": "election petition",
+      "aliases": [
+        "challenge to election"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "challenge to election",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Representation of the People Act, 1951",
+      "corpus_act_id": "IN-ACT-1951-representation-of-the-people-act-1951",
+      "section": "81",
+      "parsed_section": {
+        "raw": "81",
+        "base_section": "81",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G785",
+      "term": "corrupt practices election",
+      "aliases": [
+        "electoral corrupt practice"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "electoral corrupt practice",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Representation of the People Act, 1951",
+      "corpus_act_id": "IN-ACT-1951-representation-of-the-people-act-1951",
+      "section": "123",
+      "parsed_section": {
+        "raw": "123",
+        "base_section": "123",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G786",
+      "term": "easement by prescription",
+      "aliases": [
+        "20 years easement"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "20 years easement",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Indian Easements Act, 1882",
+      "corpus_act_id": "IN-ACT-1882-indian-easements-act-1882",
+      "section": "15",
+      "parsed_section": {
+        "raw": "15",
+        "base_section": "15",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G787",
+      "term": "class I heirs Hindu succession",
+      "aliases": [
+        "Hindu male intestate succession"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "Hindu male intestate succession",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Hindu Succession Act, 1956",
+      "corpus_act_id": "IN-ACT-1956-hindu-succession-act-1956",
+      "section": "8",
+      "parsed_section": {
+        "raw": "8",
+        "base_section": "8",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "Class I heirs listed in the Schedule",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G788",
+      "term": "property of Hindu female absolute",
+      "aliases": [
+        "female absolute owner"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "female absolute owner",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Hindu Succession Act, 1956",
+      "corpus_act_id": "IN-ACT-1956-hindu-succession-act-1956",
+      "section": "14",
+      "parsed_section": {
+        "raw": "14",
+        "base_section": "14",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G789",
+      "term": "testamentary succession Hindu",
+      "aliases": [
+        "Hindu will"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "Hindu will",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Hindu Succession Act, 1956",
+      "corpus_act_id": "IN-ACT-1956-hindu-succession-act-1956",
+      "section": "30",
+      "parsed_section": {
+        "raw": "30",
+        "base_section": "30",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
+      },
+      "note": "",
+      "law_status": "in_force",
+      "related_provisions": [],
+      "overrides_general_law": false,
+      "superseded_general_provisions": [],
+      "special_law_warning": null
+    },
+    {
+      "id": "G790",
+      "term": "application of Shariat",
+      "aliases": [
+        "Muslim personal law application"
+      ],
+      "guarded_aliases": [
+        {
+          "text": "Muslim personal law application",
+          "require_word_boundary": false,
+          "case_sensitive": false
+        }
+      ],
+      "typos": [],
+      "act": "Muslim Personal Law (Shariat) Application Act, 1937",
+      "corpus_act_id": "IN-ACT-1937-muslim-personal-law-shariat-application-act-1937",
+      "section": "2",
+      "parsed_section": {
+        "raw": "2",
+        "base_section": "2",
+        "subsection": null,
+        "kind": "numeric"
+      },
+      "old_law": "",
+      "parsed_old_law": {
+        "raw": "",
+        "is_new": false,
+        "omitted": false,
+        "entries": []
       },
       "note": "",
       "law_status": "in_force",

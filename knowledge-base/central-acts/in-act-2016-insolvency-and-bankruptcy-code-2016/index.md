@@ -10,14 +10,103 @@ year: 2016
 ## Preamble
 1 
 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+  
+
+The Insolvency and Bankruptcy Code, 2016  
+
+(ACT NO. 31 OF 2016) 
+
+[As on the 2nd July, 2026] 
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+  
+
+ 
+
+IndiaCode
+
+2 
+
+LIST OF AMENDING ACTS 
+
+1.  The Insolvency and Bankruptcy Code (Amendment) Act, 2018 (8 of 2018). 
+2.  The Insolvency and Bankruptcy Code (Second Amendment) Act, 2018 (26 of 2018). 
+3.  The Insolvency and Bankruptcy Code (Amendment) Act, 2019 (26 of 2019). 
+4.  The Insolvency and Bankruptcy Code (Amendment) Act, 2020 (1 of 2020). 
+5.  The Insolvency and Bankruptcy Code ((Second Amendment) Act, 2020 (17 of 2020). 
+6.  The Insolvency and Bankruptcy Code (Amendment) Act, 2021 (26 of 2021). 
+7.  The Insolvency and Bankruptcy Code (Amendment) Act, 2026 (6 of 2026). 
+ 
+ 
+ 
+  _______ 
+ 
+ 
+  LIST OF ABBREVIATIONS USED 
+Cl., cls.               .  .  .  .            .            for            Clause, clauses. 
+Ins.                  .  .  .  .  .            ,,               Inserted. 
+Notifn.    .  .  .  .  .   ,,      Notification. 
+S., ss.    .  .  .  .  .   ,,      Section, sections. 
+Sch.    .  .  .  .  .   ,,      Schedule. 
+Subs.    .  .  .  .  .   ,,      Substituted. 
+w.e.f.    .  .  .  .  .   ,,      with effect from. 
+
+ 
+
+ 
+  
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+ IndiaCode
+
+3 
+
 THE INSOLVENCY AND BANKRUPTCY CODE, 2016 
-
-Last Update 18-8-2021 
-
 ___________ 
 
 ARRANGEMENT OF SECTIONS 
-
 ___________   
 
 PART I 
@@ -31,8 +120,7 @@ SECTIONS
 2. Application. 
 
 3. Definitions. 
-
-PART II 
+ PART II 
 
 INSOLVENCY RESOLUTION AND LIQUIDATION FOR CORPORATE PERSONS 
 
@@ -43,8 +131,7 @@ PRELIMINARY
 4. Application of this Part. 
 
 5. Definitions. 
-
-CHAPTER II 
+ CHAPTER II 
 
 CORPORATE INSOLVENCY RESOLUTION PROCESS 
 
@@ -82,13 +169,14 @@ CORPORATE INSOLVENCY RESOLUTION PROCESS
 
  
 
+ 
+ IndiaCode
 
-
-2 
+4 
 
 SECTIONS 
 
-19. Personnel to extend co-operation to interim resolution professional. 
+19. Persons to extend co-operation to interim resolution professional. 
 
 20. Management of operations of corporate debtor as going concern. 
 
@@ -102,13 +190,15 @@ SECTIONS
 
 25. Duties of resolution professional. 
 
-25A. Rights and duties of authorised representative of financial creditors.  
+25A. Rights and duties of authorised representative of financial creditors.   
 
-26. Application for avoidance of transactions not to affect proceedings. 
+26. Application in respect of certain transactions or trading not to affect processes. 
 
 27. Replacement of resolution professional by committee of creditors. 
 
 28. Approval of committee of creditors for certain actions. 
+
+28A. Transfer of assets of guarantor of corporate debtor during process. 
 
 29.  Preparation of information memorandum. 
 
@@ -121,8 +211,7 @@ SECTIONS
 32. Appeal. 
 
 32A. Liability for prior offences, etc. 
-
-CHAPTER III 
+ CHAPTER III 
 
 LIQUIDATION PROCESS 
 
@@ -130,37 +219,38 @@ LIQUIDATION PROCESS
 
 34. Appointment of liquidator and fee to be paid. 
 
+34A. Replacement of liquidator by committee of creditors. 
+
 35. Powers and duties of liquidator. 
 
 36. Liquidation estate. 
 
 37. Powers of liquidator to access information. 
 
-38. Consolidation of claims. 
+38. Omitted. 
 
-39. Verification of claims. 
+39. Omitted. 
 
-40. Admission or rejection of claims. 
+40. Omitted. 
 
-41. Determination of valuation of claims. 
+41. Omitted. 
 
-42. Appeal against the decision of liquidator. 
+42. Omitted. 
 
 43. Preferential transactions and relevant time. 
 
 44. Orders in case of preferential transactions. 
+ IndiaCode
 
-45. Avoidance of undervalued transactions. 
-
-46. Relevant period for avoidable transactions. 
-
-
-
-3 
+5 
 
 SECTIONS 
 
-47. Application by creditor in cases of undervalued transactions. 
+45. Avoidance of undervalued transactions. 
+
+46. Relevant period for undervalued transactions. 
+
+47. Application by creditors, member or partner in cases of certain transactions or trading. 
 
 48. Order in cases of undervalued transactions. 
 
@@ -175,15 +265,12 @@ SECTIONS
 53. Distribution of assets. 
 
 54. Dissolution of corporate debtor. 
-
-CHAPTER III-A 
-
+ CHAPTER III-A 
 PRE-PACKAGED INSOLVENCY RESOLUTION PROCESS 
 
 54A. Corporate debtors eligible for pre-packaged insolvency resolution process. 
 
 54B. Duties of insolvency professional before initiation of pre-packaged insolvency resolution 
-
 process. 
 
 54C. Application to initiate pre-packaged insolvency resolution process. 
@@ -191,7 +278,6 @@ process.
 54D. Time-limit for completion of pre-packaged insolvency resolution process. 
 
 54E. Declaration of moratorium and public announcement during pre-packaged insolvency resolution 
-
 process. 
 
 54F. Duties and powers of resolution professional during pre-packaged insolvency resolution process. 
@@ -216,33 +302,22 @@ process.
 
 54P. Application of provisions of Chapters II, III, VI and VII to this Chapter. 
 
-CHAPTER IV 
-
-FAST TRACK CORPORATE INSOLVENCY RESOLUTION PROCESS 
-
-55. Fast track corporate insolvency resolution process. 
-
-56. Time period for completion of fast track corporate insolvency resolution process. 
-
-57. Manner of initiating fast track corporate insolvency resolution process. 
-
-58. Applicability of Chapter II to this Chapter. 
-
-
-
-4 
+OMITTED 
 
 CHAPTER V 
 
 VOLUNTARY LIQUIDATION OF CORPORATE PERSONS 
 
-SECTIONS 
-
 59. Voluntary liquidation of corporate persons. 
+ IndiaCode
+
+6 
 
 CHAPTER VI 
 
 ADJUDICATING AUTHORITY FOR CORPORATE PERSONS 
+
+SECTIONS 
 
 60. Adjudicating Authority for corporate persons. 
 
@@ -254,9 +329,11 @@ ADJUDICATING AUTHORITY FOR CORPORATE PERSONS
 
 64. Expeditious disposal of applications. 
 
+64A. Peralty for initiating frivolous or vexatious proceedings under Part II. 
+
 65. Fraudulent or malicious initiation of proceedings. 
 
-66. Fraudulent trading or wrongful trading. 
+66. Fraudulent or wrongful trading. 
 
 67. Proceedings under section 66. 
 
@@ -275,34 +352,19 @@ OFFENCES AND PENALTIES
 71. Punishment for falsification of books of corporate debtor. 
 
 72. Punishment for wilful and material omissions from statements relating to affairs of corporate 
-
 debtor. 
 
 73. Punishment for false representations to creditors. 
 
-74. Punishment for contravention of moratorium or the resolution plan. 
+74. Omitted. 
 
 75. Punishment for false information furnished in application. 
 
-76. Punishment for non-disclosure of dispute or repayment of debt by operational creditor. 
+76. Omitted. 
 
 77. Punishment for providing false information in application made by corporate debtor. 
 
 77A. Punishment for offences related to pre-packaged insolvency resolution process. 
-
- 
-
- 
-
- 
-
- 
-
- 
-
-
-
-5 
 
 PART III 
 
@@ -312,15 +374,20 @@ CHAPTER I
 
 PRELIMINARY 
 
-SECTIONS 
-
 78. Application. 
 
 79. Definitions. 
 
+ 
+ IndiaCode
+
+7 
+
 CHAPTER II 
 
 FRESH START PROCESS 
+
+SECTIONS 
 
 80. Eligibility for making an application. 
 
@@ -349,10 +416,7 @@ FRESH START PROCESS
 92. Discharge order. 
 
 93. Standard of conduct. 
-
- 
-
-CHAPTER III 
+ CHAPTER III 
 
 INSOLVENCY RESOLUTION PROCESS 
 
@@ -368,12 +432,6 @@ INSOLVENCY RESOLUTION PROCESS
 
 99. Submission of report by resolution professional. 
 
-
-
-6 
-
-SECTIONS 
-
 100. Admission or rejection of application. 
 
 101. Moratorium. 
@@ -384,7 +442,12 @@ SECTIONS
 
 104. Preparation of list of creditors. 
 
-105. Repayment plan. 
+       105. Repayment plan.  
+ IndiaCode
+
+8 
+
+SECTIONS 
 
 106. Report of resolution professional on repayment plan. 
 
@@ -415,8 +478,7 @@ SECTIONS
 119. Discharge order. 
 
 120. Standard of conduct. 
-
-CHAPTER IV 
+ CHAPTER IV 
 
 BANKRUPTCY ORDER FOR INDIVIDUALS AND PARTNERSHIP FIRMS 
 
@@ -432,12 +494,6 @@ BANKRUPTCY ORDER FOR INDIVIDUALS AND PARTNERSHIP FIRMS
 
 126. Bankruptcy order. 
 
-
-
-7 
-
-SECTIONS 
-
 127. Validity of bankruptcy order. 
 
 128. Effect of bankruptcy order. 
@@ -448,7 +504,14 @@ SECTIONS
 
 131. Registration of claims. 
 
-132. Preparation of list of creditors. 
+       132. Preparation of list of creditors.  
+
+ 
+ IndiaCode
+
+9 
+
+SECTIONS 
 
 133. Summoning of meeting of creditors. 
 
@@ -481,8 +544,7 @@ SECTIONS
 147. Vacancy in office of bankruptcy trustee. 
 
 148. Release of bankruptcy trustee. 
-
-CHAPTER V 
+ CHAPTER V 
 
 ADMINISTRATION AND DISTRIBUTION OF THE ESTATE OF THE BANKRUPT 
 
@@ -498,12 +560,6 @@ ADMINISTRATION AND DISTRIBUTION OF THE ESTATE OF THE BANKRUPT
 
 154. Vesting of estate of bankrupt in bankruptcy trustee. 
 
-
-
-8 
-
-SECTIONS 
-
 155. Estate of bankrupt. 
 
 156. Delivery of property and documents to bankruptcy trustee. 
@@ -512,7 +568,14 @@ SECTIONS
 
 158. Restrictions on disposition of property. 
 
-159. After-acquired property of bankrupt. 
+       159. After-acquired property of bankrupt.  
+
+ 
+ IndiaCode
+
+10 
+
+SECTIONS 
 
 160. Onerous property of bankrupt. 
 
@@ -523,6 +586,8 @@ SECTIONS
 163. Challenge against disclaimed property. 
 
 164. Undervalued transactions. 
+
+164A. Transactions defrauding creditors. 
 
 165. Preference transactions. 
 
@@ -551,8 +616,7 @@ SECTIONS
 177. Claims of creditors. 
 
 178. Priority of payment of debts. 
-
-CHAPTER VI 
+ CHAPTER VI 
 
 ADJUDICATING AUTHORITY FOR INDIVIDUALS AND PARTNERSHIP FIRMS 
 
@@ -564,17 +628,22 @@ ADJUDICATING AUTHORITY FOR INDIVIDUALS AND PARTNERSHIP FIRMS
 
 182. Appeal to Supreme Court. 
 
-
-
-9 
-
-SECTIONS 
-
 183. Expeditious disposal of applications. 
+
+       183A. Penalty for initiating frivolous or vexatious proceeding under Part III.  
+
+ 
+  
+
+IndiaCode
+
+11 
 
 CHAPTER VII 
 
 OFFENCES AND PENALTIES 
+
+SECTIONS 
 
 184. Punishment for false information, etc., by creditor in insolvency resolution process. 
 
@@ -583,8 +652,7 @@ OFFENCES AND PENALTIES
 186. Punishment for false information, concealment, etc., by bankrupt. 
 
 187. Punishment for certain actions. 
-
-PART IV 
+ PART IV 
 
 REGULATION OF INSOLVENCY PROFESSIONALS, AGENCIES AND INFORMATION UTILITIES 
 
@@ -617,8 +685,7 @@ POWERS AND FUNCTIONS OF THE BOARD
 197. Constitution of advisory committee, executive committee or other committee. 
 
 198. Condonation of delay. 
-
-CHAPTER III 
+ CHAPTER III 
 
 INSOLVENCY PROFESSIONAL AGENCIES 
 
@@ -630,9 +697,10 @@ INSOLVENCY PROFESSIONAL AGENCIES
 
 202. Appeal to National Company Law Appellate Tribunal. 
 
+ 
+ IndiaCode
 
-
-10 
+12 
 
 SECTIONS 
 
@@ -668,7 +736,7 @@ INFORMATION UTILITIES
 
 214. Obligations of information utility. 
 
-215. Procedure for submission, etc., of financial information. 
+215. Submission and authentication of financial information to information utilities. 
 
 216. Rights and obligations of persons submitting financial information. 
 
@@ -676,11 +744,11 @@ CHAPTER VI
 
 INSPECTION AND INVESTIGATION 
 
-217. Complaints against insolvency professional agency or its member or information utility. 
+217. Complaints against service providers. 
 
-218. Investigation of insolvency professional agency or its member or information utility. 
+218. Investigation of service providers. 
 
-219. Show cause notice to insolvency professional agency or its member or information utility. 
+219. Show cause notice to service provider. 
 
 220. Appointment of disciplinary committee. 
 
@@ -693,12 +761,11 @@ FINANCE, ACCOUNTS AND AUDIT
 222. Board’s Fund. 
 
 223. Accounts and audit. 
+  
 
- 
+IndiaCode
 
-
-
-11 
+13 
 
 PART V 
 
@@ -730,7 +797,7 @@ SECTIONS
 
 235. Letter of request to a country outside India in certain cases. 
 
-235A. Punishment where no specific penalty or punishment is provided. 
+235A. Power of Adjudicating Authority to impose penalties. 
 
 236. Trial of offences by Special Court. 
 
@@ -761,10 +828,9 @@ SECTIONS
 247. Amendments of Act 43 of 1961. 
 
 248. Amendments of Act 52 of 1962. 
+ IndiaCode
 
-
-
-12 
+14 
 
 SECTIONS 
 
@@ -804,31 +870,40 @@ THE TENTH SCHEDULE.
 
 THE ELEVENTH SCHEDULE. 
 
+THE TWELFTH SCHEDULE. 
 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
 
-13 
+IndiaCode
+
+15 
 
 THE INSOLVENCY AND BANKRUPTCY CODE, 2016 
-
-ACT NO. 31 OF 2016 
-
-[28th May, 2016.] 
-
+ACT NO. 31 OF 2016  [28th May, 2016.] 
 An Act to consolidate and amend the laws relating to reorganisation and insolvency resolution of 
-
-corporate persons, partnership firms and individuals in a time bound manner for 
-
+corporate  persons,  partnership  firms  and  individuals  in  a  time  bound  manner  for 
 maximisation of value of assets of such persons, to promote entrepreneurship, availability of 
-
-credit and balance the interests of all the stakeholders including alteration in the order of 
-
-priority of payment of Government dues and to establish an Insolvency and Bankruptcy 
-
+credit  and  balance  the  interests  of  all  the  stakeholders  including  alteration  in  the  order  of 
+priority  of  payment  of  Government  dues  and  to  establish  an  Insolvency  and  Bankruptcy 
 Board of India, and for matters connected therewith or incidental thereto. 
 BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India as follows:—
 
 ## Table of Sections
 - [Section 1: Short title, extent and commencement](./sections/sec-1.md)
+- [Section 1: The proviso omitted by the Jammu and Kashmir Reorganization (Adaptation of Central Laws) Order, 2020, vide notification No](./sections/sec-1.md)
 - [Section 2: Application](./sections/sec-2.md)
 - [Section 3: Definitions](./sections/sec-3.md)
 - [Section 4: Application of this Part](./sections/sec-4.md)
@@ -836,10 +911,12 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 6: Persons who may initiate corporate insolvency resolution process](./sections/sec-6.md)
 - [Section 7: Initiation of corporate insolvency resolution process by financial creditor](./sections/sec-7.md)
 - [Section 8: Insolvency resolution by operational creditor](./sections/sec-8.md)
+- [Section 9: Application for initiation of corporate insolvency resolution process by operational creditor](./sections/sec-9.md)
 - [Section 10: Initiation of corporate insolvency resolution process by corporate applicant](./sections/sec-10.md)
 - [Section 10A: Suspension of initiation of corporate insolvency resolution process](./sections/sec-10a.md)
 - [Section 11: Persons not entitled to make application](./sections/sec-11.md)
-- [Section 12: Time](./sections/sec-12.md)
+- [Section 11A: Disposal of applications under section 54C and under section 7 or section 9 or section 10](./sections/sec-11a.md)
+- [Section 12: Time-limit for completion of insolvency resolution process](./sections/sec-12.md)
 - [Section 12A: Withdrawal of application admitted under section 7, 9 or 10](./sections/sec-12a.md)
 - [Section 13: Declaration of moratorium and public announcement](./sections/sec-13.md)
 - [Section 14: Moratorium](./sections/sec-14.md)
@@ -847,7 +924,7 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 16: Appointment and tenure of interim resolution professional](./sections/sec-16.md)
 - [Section 17: Management of affairs of corporate debtor by interim resolution professional](./sections/sec-17.md)
 - [Section 18: Duties of interim resolution professional](./sections/sec-18.md)
-- [Section 19: Personnel to extend cooperation to interim resolution professional](./sections/sec-19.md)
+- [Section 19: Persons] to extend cooperation to interim resolution professional](./sections/sec-19.md)
 - [Section 20: Management of operations of corporate debtor as going concern](./sections/sec-20.md)
 - [Section 21: Committee of creditors](./sections/sec-21.md)
 - [Section 22: Appointment of resolution professional](./sections/sec-22.md)
@@ -855,9 +932,10 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 24: Meeting of committee of creditors](./sections/sec-24.md)
 - [Section 25: Duties of resolution professional](./sections/sec-25.md)
 - [Section 25A: Rights and duties of authorised representative of financial creditors](./sections/sec-25a.md)
-- [Section 26: Application for avoidance of transactions not to affect proceedings](./sections/sec-26.md)
+- [Section 26: Application in respect of certain transactions or trading not to affect processes](./sections/sec-26.md)
 - [Section 27: Replacement of resolution professional by committee of creditors](./sections/sec-27.md)
 - [Section 28: Approval of committee of creditors for certain actions](./sections/sec-28.md)
+- [Section 28A: Transfer of assets of guarantor of corporate debtor during process](./sections/sec-28a.md)
 - [Section 29: Preparation of information memorandum](./sections/sec-29.md)
 - [Section 29A: Person not eligible to be resolution applicant](./sections/sec-29a.md)
 - [Section 30: Submission of resolution plan](./sections/sec-30.md)
@@ -866,6 +944,7 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 32A: Liability for prior offences, etc](./sections/sec-32a.md)
 - [Section 33: Initiation of liquidation](./sections/sec-33.md)
 - [Section 34: Appointment of liquidator and fee to be paid](./sections/sec-34.md)
+- [Section 34A: Replacement of liquidator by committee of creditors](./sections/sec-34a.md)
 - [Section 35: Powers and duties of liquidator](./sections/sec-35.md)
 - [Section 36: Liquidation estate](./sections/sec-36.md)
 - [Section 37: Powers of liquidator to access information](./sections/sec-37.md)
@@ -877,49 +956,51 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 43: Preferential transactions and relevant time](./sections/sec-43.md)
 - [Section 44: Orders in case of preferential transactions](./sections/sec-44.md)
 - [Section 45: Avoidance of undervalued transactions](./sections/sec-45.md)
-- [Section 46: Relevant period for avoidable transactions](./sections/sec-46.md)
-- [Section 47: Application by creditor in cases of undervalued transactions](./sections/sec-47.md)
+- [Section 46: Relevant period for 2[undervalued] transactions](./sections/sec-46.md)
+- [Section 47: Application by creditors, member or partner in case of certain transactions or trading](./sections/sec-47.md)
 - [Section 48: Order in cases of undervalued transactions](./sections/sec-48.md)
 - [Section 49: Transactions defrauding creditors](./sections/sec-49.md)
 - [Section 50: Extortionate credit transactions](./sections/sec-50.md)
 - [Section 51: Order of Adjudicating Authority in respect of extortionate credit transactions](./sections/sec-51.md)
-- [Section 52: Second creditor in liquidation proceedings](./sections/sec-52.md)
+- [Section 52: Secured creditor in liquidation proceedings](./sections/sec-52.md)
 - [Section 53: Distribution of assets](./sections/sec-53.md)
 - [Section 54: Dissolution of corporate debtor](./sections/sec-54.md)
-- [Section 54A: Corporate debtors eligible for pre](./sections/sec-54a.md)
-- [Section 54B: Duties of insolvency professional before initiation of pre](./sections/sec-54b.md)
-- [Section 54C: Application to initiate pre](./sections/sec-54c.md)
-- [Section 54D: Time](./sections/sec-54d.md)
+- [Section 54A: Corporate debtors eligible for pre-packaged insolvency resolution process](./sections/sec-54a.md)
+- [Section 54B: Duties of insolvency professional before initiation of pre-packaged insolvency resolution process](./sections/sec-54b.md)
+- [Section 54C: Application to initiate pre-packaged insolvency resolution process](./sections/sec-54c.md)
+- [Section 54D: Time-limit for completion of pre-packaged insolvency resolution process](./sections/sec-54d.md)
+- [Section 54E: Declaration of moratorium and public announcement during pre-packaged insolvency resolution process](./sections/sec-54e.md)
+- [Section 54F: Duties and powers of resolution professional during pre-packaged insolvency resolution process](./sections/sec-54f.md)
 - [Section 54G: List of claims and preliminary information memorandum](./sections/sec-54g.md)
 - [Section 54H: Management of affairs of corporate debtor](./sections/sec-54h.md)
 - [Section 54J: Vesting management of corporate debtor with resolution professional](./sections/sec-54j.md)
 - [Section 54K: Consideration and approval of resolution plan](./sections/sec-54k.md)
 - [Section 54L: Approval of resolution plan](./sections/sec-54l.md)
 - [Section 54M: Appeal against order under section 54L](./sections/sec-54m.md)
-- [Section 54N: Termination of prepackaged insolvency resolution process](./sections/sec-54n.md)
+- [Section 54N: Termination of pre-packaged insolvency resolution process](./sections/sec-54n.md)
 - [Section 54P: Application of provisions of Chapters II, III, VI and VII to this Chapter](./sections/sec-54p.md)
-- [Section 55: Fast track corporate insolvency resolution process](./sections/sec-55.md)
-- [Section 56: Time period for completion of fast track corporate insolvency resolution process](./sections/sec-56.md)
-- [Section 57: Manner of initiating fast track corporate insolvency resolution process](./sections/sec-57.md)
-- [Section 58: Applicability of Chapter II to this Chapter](./sections/sec-58.md)
 - [Section 59: Voluntary liquidation of corporate persons](./sections/sec-59.md)
 - [Section 60: Adjudicating authority for corporate persons](./sections/sec-60.md)
 - [Section 61: Appeals and Appellate Authority](./sections/sec-61.md)
 - [Section 62: Appeal to Supreme Court](./sections/sec-62.md)
 - [Section 63: Civil court not to have jurisdiction](./sections/sec-63.md)
 - [Section 64: Expeditious disposal of applications](./sections/sec-64.md)
+- [Section 64A: Penalty for initiating frivolous or vexatious proceedings under Part II](./sections/sec-64a.md)
 - [Section 65: Fraudulent or malicious initiation of proceedings](./sections/sec-65.md)
-- [Section 66: Fraudulent trading or wrongful trading](./sections/sec-66.md)
+- [Section 66: Fraudulent or wrongful trading](./sections/sec-66.md)
 - [Section 67: Proceedings under section 66](./sections/sec-67.md)
-- [Section 67A: Fraudulent management of corporate debtor during pre](./sections/sec-67a.md)
+- [Section 67A: Fraudulent management of corporate debtor during pre-packaged insolvency resolution process](./sections/sec-67a.md)
+- [Section 67B: Contravention of moratorium or resolution plan](./sections/sec-67b.md)
+- [Section 67C: Contravention for non-disclosure of dispute or payment of debt by operational creditor](./sections/sec-67c.md)
 - [Section 68: Punishment for concealment of property](./sections/sec-68.md)
 - [Section 69: Punishment for transactions defrauding creditors](./sections/sec-69.md)
 - [Section 70: Punishment for misconduct in course of corporate insolvency resolution process](./sections/sec-70.md)
 - [Section 71: Punishment for falsification of books of corporate debtor](./sections/sec-71.md)
+- [Section 72: Punishment for wilful and material omissions from statements relating to affairs of corporate debtor](./sections/sec-72.md)
 - [Section 73: Punishment for false representations to creditors](./sections/sec-73.md)
 - [Section 74: Punishment for contravention of moratorium or the resolution plan](./sections/sec-74.md)
 - [Section 75: Punishment for false information furnished in application](./sections/sec-75.md)
-- [Section 76: Punishment for non](./sections/sec-76.md)
+- [Section 76: Punishment for non-disclosure of dispute or payment of debt by operational creditor](./sections/sec-76.md)
 - [Section 77: Punishment for providing false information in application made by corporate debtor](./sections/sec-77.md)
 - [Section 77A: Punishment for offences related to prepackaged insolvency resolution process](./sections/sec-77a.md)
 - [Section 78: Application](./sections/sec-78.md)
@@ -988,8 +1069,8 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 141: Restrictions on bankrupt](./sections/sec-141.md)
 - [Section 142: Modification or recall of bankruptcy order](./sections/sec-142.md)
 - [Section 143: Standard of conduct](./sections/sec-143.md)
-- [Section 144: Fees of bankruptcy order](./sections/sec-144.md)
-- [Section 145: Replacement of bankruptcy order](./sections/sec-145.md)
+- [Section 144: Fees of bankruptcy trustee](./sections/sec-144.md)
+- [Section 145: Replacement of bankruptcy trustee](./sections/sec-145.md)
 - [Section 146: Resignation by bankruptcy trustee](./sections/sec-146.md)
 - [Section 147: Vacancy in office of bankruptcy trustee](./sections/sec-147.md)
 - [Section 148: Release of bankruptcy trustee](./sections/sec-148.md)
@@ -1003,12 +1084,13 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 156: Delivery of property and documents to bankruptcy trustee](./sections/sec-156.md)
 - [Section 157: Acquisition of control by bankruptcy trustee](./sections/sec-157.md)
 - [Section 158: Restrictions on disposition of property](./sections/sec-158.md)
-- [Section 159: After](./sections/sec-159.md)
+- [Section 159: After-acquired property of bankrupt](./sections/sec-159.md)
 - [Section 160: Onerous property of bankrupt](./sections/sec-160.md)
 - [Section 161: Notice to disclaim onerous property](./sections/sec-161.md)
 - [Section 162: Disclaimer of leaseholds](./sections/sec-162.md)
 - [Section 163: Challenge against disclaimed property](./sections/sec-163.md)
 - [Section 164: Undervalued transactions](./sections/sec-164.md)
+- [Section 164A: Transactions defrauding creditors](./sections/sec-164a.md)
 - [Section 165: Preference transactions](./sections/sec-165.md)
 - [Section 166: Effect of order](./sections/sec-166.md)
 - [Section 167: Extortionate credit transactions](./sections/sec-167.md)
@@ -1017,7 +1099,7 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 170: Administration of estate of deceased bankrupt](./sections/sec-170.md)
 - [Section 171: Proof of debt](./sections/sec-171.md)
 - [Section 172: Proof of debt by secured creditors](./sections/sec-172.md)
-- [Section 173: Mutual credit and set](./sections/sec-173.md)
+- [Section 173: Mutual credit and set-off](./sections/sec-173.md)
 - [Section 174: Distribution of interim dividend](./sections/sec-174.md)
 - [Section 175: Distribution of property](./sections/sec-175.md)
 - [Section 176: Final dividend](./sections/sec-176.md)
@@ -1028,6 +1110,7 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 181: Appeal to Debt Recovery Appellate Tribunal](./sections/sec-181.md)
 - [Section 182: Appeal to Supreme Court](./sections/sec-182.md)
 - [Section 183: Expeditious disposal of applications](./sections/sec-183.md)
+- [Section 183A: Penalty for initiating frivolous or vexatious proceedings under Part III](./sections/sec-183a.md)
 - [Section 184: Punishment for false information, etc](./sections/sec-184.md)
 - [Section 185: Punishment for contravention of provisions](./sections/sec-185.md)
 - [Section 186: Punishment for false information, concealment, etc](./sections/sec-186.md)
@@ -1043,12 +1126,13 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 196: Powers and functions of Board](./sections/sec-196.md)
 - [Section 197: Constitution of advisory committee, executive committee or other committee](./sections/sec-197.md)
 - [Section 198: Condonation of delay](./sections/sec-198.md)
+- [Section 199: No person to function as insolvency professional agency without valid certificate of registration](./sections/sec-199.md)
 - [Section 200: Principles governing registration of insolvency professional agency](./sections/sec-200.md)
 - [Section 201: Registration of insolvency professional agency](./sections/sec-201.md)
 - [Section 202: Appeal to National Company Law Appellate Tribunal](./sections/sec-202.md)
 - [Section 203: Governing Board of insolvency professional agency](./sections/sec-203.md)
 - [Section 204: Functions of insolvency professional agencies](./sections/sec-204.md)
-- [Section 205: Insolvency professional agencies to make bye](./sections/sec-205.md)
+- [Section 205: Insolvency professional agencies to make bye-laws](./sections/sec-205.md)
 - [Section 206: Enrolled and registered persons to act as insolvency professionals](./sections/sec-206.md)
 - [Section 207: Registration of insolvency professionals](./sections/sec-207.md)
 - [Section 208: Functions and obligations of insolvency professionals](./sections/sec-208.md)
@@ -1058,9 +1142,11 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 212: Governing Board of information utility](./sections/sec-212.md)
 - [Section 213: Core services, etc](./sections/sec-213.md)
 - [Section 214: Obligation of information utility](./sections/sec-214.md)
-- [Section 215: Procedure for submission, etc](./sections/sec-215.md)
+- [Section 215: Submission and authentication of financial information to information utilities](./sections/sec-215.md)
 - [Section 216: Rights and obligations of persons submitting financial information](./sections/sec-216.md)
-- [Section 217: Complaints against insolvency professional agency or its member or information utility](./sections/sec-217.md)
+- [Section 217: Complaints against service providers](./sections/sec-217.md)
+- [Section 218: Investigation of service providers](./sections/sec-218.md)
+- [Section 219: Show cause notice to service provider](./sections/sec-219.md)
 - [Section 220: Appointment of disciplinary committee](./sections/sec-220.md)
 - [Section 221: Grants by Central Government](./sections/sec-221.md)
 - [Section 222: Board’s Fund](./sections/sec-222.md)
@@ -1077,7 +1163,7 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 233: Protection of action taken in good faith](./sections/sec-233.md)
 - [Section 234: Agreements with foreign countries](./sections/sec-234.md)
 - [Section 235: Letter of request to a country outside India in certain cases](./sections/sec-235.md)
-- [Section 235A: Punishment where no specific penalty or punishment is provided](./sections/sec-235a.md)
+- [Section 235A: Power of Adjudicating Authority to impose penalties](./sections/sec-235a.md)
 - [Section 236: Trial of offences by Special Court](./sections/sec-236.md)
 - [Section 237: Appeal and revision](./sections/sec-237.md)
 - [Section 238: Provisions of this Code to override other laws](./sections/sec-238.md)
@@ -1100,3 +1186,5 @@ BE it enacted by Parliament in the Sixty-seventh Year of the Republic of India a
 - [Section 253: Amendments of Act 51 of 2007](./sections/sec-253.md)
 - [Section 254: Amendments of Act 6 of 2009](./sections/sec-254.md)
 - [Section 255: Amendments of Act 18 of 2013](./sections/sec-255.md)
+- [Section 6A: In section 230,](./sections/sec-6a.md)
+- [Section 15A: The heading “Part II](./sections/sec-15a.md)

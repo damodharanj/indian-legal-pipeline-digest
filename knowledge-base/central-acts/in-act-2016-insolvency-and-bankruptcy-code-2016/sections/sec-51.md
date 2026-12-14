@@ -7,7 +7,8 @@ chapter: CHAPTER III
 section_number: '51'
 title: Order of Adjudicating Authority in respect of extortionate credit transactions
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,8 +20,8 @@ last_verified: 2026-11-28
 
 # Section 51: Order of Adjudicating Authority in respect of extortionate credit transactions
 
-—Where the
-Adjudicating Authority after examining the application made under sub-section (1) of section 50 is
+Where the
+Adjudicating  Authority  after  examining  the  application  made  under  sub-section  (1)  of  section  50  is
 satisfied that the terms of a credit transaction required exorbitant payments to be made by the corporate
 debtor, it shall, by an order—
 (a) restore the position as it existed prior to such transaction;

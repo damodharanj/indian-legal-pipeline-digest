@@ -7,7 +7,8 @@ chapter: CHAPTER VIII
 section_number: '23'
 title: Appropriate Government to monitor implementation and maintain data
 temporal:
-  enacted_date: 2013-01-01
+  enacted_date: 2013-04-22
+  commenced_date: 2013-12-09
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -17,6 +18,6 @@ last_verified: 2026-11-28
 
 # Section 23: Appropriate Government to monitor implementation and maintain data
 
-—The appropriate
+The  appropriate
 Government shall monitor the implementation of this Act and maintain date on the number of cases filed
 and disposed of in respect of all cases of sexual harassment at workplace.

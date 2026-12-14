@@ -12,6 +12,14 @@ temporal:
 jurisdiction: IN
 normative_type: Prohibition
 classification: {}
+doctrinal_names:
+- time-bound resolution mandate
+colloquial_queries:
+- 90 days time limit for fast track CIRP
+- 45 days extension of fast track insolvency resolution
+- 75 percent CoC voting threshold to extend fast track CIRP
+- maximum timeline for fast track corporate insolvency
+summary: Mandates completion of fast track CIRP within ninety days from insolvency commencement, permitting one extension of up to forty-five days by the Adjudicating Authority upon a 75% voting share resolution of the committee of creditors.
 last_verified: 2026-11-28
 ---
 

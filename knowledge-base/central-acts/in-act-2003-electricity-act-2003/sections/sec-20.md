@@ -3,11 +3,11 @@ type: section
 id: in-act-2003-electricity-act-2003-sec-20
 act_id: IN-ACT-2003-electricity-act-2003
 act_title: The Electricity Act, 2003
-chapter: General Provisions
+chapter: PART IV
 section_number: '20'
 title: Sale of utilities of licensees
 temporal:
-  enacted_date: 2003-01-01
+  enacted_date: 2003-05-26
   status: in_force
 jurisdiction: IN
 normative_type: Obligation
@@ -19,15 +19,15 @@ last_verified: 2026-11-28
 
 # Section 20: Sale of utilities of licensees
 
-—(1) Where the Appropriate Commission revokes under section 19
+(1) Where the Appropriate Commission revokes under section 19
 the licence of any licensee, the following provisions shall apply, namely:—
 (a) the Appropriate Commission shall invite applications for acquiring the utility of the licensee
-whose licence has been revoked and determine which of such applications should be accepted,
+whose  licence  has  been  revoked  and  determine  which  of  such  applications  should  be  accepted,
 primarily on the basis of the highest and best price offered for the utility;
 (b) the Appropriate Commission may, by notice in writing, require the licensee to sell his utility
 and thereupon the licensee shall sell his utility to the person (hereafter in this section referred to as the
 “purchaser”) whose application has been accepted by that Commission;
-(c) all the rights, duties, obligations and liabilities of the licensee, on and from the date of
+(c)  all  the  rights,  duties,  obligations  and  liabilities  of  the  licensee,  on  and  from  the  date  of
 revocation of licence or on and from the date, if earlier, on which the utility of the licensee is sold to a
 purchaser, shall absolutely cease except for any liabilities which have accrued prior to that date;
 (d) the Appropriate Commission may make such interim arrangements in regard to the operation
@@ -37,7 +37,7 @@ functions as the Appropriate Commission may direct.
 (2) Where a utility is sold under sub-section (1), the purchaser shall pay to the licensee the purchase
 price of the utility in such manner as may be agreed upon.
 (3) Where the Appropriate Commission issues any notice under sub-section (1) requiring the licensee
-to sell the utility, it may, by such notice, require the licensee to deliver the utility, and thereupon the
+to  sell  the  utility,  it  may,  by  such  notice,  require  the  licensee  to  deliver  the  utility,  and  thereupon  the
 licensee shall deliver on a date specified in the notice, the utility to the designated purchaser on payment
 of the purchase price thereof.
 (4) Where the licensee has delivered the utility referred to in sub-section (3) to the purchaser but its

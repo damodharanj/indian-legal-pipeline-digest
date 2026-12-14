@@ -7,16 +7,16 @@ chapter: CHAPTER III
 section_number: '42'
 title: Appeal against the decision of liquidator
 temporal:
-  enacted_date: 2016-01-01
+  enacted_date: 2016-05-28
+  commenced_date: 2016-08-05
   status: in_force
 jurisdiction: IN
-normative_type: Permission
+normative_type: Procedural
 classification: {}
 last_verified: 2026-11-28
 ---
 
 # Section 42: Appeal against the decision of liquidator
 
-—A creditor may appeal to the Adjudicating
-Authority against the decision of the liquidator 1[accepting or] rejecting the claims within fourteen days of
-the receipt of such decision.
+Omitted  by  the  Insolvency  and  Bankruptcy  Code
+(Amendment) Act, 2026 (6 of 2026), s. 25 (w.e.f. 26-05-2026).
