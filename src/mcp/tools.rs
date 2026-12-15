@@ -15,7 +15,10 @@ impl LegalMCPTools {
         if let Ok(conn) = search_engine.get_connection() {
             let _ = crate::crawler::ledger::init_sync_board(&conn);
         }
-        let resolver = CitationResolver::new();
+        let mut resolver = CitationResolver::new();
+        if let Ok(conn) = search_engine.get_connection() {
+            let _ = resolver.load_corpus_aliases(&conn);
+        }
         Ok(Self {
             search_engine,
             resolver,

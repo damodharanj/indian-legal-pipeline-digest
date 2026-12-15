@@ -50,6 +50,8 @@ pub struct CitationResolver {
     aliases: HashMap<&'static str, &'static str>,
     act_slugs: HashMap<&'static str, &'static str>,
     act_names: HashMap<&'static str, &'static str>,
+    dynamic_aliases: HashMap<String, String>,
+    dynamic_slugs: HashMap<String, String>,
 }
 
 impl Default for CitationResolver {
@@ -310,12 +312,12 @@ impl CitationResolver {
 
         // Pattern 1: "Section 420 IPC", "u/s 420 IPC", "S. 318(4) of BNS", "Sec 498-A IPC", "Sec. 138 NI Act, 1881", "302 I.P.C."
         let prefix_regex = Regex::new(
-            r"(?i)^(?:(?:u/s|under\s+section|section|sec|s)\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?(?:\s*(?:of|under|,)?\s*(?:the)?\s*([a-zA-Z.\s,0-9]+))$"
+            r"(?i)^(?:(?:u/s|under\s+section|section|sec|s)\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?(?:\s*(?:of|under|,)?\s*(?:the)?\s*([a-zA-Z.\s,0-9()\-]+))$"
         ).expect("Valid prefix citation regex");
 
-        // Pattern 2: "BNS 318(4)", "IPC 420", "IPC 498-A", "NI Act 138", "BNS Section 318"
+        // Pattern 2: "BNS 318(4)", "IPC 420", "IPC 498-A", "NI Act 138", "Indian Contract Act, 1872 10", "Real Estate (Regulation and Development) Act, 2016 18"
         let statute_first_regex = Regex::new(
-            r"(?i)^([a-zA-Z.\s]+?)\s+(?:u/s\s+|Section\s+|Sec\.?\s*|S\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?$"
+            r"(?i)^([a-zA-Z.\s(),\-]+?(?:,?\s*\d{4})?)\s+(?:u/s\s+|Section\s+|Sec\.?\s*|S\.?\s*)?(\d+)(?:-?([A-Z]{1,2}))?(?:\((\d+)\))?$"
         ).expect("Valid statute-first citation regex");
 
         // Pattern 3: "Article 21", "Art. 21 Constitution", "Art 14"
@@ -328,7 +330,7 @@ impl CitationResolver {
             r"(?i)^(?:Order|O)\.?\s*([IVXLCDM\d]+)\s*(?:Rule|R)\.?\s*(\d+[A-Z]?)(?:\s*(?:of|under)?\s*(?:the)?\s*([a-zA-Z\s]+))?$"
         ).expect("Valid order/rule citation regex");
 
-        Self {
+        let mut resolver = Self {
             prefix_regex,
             statute_first_regex,
             article_regex,
@@ -336,7 +338,60 @@ impl CitationResolver {
             aliases,
             act_slugs,
             act_names,
+            dynamic_aliases: HashMap::new(),
+            dynamic_slugs: HashMap::new(),
+        };
+        // Generically derive normalized Act title aliases from every known slug in `act_slugs`
+        // (e.g. "in-act-2016-real-estate-regulation-and-development-act-2016" -> "real estate regulation and development act").
+        let slug_entries: Vec<(String, String)> = resolver
+            .act_slugs
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+        for (act_id, slug) in slug_entries {
+            let mut name = slug.as_str();
+            if let Some(rest) = name.strip_prefix("in-act-") {
+                if rest.len() > 5 && rest.as_bytes()[4] == b'-' && rest[..4].chars().all(|c| c.is_ascii_digit()) {
+                    name = &rest[5..];
+                }
+            }
+            let cleaned = Self::clean_statute_name(&name.replace('-', " "));
+            if cleaned.len() >= 6 && !resolver.aliases.contains_key(cleaned.as_str()) {
+                resolver.dynamic_aliases.insert(cleaned, act_id);
+            }
         }
+        resolver
+    }
+
+    /// Dynamically register all Act IDs from `statutes.db` so every ingested Act resolves
+    /// without maintaining a hand-coded alias list.
+    pub fn load_corpus_aliases(&mut self, conn: &rusqlite::Connection) -> usize {
+        let mut count = 0usize;
+        let Ok(mut stmt) = conn.prepare("SELECT DISTINCT act_id FROM statutes") else {
+            return 0;
+        };
+        let Ok(rows) = stmt.query_map([], |row| row.get::<_, String>(0)) else {
+            return 0;
+        };
+        for act_id in rows.flatten() {
+            let slug = act_id.to_lowercase().replace('_', "-");
+            let mut name = slug.as_str();
+            if let Some(rest) = name.strip_prefix("in-act-") {
+                // Strip leading 4-digit year segment e.g. "1958-delhi-rent-control-act-1958"
+                name = if rest.len() > 5 && rest.as_bytes()[4] == b'-' && rest[..4].chars().all(|c| c.is_ascii_digit()) {
+                    &rest[5..]
+                } else {
+                    rest
+                };
+            }
+            let cleaned = Self::clean_statute_name(&name.replace('-', " "));
+            if cleaned.len() >= 6 && !self.dynamic_aliases.contains_key(&cleaned) {
+                self.dynamic_aliases.insert(cleaned, act_id.clone());
+                self.dynamic_slugs.insert(act_id, slug);
+                count += 1;
+            }
+        }
+        count
     }
 
     pub fn resolve(&self, query: &str) -> Option<CitationMatch> {
@@ -410,6 +465,9 @@ impl CitationResolver {
             if let Some(slug) = self.act_slugs.get(canonical_act_id) {
                 return (*slug).to_string();
             }
+            if let Some(slug) = self.dynamic_slugs.get(canonical_act_id) {
+                return slug.clone();
+            }
         }
         lower.replace('_', "-")
     }
@@ -425,7 +483,11 @@ impl CitationResolver {
     }
 
     fn clean_statute_name(raw: &str) -> String {
-        let lower = raw.trim().to_lowercase().replace('.', "");
+        let lower = raw
+            .trim()
+            .to_lowercase()
+            .replace('.', "")
+            .replace(['(', ')', '-'], " ");
         // Strip trailing ", 1881" or " 2023"
         let stripped = lower.split(',').next().unwrap_or(&lower).trim();
         stripped
@@ -435,12 +497,15 @@ impl CitationResolver {
             .join(" ")
     }
 
-    fn find_act_id(&self, raw: &str) -> Option<&'static str> {
+    fn find_act_id(&self, raw: &str) -> Option<&str> {
         if let Some(id) = self.aliases.get(raw) {
             return Some(id);
         }
+        if let Some(id) = self.dynamic_aliases.get(raw) {
+            return Some(id.as_str());
+        }
         // Prefer longest matching alias to avoid "it" / "cpa" substring false positives
-        let mut best: Option<(&str, &'static str)> = None;
+        let mut best: Option<(&str, &str)> = None;
         for (alias, act_id) in &self.aliases {
             if raw == *alias || raw.contains(alias) {
                 if best.map_or(true, |(b_alias, _)| alias.len() > b_alias.len()) {
@@ -448,11 +513,23 @@ impl CitationResolver {
                 }
             }
         }
+        for (alias, act_id) in &self.dynamic_aliases {
+            if raw == alias.as_str() || raw.contains(alias.as_str()) {
+                if best.map_or(true, |(b_alias, _)| alias.len() > b_alias.len()) {
+                    best = Some((alias.as_str(), act_id.as_str()));
+                }
+            }
+        }
         best.map(|(_, id)| id)
     }
 
     fn section_relative_path(&self, act_id: &str, sec_num: &str) -> String {
-        let act_slug = self.act_slugs.get(act_id).copied().unwrap_or(act_id);
+        let act_slug = self
+            .act_slugs
+            .get(act_id)
+            .copied()
+            .or_else(|| self.dynamic_slugs.get(act_id).map(String::as_str))
+            .unwrap_or(act_id);
         let slug_lower = act_slug.to_lowercase().replace('_', "-");
         format!("central-acts/{}/sections/sec-{}.md", slug_lower, sec_num.to_lowercase())
     }
@@ -610,5 +687,24 @@ mod tests {
         assert_eq!(resolver.resolve("S. 498-A IPC").unwrap().successor_citations[0].section_number, "85");
         assert_eq!(resolver.resolve("Art. 21 Constitution").unwrap().act_id, "IN-CONSTITUTION-1950");
         assert_eq!(resolver.resolve("Order 39 Rule 1 CPC").unwrap().section_number, "O39R1");
+    }
+
+    #[test]
+    fn test_generic_natural_citations_with_year_and_parens() {
+        let resolver = CitationResolver::new();
+        assert_eq!(resolver.resolve("Indian Contract Act, 1872 10").unwrap().act_id, "IN-ACT-1872-09");
+        assert_eq!(resolver.resolve("Section 10 Indian Contract Act, 1872").unwrap().section_number, "10");
+        assert_eq!(resolver.resolve("Information Technology Act, 2000 43A").unwrap().act_id, "IN-ACT-2000-21");
+        assert_eq!(resolver.resolve("Companies Act, 2013 166").unwrap().act_id, "IN-ACT-2013-18");
+        assert_eq!(resolver.resolve("Insolvency and Bankruptcy Code, 2016 7").unwrap().act_id, "IN-ACT-2016-31");
+        assert_eq!(resolver.resolve("Arbitration and Conciliation Act, 1996 34").unwrap().act_id, "IN-ACT-1996-26");
+        assert_eq!(
+            resolver.resolve("Real Estate (Regulation and Development) Act, 2016 18").unwrap().act_id,
+            "IN-ACT-2016-16"
+        );
+        assert_eq!(
+            resolver.resolve("Section 18 Real Estate (Regulation and Development) Act, 2016").unwrap().section_number,
+            "18"
+        );
     }
 }
